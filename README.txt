@@ -1,0 +1,2 @@
+CAPSICUM ACADEMY 2.0 | 2 Dec 2026
+Open index.html locally or host the contents on HTTPS for PWA support. Original 60 lessons and PDF/XLSX remain included; the new modules are built into the HTML. External source and video links require internet. Original progress key retained, but separate file origins may require importing a v1 backup through Farm journal. No public hosting, cloud sync, clinical diagnosis, subsidy guarantee, or full Hindi translation. Video links include direct videos and labeled searches. All rates and crop guidance require local validation.
