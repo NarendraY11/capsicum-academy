@@ -1,3 +1,13 @@
+# Capsicum Academy 3.7 — Farm Design & Research
+Combined initial V3.6 and V3.7 release; prior curriculum, journal, DPR and 3.5 tools retained.
+## Farm Design Studio
+Native interactive SVG metric drawing canvas, local or lat/lon boundary import (approximate local projection within 10 km), area/perimeter, nonoverlapping rectangular zones, edit/delete, JSON layout backup/restore and geographic GeoJSON export. The 100 x 161.874 m default and 1,000 m² pilot are illustrative, not an actual survey. No Leaflet/map tiles, cadastral data or engineering certification. Bed/row population, stems, irrigation groups, approximate laterals/header and flow with CSV BOQ. Pump sizing and hydraulics require engineering.
+Procurement: purchase/defer/avoid checklist, user-entered item estimates, normalized vendor quotes, CSV export. No current supplier prices. Investment planner: contingency, pre-subsidy funding envelope, revenue and full-cost scenario with asset allocation, downside, monthly cash schedule and CSV export. Inputs are assumptions, not market data.
+## Research
+Original FAO-56 Penman–Monteith reference ETo calculation, simplified two-scenario soil water bucket, steady-state greenhouse energy balance, single-element nutrient mass accounting, reproducible randomized complete block design, local browser image threshold segmentation, observed/predicted validation metrics (bias, MAE, RMSE, NSE) and normalized CSV import. No external runtime or crop-specific prescription. Research manifest and upstream links/documentation for FAO AquaCrop, GreenLight, HydroBuddy and PlantCV (see studio37/RESEARCH.md). These engines are NOT installed or executed, and no upstream code copied. No automatic diagnosis, crop yield forecast, chemical recipe, fan/pump sizing or control. No paid resources, no changes to Headline/Heading380. All plan data and quote records are local; cloud synchronization remains pending. Physical-device, actual image decoding, print/export and survey validation remain to be checked. Original study content is preserved.
+## Access
+Overview, Library, Calculators or DPR → Farm Design Studio / Research laboratories. Original knowledge library remains available through Back. Offline assets cached.
+## Prior release
 # Capsicum Academy 3.5 — Foundation and Farm Intelligence
 Combined initial V3.4 knowledge integration and V3.5 local intelligence release. Existing 3.3 content and tools retained.
 - 21 original agricultural foundation primers with Hindi summaries, assignments, related core lessons and 21 conceptual MCQs; links to TMU directory and 18 direct notes folders whose contents/access are unverified. No third-party lecture notes copied.
