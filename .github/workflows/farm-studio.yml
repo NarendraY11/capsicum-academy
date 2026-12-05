@@ -1,0 +1,47 @@
+name: Farm studio regression
+on:
+  push:
+    paths:
+      - 'studio37/**'
+      - '.github/workflows/farm-studio.yml'
+  pull_request:
+    paths:
+      - 'studio37/**'
+      - '.github/workflows/farm-studio.yml'
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Browser-independent mathematical checks
+        run: node studio37/test-core.cjs
+      - name: JavaScript syntax and Python CLI compilation
+        run: |
+          node --check studio37/core.js
+          node --check studio37/reader.js
+          python3 -m py_compile studio37/research_runner.py
+      - name: Research result interchange smoke test (no upstream engine)
+        run: |
+          python3 - <<'PY'
+          import csv, json, pathlib, subprocess, sys, tempfile
+          runner = pathlib.Path("studio37/research_runner.py").resolve()
+          with tempfile.TemporaryDirectory() as tmp:
+              d = pathlib.Path(tmp)
+              (d/"obs.csv").write_text("id,observed\na,1\nb,3\n")
+              (d/"pred.csv").write_text("id,predicted\nb,2\na,2\n")
+              cmd = [sys.executable,str(runner),"pair","--observed",str(d/"obs.csv"),"--predicted",str(d/"pred.csv"),"--units","test units","--output",str(d/"result")]
+              subprocess.run(cmd,check=True)
+              data=json.loads((d/"result"/"provenance.json").read_text())
+              assert data["n"]==2 and data["bias"]==0 and data["mae"]==1 and data["rmse"]==1 and data["nse"]==0
+              with (d/"result"/"observed-predicted.csv").open() as f:
+                  assert list(csv.reader(f))==[["observed","predicted"],["1.0","2.0"],["3.0","2.0"]]
+              (d/"pred.csv").write_text("id,predicted\na,2\nc,2\n")
+              cmd[-1]=str(d/"bad")
+              assert subprocess.run(cmd).returncode!=0 and not (d/"bad").exists()
+          print("ID alignment, validation metrics, and unmatched-ID rejection passed")
+          PY
