@@ -18,10 +18,16 @@ await page.evaluate(()=>o38Go("telemetry"));await page.getByRole("button",{name:
 await page.evaluate(()=>o38Go("vendors"));
 for(const [id,x] of [["vendor","TEST supplier"],["item","TEST structure"],["scope","TEST BOQ"],["base","100"],["excluded","20"],["tax","10"],["freight","5"]])await page.locator("#o38q"+id).fill(x);
 await page.getByRole("button",{name:"Save quotation",exact:true}).click();assert.ok((await page.locator("#view").innerText()).includes("₹135"));
-await page.evaluate(()=>o38Go("production50"));assert.ok((await page.locator("#view").innerText()).includes("50 Ton Production in One Acre"));
+await page.evaluate(()=>go("home"));await page.locator("#nav").getByRole("button",{name:"50 Ton Production in One Acre"}).click();assert.equal(await page.evaluate(()=>window.document.getElementById("crumb").textContent),"50 Ton Production in One Acre");assert.ok((await page.locator("#view").innerText()).includes("50 Ton Production in One Acre"));
 const planned=await page.evaluate(()=>CAP50_CALCULATE({area:4046.86,layout:85,bed:.9,path:.5,rows:2,spacing:.3,stems:2,survival:95,weight:160,recovery:90,target:50,marketable:false,weeks:28,actualGross:0,actualAccepted:0}));
 assert.equal(planned.positions,16380);assert.equal(planned.saleable,45);
 await page.locator("#cap50-check-goals-0").check();
+const assertLayout=async()=>{const box=await page.locator("#cap50-check-goals-0").boundingBox();const label=await page.locator('label[for="cap50-check-goals-0"] span').boundingBox();assert.ok(box.width>=16&&box.width<=24&&box.height<=24,"checkbox dimensions");assert.ok(label.x-box.x-box.width>=0&&label.x-box.x-box.width<=24,"checkbox and text adjacency");assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"no horizontal overflow")};
+await assertLayout();
+await page.setViewportSize({width:1536,height:960});await assertLayout();
+await page.setViewportSize({width:412,height:915});
+await page.locator("#cap50-clinic-search").fill("Phytophthora");assert.ok(await page.locator(".cap50-clinic").filter({hasText:"Phytophthora blight"}).isVisible());assert.ok(await page.locator(".cap50-clinic").filter({hasText:"Spider mites"}).isHidden());await page.locator("#cap50-clinic-search").fill("");
+await page.locator("#cap50-manual-search").fill("transplant");assert.ok(await page.locator(".cap50-phase").filter({hasText:"Seed selection, nursery and transplant"}).isVisible());await page.locator("#cap50-manual-search").fill("");
 await page.locator("input[id='cap50-target']").fill("40");await page.getByRole("button",{name:"Calculate and save plan"}).click();
 assert.ok((await page.locator("#cap50-results").innerText()).includes("40 t"));
 await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.evaluate(()=>o38Go("device"));await page.getByRole("button",{name:"Read existing marker",exact:true}).click();

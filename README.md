@@ -1,3 +1,6 @@
+# Capsicum Academy 4.0 — Dedicated production mission
+First-class navigation destination, deep link `?view=production50`, responsive checkbox rows, searchable field handbook and clinic, global research cards, comparison of six systems, stage gates, risk register, 18 pest/disease/disorder entries and 30 sources. Prior plan and task IDs retained. No new claims of farm-specific calibration, current pesticide clearance or guaranteed yields. AGMARKNET remains deferred. Browser layout assertions added at phone and landscape tablet widths. 
+
 # Capsicum Academy 3.9 — 50 Ton Production in One Acre
 Dedicated Narwal one-acre mission, 12 field-manual phases, local persistent task checklists, target/plant population/fruit/accepted-yield calculator, actual cumulative harvest tracker and 20 research/authority references. 30/40/50 t scenarios are goals, not guaranteed yield. AGMARKNET configuration recorded; connectivity and real market records intentionally deferred. No automatic chemical dosing, commercial seed guarantee, farm hardware or paid services. Source PDF visual checks inaccessible; use article HTML and parsed source text. All legacy data preserved; offline cache bumped. 
 
