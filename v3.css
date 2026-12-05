@@ -85,3 +85,10 @@
 .cap50-nav{position:relative;padding:8px;background:var(--surface,#fff);border-radius:12px;border:1px solid var(--line,#dce4df)}
 @media(max-width:550px){.cap51-filters{grid-template-columns:1fr}.cap51-grid{grid-template-columns:1fr}.cap51-body{padding:12px}}
 @media print{.cap51-player,.cap51-dialog,.cap51-filters{display:none!important}.cap51-card{break-inside:avoid}}
+
+.cap51-diagram{margin:0;background:#eff4ed;border-bottom:1px solid var(--line,#dce4df)}
+.cap51-diagram svg{display:block;width:100%;aspect-ratio:260/160;max-height:230px}
+.cap51-diagram figcaption{padding:8px 12px;font-size:.76rem;color:#465f50}
+.cap51-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:9px}
+.cap51-shortcuts a{display:grid;gap:5px;min-height:76px;align-content:center;padding:14px;border:1px solid var(--line,#dce4df);background:var(--surface,#fff);border-radius:11px;text-decoration:none;color:var(--text,#16342c)}
+.cap51-shortcuts a:hover{border-color:#17684a}.cap51-shortcuts small{color:var(--muted,#52635b)}

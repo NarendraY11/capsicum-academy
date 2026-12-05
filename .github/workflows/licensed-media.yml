@@ -1,0 +1,27 @@
+name: Licensed visual reference acquisition
+on:
+  push:
+    paths:
+      - 'ops38/media_acquire.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ['thrips whitefly spider phyt', 'mildew botrytis sunscald', 'shears trap phmeter', 'drip manifold ec']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Download public licensed references and resize
+        env:
+          MEDIA_KEYS: ${{ matrix.group }}
+        run: |
+          python3 -m venv /tmp/mediaenv
+          /tmp/mediaenv/bin/pip install --quiet Pillow==11.3.0
+          /tmp/mediaenv/bin/python ops38/media_acquire.py $MEDIA_KEYS
