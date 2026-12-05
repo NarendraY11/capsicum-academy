@@ -23,10 +23,23 @@ jobs:
           /tmp/gl/bin/pip install /tmp/gl-wheel/greenlight-2.0.7-py2.py3-none-any.whl
           /tmp/gl/bin/pip freeze
           mkdir /tmp/gl-example
-          /tmp/gl/bin/python studio37/research_runner.py run-model greenlight --project /tmp/gl-example --output /tmp/gl-run --timeout 480
+          rc=0
+          /tmp/gl/bin/python studio37/research_runner.py run-model greenlight --project /tmp/gl-example --output /tmp/gl-run --timeout 480 || rc=$?
           cat /tmp/gl-run/provenance.json
           tail -n 30 /tmp/gl-run/stdout.log
-          find /tmp/gl-example -maxdepth 3 -type f -printf '%P %s bytes\n' | head -n 50
+          tail -n 50 /tmp/gl-run/stderr.log
+          test "$rc" = 0
+          /tmp/gl/bin/python - <<'PY'
+          import pathlib, pandas as pd, numpy as np
+          files=list(pathlib.Path("/tmp/gl-example/output").glob("*.csv"))
+          assert len(files)==1
+          data=pd.read_csv(files[0], header=None,low_memory=False)
+          cols=list(data.iloc[0]); assert "Time" in cols and "tAir" in cols
+          frame=data.iloc[3:].reset_index(drop=True);frame.columns=cols
+          time=pd.to_numeric(frame["Time"]);air=pd.to_numeric(frame["tAir"])
+          assert len(time)>1 and time.is_monotonic_increasing and np.isfinite(air).all()
+          print("GreenLight output rows",len(frame),"simulation seconds",float(time.iloc[-1]-time.iloc[0]),"air range",float(air.min()),float(air.max()))
+          PY
   plantcv:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
