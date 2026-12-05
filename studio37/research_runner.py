@@ -40,7 +40,7 @@ def model_run(a):
         version = importlib.metadata.version("greenlight")
         if version != "2.0.7":
             raise ValueError("Reviewed example targets GreenLight 2.0.7; use an isolated pinned environment")
-        command = [sys.executable, "-m", "greenlight.main"]
+        command = [sys.executable, "-c", "from greenlight import GreenLight; GreenLight().run()"]
         if a.native_args:
             raise ValueError("GreenLight command runs only the default upstream example")
         native = []
