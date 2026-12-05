@@ -1,4 +1,24 @@
-// Capsicum Academy only. No client-side government API credentials.
+// Government data only; never synthesize prices or expose the API key.
+function dateISO(s){
+  const m=/^(\d{2})[/-](\d{2})[/-](\d{4})$/.exec(String(s??"").trim());
+  const iso=m?m[3]+"-"+m[2]+"-"+m[1]:String(s??"").trim();
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(iso))return null;
+  const d=new Date(iso+"T00:00:00Z");
+  return Number.isFinite(+d)&&d.toISOString().slice(0,10)===iso?iso:null;
+}
+function sanitize(rows){
+  const fields=["state","district","market","commodity","variety","grade","arrival_date","min_price","max_price","modal_price"];
+  let valid=[],seen=new Set();
+  for(const x of rows.slice(0,100)){
+    if(!x||String(x.state).trim().toLowerCase()!=="uttar pradesh"||String(x.commodity).trim().toLowerCase()!=="capsicum")continue;
+    const date=dateISO(x.arrival_date),price=Number(String(x.modal_price??"").replaceAll(",",""));
+    if(!date||date>new Date().toISOString().slice(0,10)||!Number.isFinite(price)||price<=0||!String(x.market??"").trim())continue;
+    const row=Object.fromEntries(fields.map(k=>[k,String(x[k]??"").trim().slice(0,180)]));
+    row.arrival_date=date;row.modal_price=String(price);
+    const id=JSON.stringify(row);if(seen.has(id))continue;seen.add(id);valid.push(row);
+  }
+  return valid.sort((a,b)=>b.arrival_date.localeCompare(a.arrival_date));
+}
 module.exports=async function(req,res){
   res.setHeader("Cache-Control","no-store");
   if(req.method!=="GET"){res.setHeader("Allow","GET");return res.status(405).json({error:"GET only"});}
@@ -11,9 +31,9 @@ module.exports=async function(req,res){
     if(!r.ok)throw Error("Upstream failed");
     const j=await r.json();
     if(!Array.isArray(j.records))throw Error("Invalid upstream response");
-    const fields=["state","district","market","commodity","variety","grade","arrival_date","min_price","max_price","modal_price"];
-    const records=j.records.filter(x=>x&&String(x.state).trim().toLowerCase()==="uttar pradesh"&&String(x.commodity).trim().toLowerCase()==="capsicum").slice(0,100).map(x=>Object.fromEntries(fields.map(k=>[k,String(x[k]??"").slice(0,180)])));
-    res.setHeader("Cache-Control","public, s-maxage=900, stale-while-revalidate=300");
-    return res.status(200).json({source:"AGMARKNET / data.gov.in",fetchedAt:new Date().toISOString(),records,limit:100});
+    const records=sanitize(j.records);
+    if(j.records.length&&!records.length)return res.status(502).json({error:"Official feed returned rows but none passed UP capsicum/date/price validation. No substitute prices."});
+    if(records.length)res.setHeader("Cache-Control","public, s-maxage=900, stale-while-revalidate=300");
+    return res.status(200).json({source:"AGMARKNET / data.gov.in",fetchedAt:new Date().toISOString(),records,limit:100,upstreamRows:j.records.length,rejectedRows:j.records.length-records.length,latestArrivalDate:records[0]?.arrival_date??null});
   }catch{return res.status(502).json({error:"Official feed unavailable. No prices were substituted."});}
 };

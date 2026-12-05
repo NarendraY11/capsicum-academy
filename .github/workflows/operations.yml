@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'ops38/**'
+      - 'api/**'
       - 'index.html'
       - 'sw.js'
       - '.github/workflows/operations.yml'
@@ -18,6 +19,7 @@ jobs:
         with:
           persist-credentials: false
       - run: |
+          node ops38/test-mandi.cjs
           node ops38/test-core.cjs
           node --check ops38/reader.js
           node studio37/test-core.cjs
