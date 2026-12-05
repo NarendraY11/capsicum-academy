@@ -1,0 +1,22 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+const window={};vm.runInNewContext(fs.readFileSync(path.join(__dirname,"core.js"),"utf8"),{window});const A=window.CAP38;
+let count=0;function test(name,fn){fn();count++;console.log("PASS "+name)}
+const at="2026-12-05T00:00:00Z",now=Date.parse(at),limits={stale:300,temperature:[10,35],humidity:[20,95]};
+const row={id:"sensor.t",zone:"Pilot",metric:"temperature",unit:"°C",value:36,at};
+const sample={schema:"capsicum-telemetry-v1",source:"simulation",capturedAt:at,readings:[row]};
+test("valid simulation",()=>assert.equal(A.validateSnapshot(sample).source,"simulation"));
+test("reject duplicate ids",()=>assert.throws(()=>A.validateSnapshot({...sample,readings:[row,row]})));
+test("reject incorrect units",()=>assert.throws(()=>A.validateSnapshot({...sample,readings:[{...row,unit:"F"}]})));
+test("reject out-of-range reading",()=>assert.throws(()=>A.validateSnapshot({...sample,readings:[{...row,value:100}]})));
+test("reject fabricated source marker",()=>assert.throws(()=>A.validateSnapshot({...sample,source:"live"})));
+test("high reading alarm",()=>assert.equal(A.classify(row,limits,now),"Above configured limit"));
+test("stale precedes range alarm",()=>assert.equal(A.classify(row,limits,now+301000),"Stale"));
+test("clock mismatch",()=>assert.equal(A.classify(row,limits,now-121000),"Clock mismatch"));
+test("unavailable is not zero",()=>assert.equal(A.classify({...row,value:null},limits,now),"Unavailable"));
+test("low reading alarm",()=>assert.equal(A.classify({...row,value:5},limits,now),"Below configured limit"));
+test("within limits",()=>assert.equal(A.classify({...row,value:25},limits,now),"Within configured range"));
+test("VPD",()=>assert.ok(Math.abs(A.vpd(25,70)-.9503)<.002));
+test("VPD rejects invalid RH",()=>assert.throws(()=>A.vpd(25,110)));
+test("quote normalized",()=>assert.equal(A.quote({vendor:"A",item:"structure",date:at,base:100,excluded:20,tax:10,freight:5}),135));
+test("quote rejects negative tax",()=>assert.throws(()=>A.quote({vendor:"A",item:"structure",date:at,base:100,excluded:20,tax:-10,freight:5})));
+console.log(count+" operations checks passed");
