@@ -5,6 +5,8 @@ on:
       - 'ops38/**'
       - 'api/**'
       - 'index.html'
+      - 'v3.css'
+      - 'v3.js'
       - 'sw.js'
       - '.github/workflows/operations.yml'
   workflow_dispatch:
@@ -22,6 +24,8 @@ jobs:
           node ops38/test-mandi.cjs
           node ops38/test-core.cjs
           node --check ops38/reader.js
+          node --check ops38/production50.js
+          node --check ops38/production-media.js
           node studio37/test-core.cjs
           python3 -m unittest discover -s ops38 -p 'test_gateway.py'
   browser:

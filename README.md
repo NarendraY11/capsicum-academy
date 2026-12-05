@@ -1,3 +1,6 @@
+# Capsicum Academy 4.1 — Visual Field Guide
+Original UI informed by Plantix visual discovery, UC IPM crop-stage guides, Koppert pest identification, Wageningen learning structure and Netafim visual equipment pages. Adds 18 bilingual atlas entries, 16 equipment cards, 9 individually attributed external open-license photo references, 4 publisher video assignments with user-initiated privacy-enhanced playback, search/category filters, image dialog and local watched state. External images/video need connectivity and may fail to load; source links and explicit fallback remain. No paid API, automated diagnosis, chemical recommendations, or equipment endorsement. Existing data retained; cache version updated. Video listing metadata reviewed, not full playback; actual remote photo availability is separate from browser UI tests.
+
 # Capsicum Academy 4.0 — Dedicated production mission
 First-class navigation destination, deep link `?view=production50`, responsive checkbox rows, searchable field handbook and clinic, global research cards, comparison of six systems, stage gates, risk register, 18 pest/disease/disorder entries and 30 sources. Prior plan and task IDs retained. No new claims of farm-specific calibration, current pesticide clearance or guaranteed yields. AGMARKNET remains deferred. Browser layout assertions added at phone and landscape tablet widths. 
 

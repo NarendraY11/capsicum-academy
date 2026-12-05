@@ -21,6 +21,13 @@ await page.getByRole("button",{name:"Save quotation",exact:true}).click();assert
 await page.evaluate(()=>go("home"));await page.locator("#nav").getByRole("button",{name:"50 Ton Production in One Acre"}).click();assert.equal(await page.evaluate(()=>window.document.getElementById("crumb").textContent),"50 Ton Production in One Acre");assert.ok((await page.locator("#view").innerText()).includes("50 Ton Production in One Acre"));
 const planned=await page.evaluate(()=>CAP50_CALCULATE({area:4046.86,layout:85,bed:.9,path:.5,rows:2,spacing:.3,stems:2,survival:95,weight:160,recovery:90,target:50,marketable:false,weeks:28,actualGross:0,actualAccepted:0}));
 assert.equal(planned.positions,16380);assert.equal(planned.saleable,45);
+assert.equal(await page.locator(".cap51-atlas-item").count(),18);assert.equal(await page.locator(".cap51-tools-item").count(),16);
+assert.equal(await page.locator(".cap51-photo img").count(),9);
+await page.locator("#cap51-atlas-search").fill("थ्रिप्स");assert.equal(await page.locator(".cap51-atlas-item:visible").count(),1);
+await page.locator(".cap51-atlas-item:visible").getByRole("button",{name:"Read causes & prevention"}).click();assert.equal(await page.locator("#cap50-clinic-search").inputValue(),"Thrips");await page.locator("#cap50-clinic-search").fill("");await page.locator("#cap51-atlas-search").fill("");
+await page.locator("#cap51-tools-category").selectOption("Irrigation");assert.equal(await page.locator(".cap51-tools-item:visible").count(),4);await page.locator("#cap51-tools-category").selectOption("");
+await page.locator("#cap51-videos").getByRole("checkbox").first().check();
+await page.locator(".cap51-photo-button").first().click();assert.ok(await page.locator("#cap51-dialog").isVisible());await page.locator("#cap51-dialog").getByRole("button",{name:"Close ×"}).click();
 await page.locator("#cap50-check-goals-0").check();
 const assertLayout=async()=>{const box=await page.locator("#cap50-check-goals-0").boundingBox();const label=await page.locator('label[for="cap50-check-goals-0"] span').boundingBox();assert.ok(box.width>=16&&box.width<=24&&box.height<=24,"checkbox dimensions");assert.ok(label.x-box.x-box.width>=0&&label.x-box.x-box.width<=24,"checkbox and text adjacency");assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"no horizontal overflow")};
 await assertLayout();
@@ -37,7 +44,7 @@ await page.evaluate(()=>o38Go("chapters"));assert.ok((await page.locator("#view"
 assert.ok((await page.locator("#view").innerText()).includes("Harvest grading, cold chain"));
 await page.evaluate(()=>o38Go("evidence"));assert.ok((await page.locator("#view").innerText()).includes("CIR-21246/2024"));
 await page.evaluate(()=>o38Go("production50"));
-assert.ok(await page.locator("#cap50-check-goals-0").isChecked());
+assert.ok(await page.locator("#cap51-videos").getByRole("checkbox").first().isChecked());assert.equal(await page.locator(".cap51-atlas-item").count(),18);assert.ok(await page.locator("#cap50-check-goals-0").isChecked());
 assert.equal(await page.locator("input[id='cap50-target']").inputValue(),"40");
 assert.equal(await page.locator("#cap50-check-market-key").isChecked(),true);
 assert.equal(await page.locator("#cap50-check-market-data").isChecked(),false);
