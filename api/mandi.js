@@ -28,12 +28,17 @@ module.exports=async function(req,res){
     const url=new URL("https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070");
     url.search=new URLSearchParams({"api-key":key,format:"json",limit:"100","filters[state.keyword]":"Uttar Pradesh","filters[commodity]":"Capsicum"}).toString();
     const r=await fetch(url,{signal:AbortSignal.timeout(10000),redirect:"error"});
-    if(!r.ok)throw Error("Upstream failed");
-    const j=await r.json();
-    if(!Array.isArray(j.records))throw Error("Invalid upstream response");
+    if(!r.ok){
+      const status=Number.isInteger(r.status)&&r.status>=100&&r.status<=599?r.status:null;
+      const kind=status===401||status===403?"UPSTREAM_AUTH_OR_ACCESS":status===429?"UPSTREAM_RATE_LIMIT":status===400?"UPSTREAM_REQUEST_REJECTED":status===404?"UPSTREAM_RESOURCE_NOT_FOUND":"UPSTREAM_HTTP_ERROR";
+      return res.status(502).json({error:"Official feed unavailable. No prices were substituted.",code:kind,upstreamStatus:status});
+    }
+    let j;
+    try{j=await r.json()}catch{return res.status(502).json({error:"Official feed returned a non-JSON response. No prices were substituted.",code:"UPSTREAM_INVALID_JSON"})}
+    if(!Array.isArray(j?.records))return res.status(502).json({error:"Official feed returned an unexpected response. No prices were substituted.",code:"UPSTREAM_INVALID_SCHEMA"});
     const records=sanitize(j.records);
     if(j.records.length&&!records.length)return res.status(502).json({error:"Official feed returned rows but none passed UP capsicum/date/price validation. No substitute prices."});
     if(records.length)res.setHeader("Cache-Control","public, s-maxage=900, stale-while-revalidate=300");
     return res.status(200).json({source:"AGMARKNET / data.gov.in",fetchedAt:new Date().toISOString(),records,limit:100,upstreamRows:j.records.length,rejectedRows:j.records.length-records.length,latestArrivalDate:records[0]?.arrival_date??null});
-  }catch{return res.status(502).json({error:"Official feed unavailable. No prices were substituted."});}
+  }catch(e){return res.status(502).json({error:"Official feed unavailable. No prices were substituted.",code:e?.name==="TimeoutError"||e?.name==="AbortError"?"UPSTREAM_TIMEOUT":"UPSTREAM_NETWORK_ERROR"});}
 };
