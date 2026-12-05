@@ -104,3 +104,10 @@
 .cap52-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.cap52-totals div{display:grid;gap:4px;padding:12px;border:1px solid var(--line,#dce4df);border-radius:8px;min-width:0}.cap52-totals strong{font-size:clamp(.95rem,2.5vw,1.4rem);overflow-wrap:anywhere}
 @media(max-width:550px){.cap52-nav-links{display:none}.cap52-lesson{grid-template-columns:26px minmax(0,1fr);gap:8px}.cap52-number{width:25px;height:25px}.cap52-totals div{padding:7px}}
 @media print{.cap52-nav{display:none!important}.cap52-practice,.cap52-lesson{break-inside:avoid}}
+
+.cap53-current{border:1px solid var(--line,#cbd9cc);border-radius:12px;padding:16px;margin:14px 0}
+.cap53-current h3{margin:6px 0;font-size:1.25rem}.cap53-gate{padding:12px;border-left:4px solid #38865f;background:#e9f3eb;color:#214b37;border-radius:7px}.cap53-gate p{margin:4px 0}
+.cap53-buttons,.cap53-quick{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.cap53-buttons button{white-space:normal;text-align:left;max-width:100%}
+.cap53-quick a{flex:1 1 180px;display:block;border:1px solid var(--line,#dce4df);border-radius:8px;padding:12px;color:var(--text,#173e33);text-decoration:none}
+.cap50-nav select{max-width:100%}
+@media(max-width:550px){.cap53-buttons button{width:100%}.cap53-current{padding:12px}.cap53-quick a{flex-basis:100%}}

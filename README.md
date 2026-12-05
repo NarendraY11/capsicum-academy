@@ -1,3 +1,6 @@
+# Capsicum Academy 4.3 — Guided farm mission
+Builds on existing V4.2 (NZ/Dutch transfer matrix, beginner lessons, glossary, weekly register and 18 local photos). Adds seven-stage persistent farm navigator, phase deep jumps, six first-check triage cards, six actionable low-cost practice examples and validated yield-loss arithmetic with cost/price inputs. Adds three explicitly external licensed photo references (broad-mite damage, bacterial wilt and hot-pepper anthracnose); 18 prior locally cached images remain offline. No claims of visual diagnosis, local optimum, physical Android testing or complete agronomic certification. AGMARKNET deferred; aviation projects untouched.
+
 # V4.2 expanded visual evidence
 Five more rights-cleared local photo references (aphids, leafminers, nematode root galls, bacterial spot, tomato spotted wilt virus), 18 total. Original licence/credit and hash verified by workflow; resized images remain under original licence. Six remaining profiles retain external photo galleries. Added Southern Paprika publisher-linked video (playback not independently reviewed).
 
