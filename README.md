@@ -1,3 +1,6 @@
+# Capsicum Academy 3.9 — 50 Ton Production in One Acre
+Dedicated Narwal one-acre mission, 12 field-manual phases, local persistent task checklists, target/plant population/fruit/accepted-yield calculator, actual cumulative harvest tracker and 20 research/authority references. 30/40/50 t scenarios are goals, not guaranteed yield. AGMARKNET configuration recorded; connectivity and real market records intentionally deferred. No automatic chemical dosing, commercial seed guarantee, farm hardware or paid services. Source PDF visual checks inaccessible; use article HTML and parsed source text. All legacy data preserved; offline cache bumped. 
+
 # Evidence update — 5 December 2026
 - Actual native AquaCrop 7.3 Ottawa fixture matched all eight official reference files except creation timestamps; GreenLight 2.0.7 example and PlantCV 4.11.3 real maize photograph passed. No Narwal calibration or capsicum disease accuracy claim.
 - AGMARKNET route validates dated UP Capsicum records, deduplicates and rejects invalid responses; automated tests use mocked data only. Government key still absent.

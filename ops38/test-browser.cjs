@@ -18,12 +18,23 @@ await page.evaluate(()=>o38Go("telemetry"));await page.getByRole("button",{name:
 await page.evaluate(()=>o38Go("vendors"));
 for(const [id,x] of [["vendor","TEST supplier"],["item","TEST structure"],["scope","TEST BOQ"],["base","100"],["excluded","20"],["tax","10"],["freight","5"]])await page.locator("#o38q"+id).fill(x);
 await page.getByRole("button",{name:"Save quotation",exact:true}).click();assert.ok((await page.locator("#view").innerText()).includes("₹135"));
+await page.evaluate(()=>o38Go("production50"));assert.ok((await page.locator("#view").innerText()).includes("50 Ton Production in One Acre"));
+const planned=await page.evaluate(()=>CAP50_CALCULATE({area:4046.86,layout:85,bed:.9,path:.5,rows:2,spacing:.3,stems:2,survival:95,weight:160,recovery:90,target:50,marketable:false,weeks:28,actualGross:0,actualAccepted:0}));
+assert.equal(planned.positions,16380);assert.equal(planned.saleable,45);
+await page.locator("#cap50-check-goals-0").check();
+await page.locator("input[id='cap50-target']").fill("40");await page.getByRole("button",{name:"Calculate and save plan"}).click();
+assert.ok((await page.locator("#cap50-results").innerText()).includes("40 t"));
 await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.evaluate(()=>o38Go("device"));await page.getByRole("button",{name:"Read existing marker",exact:true}).click();
 await page.waitForFunction(()=>{try{let j=JSON.parse(document.getElementById("o38probeout").textContent);return j.indexedDBMatch&&j.online===false}catch{return false}});
 await page.evaluate(()=>o38Go("vendors"));assert.ok((await page.locator("#view").innerText()).includes("TEST supplier"));
 await page.evaluate(()=>o38Go("chapters"));assert.ok((await page.locator("#view").innerText()).includes("Root-zone hydraulics"));
 assert.ok((await page.locator("#view").innerText()).includes("Harvest grading, cold chain"));
 await page.evaluate(()=>o38Go("evidence"));assert.ok((await page.locator("#view").innerText()).includes("CIR-21246/2024"));
+await page.evaluate(()=>o38Go("production50"));
+assert.ok(await page.locator("#cap50-check-goals-0").isChecked());
+assert.equal(await page.locator("input[id='cap50-target']").inputValue(),"40");
+assert.equal(await page.locator("#cap50-check-market-key").isChecked(),true);
+assert.equal(await page.locator("#cap50-check-market-data").isChecked(),false);
 assert.deepEqual(errors,[]);console.log("PASS real Chromium mobile emulation: service worker, reload, offline reload, IndexedDB, local quote retention, telemetry, chapters");
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
