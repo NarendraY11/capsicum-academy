@@ -142,5 +142,29 @@
     "source": "https://commons.wikimedia.org/wiki/File:Meloidogyne_incognita_at_Capsicum_spp_(01).jpg",
     "license": "CC BY 3.0 US",
     "credit": "Scott Bauer, USDA Agricultural Research Service, Bugwood.org"
+  },
+  "broadmite": {
+    "file": "ops38/media/broadmite.jpg",
+    "sha256": "e5f671be02657439b74b3f81bd0ee24c7614f292b5f15aee245ddb1c711a4a5a",
+    "bytes": 48532,
+    "source": "https://commons.wikimedia.org/wiki/File:2510006-PPT-broad_mite_(Polyphagotarsonemus_latus).jpg",
+    "license": "CC BY 3.0",
+    "credit": "David Riley, University of Georgia, Bugwood.org"
+  },
+  "bacterialwilt": {
+    "file": "ops38/media/bacterialwilt.jpg",
+    "sha256": "8cbc9f7fbed8b44d0a9d399e3d043532a4e7c5d016fa2fcaf447794421cfa822",
+    "bytes": 86860,
+    "source": "https://commons.wikimedia.org/wiki/File:Bacterial_wilt_of_bell_pepper_Vascular_necrosis_(11092023406).jpg",
+    "license": "CC0 1.0",
+    "credit": "Scot Nelson"
+  },
+  "anthracnose": {
+    "file": "ops38/media/anthracnose.jpg",
+    "sha256": "296b96ff2f9c38936f5d884b348b896af03c13dbe1262b2aa0be23493381e3cd",
+    "bytes": 43698,
+    "source": "https://commons.wikimedia.org/wiki/File:Pepper_Disease_in_Tropical_Bonakanda.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "DannykhorskhiLXII"
   }
 }

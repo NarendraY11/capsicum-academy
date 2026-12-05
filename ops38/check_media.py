@@ -1,6 +1,6 @@
 import hashlib,json,pathlib
 m=json.loads(pathlib.Path("ops38/media/manifest.json").read_text())
-assert len(m)==18
+assert len(m)==21
 for key,rec in m.items():
  p=pathlib.Path(rec["file"])
  b=p.read_bytes()
