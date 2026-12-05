@@ -18,6 +18,7 @@ FILES={
   "manifold": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Uninstalled_drip_irrigation_set_up.jpg",
   "ec": "https://upload.wikimedia.org/wikipedia/commons/3/36/Electrical_conductivity_meter.jpg"
 }
+FILES.update({"aphid":"https://upload.wikimedia.org/wikipedia/commons/c/cc/Paprika_mit_Blattlaus_Befall-2-Josef_Schlaghecken.jpg","leafminer":"https://upload.wikimedia.org/wikipedia/commons/6/6c/2510028-PPT-Leafminer_fly_%28Genus_Liriomyza%29.jpg","nematode":"https://upload.wikimedia.org/wikipedia/commons/c/c7/Meloidogyne_incognita_at_Capsicum_spp_%2801%29.jpg","bacterialspot":"https://upload.wikimedia.org/wikipedia/commons/0/0f/Bacterial_leaf_spot_of_pepper_%28Capsicum_sp.%29_%2843614805831%29.jpg","spottedwilt":"https://upload.wikimedia.org/wikipedia/commons/0/0d/Pepper_infected_with_tomato_spotted_wilt_virus.jpg"})
 for key in sys.argv[1:]:
     try:
         req=urllib.request.Request(FILES[key],headers={"User-Agent":"CapsicumAcademy/4.1 (educational public media, https://github.com/NarendraY11/capsicum-academy)"})

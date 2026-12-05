@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: ['thrips whitefly spider phyt', 'mildew botrytis sunscald', 'shears trap phmeter', 'drip manifold ec']
+        group: ['aphid leafminer nematode', 'bacterialspot spottedwilt']
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
