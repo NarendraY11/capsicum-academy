@@ -1,0 +1,22 @@
+[
+  {
+    "id": "sensor.capsicum_air_temperature",
+    "zone": "Pilot",
+    "metric": "temperature"
+  },
+  {
+    "id": "sensor.capsicum_relative_humidity",
+    "zone": "Pilot",
+    "metric": "humidity"
+  },
+  {
+    "id": "sensor.capsicum_flow",
+    "zone": "Pilot",
+    "metric": "flow"
+  },
+  {
+    "id": "binary_sensor.capsicum_pump_running",
+    "zone": "Pilot",
+    "metric": "pump"
+  }
+]
