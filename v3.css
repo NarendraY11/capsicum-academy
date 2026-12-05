@@ -92,3 +92,15 @@
 .cap51-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:9px}
 .cap51-shortcuts a{display:grid;gap:5px;min-height:76px;align-content:center;padding:14px;border:1px solid var(--line,#dce4df);background:var(--surface,#fff);border-radius:11px;text-decoration:none;color:var(--text,#16342c)}
 .cap51-shortcuts a:hover{border-color:#17684a}.cap51-shortcuts small{color:var(--muted,#52635b)}
+
+/* V4.2 beginner route and practice-oriented reading */
+.cap52-nav{display:grid;gap:8px}.cap52-nav label{display:block;max-width:420px}.cap52-nav-links{display:flex;flex-wrap:wrap;gap:6px}
+.cap52-nav select{width:100%;min-height:44px}.cap52-lesson{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line,#dce4df);padding:16px 0}
+.cap52-lesson h3{margin:0 0 4px}.cap52-number{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#e0f0e4;color:#17523c;font-weight:750}
+.cap52-jump{display:inline-block;padding:8px 0;font-weight:650}.cap52-glossary{display:grid;gap:10px;margin:12px 0}.cap52-word{padding:10px;border:1px solid var(--line,#dce4df);border-radius:7px}.cap52-word dt{font-weight:700}.cap52-word dd{margin:5px 0}
+.cap52-cases,.cap52-transfer-grid,.cap52-gaplist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:12px}
+.cap52-cases article,.cap52-practice,.cap52-gaplist article{padding:14px;border:1px solid var(--line,#dce4df);border-radius:10px;min-width:0}.cap52-cases h3,.cap52-practice h3,.cap52-gaplist h3{margin:4px 0 8px}
+.cap52-priority{font-size:.75rem;font-weight:750;color:#28634c}.cap52-practice[data-priority="Avoid for now"] .cap52-priority{color:#985221}.cap52-actions{max-width:350px;margin:14px 0}
+.cap52-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.cap52-totals div{display:grid;gap:4px;padding:12px;border:1px solid var(--line,#dce4df);border-radius:8px;min-width:0}.cap52-totals strong{font-size:clamp(.95rem,2.5vw,1.4rem);overflow-wrap:anywhere}
+@media(max-width:550px){.cap52-nav-links{display:none}.cap52-lesson{grid-template-columns:26px minmax(0,1fr);gap:8px}.cap52-number{width:25px;height:25px}.cap52-totals div{padding:7px}}
+@media print{.cap52-nav{display:none!important}.cap52-practice,.cap52-lesson{break-inside:avoid}}

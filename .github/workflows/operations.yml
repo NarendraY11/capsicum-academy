@@ -26,6 +26,7 @@ jobs:
           node --check ops38/reader.js
           node --check ops38/production50.js
           node --check ops38/production-media.js
+          node --check ops38/production-beginner.js
           python3 ops38/check_media.py
           node studio37/test-core.cjs
           python3 -m unittest discover -s ops38 -p 'test_gateway.py'

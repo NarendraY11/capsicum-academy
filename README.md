@@ -1,3 +1,6 @@
+# Capsicum Academy 4.2 — Beginner to professional
+Six beginner lessons, 20 bilingual glossary entries, international Netherlands/New Zealand comparison and 10 adopt/pilot/avoid practices for a naturally ventilated polyhouse, 10-item completeness audit, editable weekly crop register with duplicate/weight validation and JSON export. Preserves existing task IDs, calculator settings and media progress; records are local only. Added 11 field-handbook subsections and five sources. Default plant density explicitly illustrative; local trial and commissioning required. No farm validation claim, paid service or aviation project changes.
+
 # Local visual assets
 13 licensed photographs acquired and stored as resized JPEGs with per-image credit, original source, license, and SHA-256 manifest. Service worker pre-caches the local photos. Videos still require internet. Ten original equipment illustrations available offline.
 
