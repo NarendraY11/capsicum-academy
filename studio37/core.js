@@ -9,9 +9,24 @@ const perimeter=p=>p.reduce((s,a,i)=>{let b=p[(i+1)%p.length];return s+Math.hypo
 function polygon(p){if(!Array.isArray(p)||p.length<3||p.length>150||p.some(x=>!Array.isArray(x)||x.length!==2||x.some(n=>!finite(n,-20000,20000))))throw Error("Use 3–150 valid metric vertices within ±20 km.");if(area(p)<.01)throw Error("Boundary area is zero or too small.");for(let i=0;i<p.length;i++){if(Math.hypot(p[i][0]-p[(i+1)%p.length][0],p[i][1]-p[(i+1)%p.length][1])<.001)throw Error("Duplicate adjacent vertices.");for(let j=i+1;j<p.length;j++){if(j===i+1||i===0&&j===p.length-1)continue;if(intersects(p[i],p[(i+1)%p.length],p[j],p[(j+1)%p.length]))throw Error("Self-intersecting boundary.");}}return p}
 function inside(p,a){let yes=false;for(let i=0,j=p.length-1;i<p.length;j=i++){if(on(p[j],p[i],a))return true;let [x,y]=p[i],[u,v]=p[j];if((y>a[1])!==(v>a[1])&&a[0]<(u-x)*(a[1]-y)/(v-y)+x)yes=!yes}return yes}
 const rect=z=>[[z.x,z.y],[z.x+z.w,z.y],[z.x+z.w,z.y+z.h],[z.x,z.y+z.h]];
-function fits(p,z){let r=rect(z);if(!r.every(a=>inside(p,a)))return false; // conservative: reject boundary crossings, except a shared collinear edge
-for(let i=0;i<4;i++)for(let j=0;j<p.length;j++){let a=r[i],b=r[(i+1)%4],c=p[j],d=p[(j+1)%p.length];if(intersects(a,b,c,d)&&!on(a,b,c)&&!on(a,b,d)&&!on(c,d,a)&&!on(c,d,b))return false} // also reject any polygon vertex strictly inside rectangle (concave notch)
-return !p.some(v=>v[0]>z.x+1e-7&&v[0]<z.x+z.w-1e-7&&v[1]>z.y+1e-7&&v[1]<z.y+z.h-1e-7)}
+function fits(p,z){
+ const r=rect(z);if(!r.every(a=>inside(p,a)))return false;
+ // Split each rectangle edge at ALL boundary intersections; every resulting
+ // open interval must be inside. This catches notches whose vertices lie
+ // exactly on rectangle edges, including shared collinear segments.
+ for(let i=0;i<4;i++){
+  const a=r[i],b=r[(i+1)%4],dx=b[0]-a[0],dy=b[1]-a[1],len=dx*dx+dy*dy;
+  const cuts=[0,1],param=q=>((q[0]-a[0])*dx+(q[1]-a[1])*dy)/len;
+  for(let j=0;j<p.length;j++){
+   const c=p[j],d=p[(j+1)%p.length],ex=d[0]-c[0],ey=d[1]-c[1],den=dx*ey-dy*ex;
+   if(Math.abs(den)>1e-12){const cx=c[0]-a[0],cy=c[1]-a[1],t=(cx*ey-cy*ex)/den,u=(cx*dy-cy*dx)/den;
+    if(t>=-1e-9&&t<=1+1e-9&&u>=-1e-9&&u<=1+1e-9)cuts.push(Math.max(0,Math.min(1,t)));
+   }else{for(const q of [c,d])if(on(a,b,q))cuts.push(Math.max(0,Math.min(1,param(q))))}
+  }
+  cuts.sort((a,b)=>a-b);for(let j=1;j<cuts.length;j++){if(cuts[j]-cuts[j-1]<1e-10)continue;let t=(cuts[j]+cuts[j-1])/2;if(!inside(p,[a[0]+t*dx,a[1]+t*dy]))return false}
+ }
+ return inside(p,[z.x+z.w/2,z.y+z.h/2])&&!p.some(v=>v[0]>z.x+1e-7&&v[0]<z.x+z.w-1e-7&&v[1]>z.y+1e-7&&v[1]<z.y+z.h-1e-7);
+}
 const overlap=(a,b)=>a.x<b.x+b.w-1e-7&&b.x<a.x+a.w-1e-7&&a.y<b.y+b.h-1e-7&&b.y<a.y+a.h-1e-7;
 function validZone(z,p,others){if(!z||!["house","nursery","tank","pack","road","reserve"].includes(z.type)||typeof z.name!=="string"||!z.name.trim()||z.name.length>100||![z.x,z.y].every(n=>finite(n,-20000,20000))||![z.w,z.h].every(n=>finite(n,.1,20000)))throw Error("Invalid zone dimensions/name.");if(!fits(p,z))throw Error("Zone must remain inside plot boundary.");if(others.some(a=>overlap(a,z)))throw Error("Zone overlaps an existing zone.");return z}
 function geo(text){let rows=parsePairs(text);if(rows.length<3||rows.some(([lat,lon])=>!finite(lat,-85,85)||!finite(lon,-180,180)))throw Error("Use latitude,longitude pairs.");let [lat,lon]=rows[0],cos=Math.cos(lat*Math.PI/180),p=rows.map(([a,b])=>[(b-lon)*111319.49*cos,(a-lat)*111319.49]);if(Math.max(...p.map(a=>Math.hypot(...a)))>10000)throw Error("Local projection limited to 10 km from origin.");return {points:polygon(p),origin:[lat,lon]}}
