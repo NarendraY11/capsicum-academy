@@ -46,7 +46,7 @@ jobs:
           persist-credentials: false
       - name: Install pinned browser test tooling (no project dependencies)
         run: |
-          npm install --no-save --ignore-scripts playwright@1.51.1
+          npm install --no-save --ignore-scripts playwright@1.51.1 axe-core@4.10.3
           npx playwright install --with-deps chromium
       - name: Test actual mobile-emulated browser and offline persistence
         run: |
