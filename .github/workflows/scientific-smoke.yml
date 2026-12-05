@@ -1,0 +1,62 @@
+name: Scientific upstream smoke tests
+on:
+  push:
+    paths:
+      - '.github/workflows/scientific-smoke.yml'
+      - 'ops38/upstream_smoke.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  greenlight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run pinned upstream default example
+        run: |
+          python3 -m venv /tmp/gl
+          /tmp/gl/bin/pip download --only-binary=:all: --no-deps greenlight==2.0.7 -d /tmp/gl-wheel
+          echo "67b24ac7138cea3cc91cbba801ba1a33114ff006921f28add4313817870eaf9e  /tmp/gl-wheel/greenlight-2.0.7-py2.py3-none-any.whl" | sha256sum -c -
+          /tmp/gl/bin/pip install /tmp/gl-wheel/greenlight-2.0.7-py2.py3-none-any.whl
+          /tmp/gl/bin/pip freeze
+          mkdir /tmp/gl-example
+          /tmp/gl/bin/python studio37/research_runner.py run-model greenlight --project /tmp/gl-example --output /tmp/gl-run --timeout 480
+          cat /tmp/gl-run/provenance.json
+          tail -n 30 /tmp/gl-run/stdout.log
+          find /tmp/gl-example -maxdepth 3 -type f -printf '%P %s bytes\n' | head -n 50
+  plantcv:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Execute PlantCV on upstream teaching photograph
+        run: |
+          python3 -m venv /tmp/pc
+          /tmp/pc/bin/pip install plantcv==4.11.3
+          /tmp/pc/bin/pip freeze
+          curl --fail --location --max-time 45 --max-filesize 15000000 'https://raw.githubusercontent.com/danforthcenter/plantcv-tutorial-v4-VIS-single-plant/main/imgs/1_B73_sand_C_2023-04-14_10%3A19%3A07.jpg' -o /tmp/tutorial.jpg
+          test "$(git hash-object /tmp/tutorial.jpg)" = "91aac2b63f21c776c0cf37534425e0d8d3166c76"
+          echo "Source: Donald Danforth Plant Science Center PlantCV VIS single plant tutorial, CC BY 4.0 repository license. Maize B73 teaching image, not capsicum disease diagnosis."
+          /tmp/pc/bin/python studio37/research_runner.py plantcv --image /tmp/tutorial.jpg --version 4.11.3 --threshold 140 --output /tmp/pc-run
+          /tmp/pc/bin/python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path("/tmp/pc-run")
+          j=json.loads((p/"provenance.json").read_text())
+          assert 0<j["pixels_selected"]<j["pixels_total"]
+          assert (p/"mask.png").stat().st_size>0
+          print("PlantCV genuine photo segmentation executed; no labelled mask validation or disease diagnosis")
+          PY
+  aquacrop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Locate official release example and run
+        run: python3 ops38/upstream_smoke.py
