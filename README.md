@@ -1,3 +1,6 @@
+# V5.0 foundation candidate
+Six-area shell, mission section navigation and URL state, explicit shared profile to DPR, clinic hub, combined backup preview and replacement restore, truthful local save indicator, updated manifest and model status. Legacy records and tools remain; backup validation is structural, cross-store writes not atomic, and migration/physical/accessibility review remain pending. AGMARKNET deferred.
+
 # V4.3 offline atlas extension
 Three additional licensed references (broad mite damage, bacterial wilt vascular necrosis, and hot-pepper anthracnose) stored locally with source attribution and hashes. Now 21 offline photos, 15 of 18 disease profiles have in-page reference images; the remaining three retain source-gallery links.
 

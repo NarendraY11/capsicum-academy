@@ -18,7 +18,7 @@ await page.evaluate(()=>o38Go("telemetry"));await page.getByRole("button",{name:
 await page.evaluate(()=>o38Go("vendors"));
 for(const [id,x] of [["vendor","TEST supplier"],["item","TEST structure"],["scope","TEST BOQ"],["base","100"],["excluded","20"],["tax","10"],["freight","5"]])await page.locator("#o38q"+id).fill(x);
 await page.getByRole("button",{name:"Save quotation",exact:true}).click();assert.ok((await page.locator("#view").innerText()).includes("₹135"));
-await page.evaluate(()=>go("home"));await page.locator("#nav").getByRole("button",{name:"50 Ton Production in One Acre"}).click();assert.equal(await page.evaluate(()=>window.document.getElementById("crumb").textContent),"50 Ton Production in One Acre");assert.ok((await page.locator("#view").innerText()).includes("50 Ton Production in One Acre"));
+await page.evaluate(()=>go("home"));await page.locator("#nav").getByRole("button",{name:"50 Ton Production in One Acre"}).click();assert.equal(await page.evaluate(()=>window.document.getElementById("crumb").textContent),"50 Ton Production in One Acre");await page.evaluate(()=>cap5Mission("all"));assert.ok((await page.locator("#view").innerText()).includes("50 Ton Production in One Acre"));
 const planned=await page.evaluate(()=>CAP50_CALCULATE({area:4046.86,layout:85,bed:.9,path:.5,rows:2,spacing:.3,stems:2,survival:95,weight:160,recovery:90,target:50,marketable:false,weeks:28,actualGross:0,actualAccepted:0}));
 assert.equal(planned.positions,16380);assert.equal(planned.saleable,45);
 assert.equal(await page.locator(".cap52-lesson").count(),6);
@@ -52,7 +52,7 @@ await page.evaluate(()=>o38Go("vendors"));assert.ok((await page.locator("#view")
 await page.evaluate(()=>o38Go("chapters"));assert.ok((await page.locator("#view").innerText()).includes("Root-zone hydraulics"));
 assert.ok((await page.locator("#view").innerText()).includes("Harvest grading, cold chain"));
 await page.evaluate(()=>o38Go("evidence"));assert.ok((await page.locator("#view").innerText()).includes("CIR-21246/2024"));
-await page.evaluate(()=>o38Go("production50"));
+await page.evaluate(()=>{o38Go("production50");cap5Mission("all")});
 assert.equal(await page.locator("#cap53-stage").inputValue(),"1");assert.equal(await page.locator("#cap53-loss-plants").inputValue(),"10000");assert.ok(await page.locator("#cap52-learn-0").isChecked());assert.ok((await page.locator("#cap52-register-rows").innerText()).includes("TEST zone"));assert.ok(await page.locator("#cap51-videos").getByRole("checkbox").first().isChecked());assert.equal(await page.evaluate(async()=>{let urls=Object.values(CAP50_MEDIA.photos).filter(x=>x.local).map(x=>x.url);let result=await Promise.all(urls.map(async u=>{let im=new Image();im.src=u;try{await im.decode();return im.naturalWidth>0}catch{return false}}));return result.filter(Boolean).length}),21,"offline local photo decoding");assert.equal(await page.locator(".cap51-atlas-item").count(),18);assert.ok(await page.locator("#cap50-check-goals-0").isChecked());
 assert.equal(await page.locator("input[id='cap50-target']").inputValue(),"40");
 assert.equal(await page.locator("#cap50-check-market-key").isChecked(),true);

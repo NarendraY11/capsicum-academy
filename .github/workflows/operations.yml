@@ -3,6 +3,10 @@ on:
   push:
     paths:
       - 'ops38/**'
+      - 'v5/**'
+      - 'integration35/**'
+      - 'studio37/**'
+      - 'manifest.webmanifest'
       - 'api/**'
       - 'index.html'
       - 'v3.css'
@@ -21,6 +25,7 @@ jobs:
         with:
           persist-credentials: false
       - run: |
+          node --check v5/shell.js
           node ops38/test-mandi.cjs
           node ops38/test-core.cjs
           node --check ops38/reader.js
@@ -45,3 +50,4 @@ jobs:
         run: |
           python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/capsicum-http.log 2>&1 &
           node ops38/test-browser.cjs
+          node v5/test-pages.cjs
