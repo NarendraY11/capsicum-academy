@@ -22,6 +22,8 @@ await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"})
 await page.waitForFunction(()=>{try{let j=JSON.parse(document.getElementById("o38probeout").textContent);return j.indexedDBMatch&&j.online===false}catch{return false}});
 await page.evaluate(()=>o38Go("vendors"));assert.ok((await page.locator("#view").innerText()).includes("TEST supplier"));
 await page.evaluate(()=>o38Go("chapters"));assert.ok((await page.locator("#view").innerText()).includes("Root-zone hydraulics"));
+assert.ok((await page.locator("#view").innerText()).includes("Harvest grading, cold chain"));
+await page.evaluate(()=>o38Go("evidence"));assert.ok((await page.locator("#view").innerText()).includes("CIR-21246/2024"));
 assert.deepEqual(errors,[]);console.log("PASS real Chromium mobile emulation: service worker, reload, offline reload, IndexedDB, local quote retention, telemetry, chapters");
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

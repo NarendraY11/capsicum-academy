@@ -31,6 +31,15 @@ def validate_config(items):
             or x["id"] in seen or x.get("metric") not in METRICS
             or not isinstance(x.get("zone"),str) or not 1<=len(x["zone"].strip())<=100):
             raise ValueError("Invalid or duplicate sensor configuration")
+        unit,lo,hi=METRICS[x["metric"]]
+        limits=x.get("limits")
+        if limits is not None and (not isinstance(limits,list) or len(limits)!=2
+            or any(type(v) not in (int,float) or not math.isfinite(v) for v in limits)
+            or not lo<=limits[0]<=limits[1]<=hi):
+            raise ValueError("Invalid configured inspection limits")
+        stale=x.get("stale_seconds",300)
+        if type(stale) is not int or not 30<=stale<=86400:
+            raise ValueError("Invalid stale_seconds")
         seen.add(x["id"])
         if x["metric"]=="pump" and not x["id"].startswith(("binary_sensor.","switch.")):
             raise ValueError("Pump state must be a binary_sensor or switch read-only observation")
@@ -70,21 +79,30 @@ def collect(items, base, token, opener):
         rows.append({"id":x["id"],"zone":x["zone"],"metric":x["metric"],"unit":unit,"value":val,"at":stamp})
     return {"schema":"capsicum-telemetry-v1","source":"home-assistant","capturedAt":captured,"readings":rows}
 
-def status(row, stale=300):
+def status(row, stale=300, limits=None):
     if row["value"] is None:
         return "UNAVAILABLE"
     age=(dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(row["at"].replace("Z","+00:00"))).total_seconds()
     if age < -120:
         return "CLOCK MISMATCH"
-    return "STALE" if age>stale else "RECEIVED"
+    if age>stale:return "STALE"
+    if limits is not None:
+        if row["value"]<limits[0]:return "BELOW CONFIGURED LIMIT"
+        if row["value"]>limits[1]:return "ABOVE CONFIGURED LIMIT"
+    return "RECEIVED"
 
-def dashboard(snapshot):
+def dashboard(snapshot, items=()):
+    config={x['id']:x for x in items}
+    def state(x):
+        c=config.get(x.get('id'),{})
+        return status(x,c.get('stale_seconds',300),c.get('limits'))
+    flags=sum(state(x)!='RECEIVED' for x in snapshot['readings'])
     def cell(s): return html.escape(str(s))
-    rows="".join("<tr>"+"".join("<td>"+cell(v)+"</td>" for v in (x["zone"],x["metric"],"—" if x["value"] is None else x["value"],x["unit"],x["at"],status(x)))+"</tr>" for x in snapshot["readings"])
+    rows="".join("<tr>"+"".join("<td>"+cell(v)+"</td>" for v in (x["zone"],x["metric"],"—" if x["value"] is None else x["value"],x["unit"],x["at"],state(x)))+"</tr>" for x in snapshot["readings"])
     return ("<!doctype html><html lang='en'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta http-equiv='refresh' content='30'><title>Capsicum local telemetry</title>"
     "<style>body{font:16px system-ui;background:#eef4ec;color:#203d35;margin:18px}table{border-collapse:collapse;background:white}td,th{padding:12px;border:1px solid #ccd8cf}a{color:#285d48}.scroll{overflow:auto}</style>"
     "<h1>Capsicum local sensor dashboard</h1><p>Read-only Home Assistant snapshots; automatic page refresh every 30 seconds. Received does not mean calibrated or safe. Local hardware alarms and safety interlocks remain independent.</p>"
-    "<p>Collected "+cell(snapshot["capturedAt"])+"</p><p><a href='/snapshot.json' download='capsicum-telemetry.json'>Download JSON for Capsicum Academy</a></p><div class='scroll'><table><thead><tr><th>Zone</th><th>Metric</th><th>Value</th><th>Unit</th><th>Sensor update</th><th>Status</th></tr></thead><tbody>"+rows+"</tbody></table></div></html>").encode()
+    "<p>Inspection flags: "+cell(flags)+" / "+cell(len(snapshot["readings"]))+" (not safety alarms; only while this page refreshes).</p><p>Collected "+cell(snapshot["capturedAt"])+"</p><p><a href='/snapshot.json' download='capsicum-telemetry.json'>Download JSON for Capsicum Academy</a></p><div class='scroll'><table><thead><tr><th>Zone</th><th>Metric</th><th>Value</th><th>Unit</th><th>Sensor update</th><th>Status</th></tr></thead><tbody>"+rows+"</tbody></table></div></html>").encode()
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -116,7 +134,7 @@ def main():
                 self.send_error(404);return
             if cached is None or time.monotonic()-collected>=30:
                 cached=collect(items,base,token,opener);collected=time.monotonic()
-            data=dashboard(cached) if self.path=="/" else json.dumps(cached,ensure_ascii=False).encode()
+            data=dashboard(cached,items) if self.path=="/" else json.dumps(cached,ensure_ascii=False).encode()
             self.send_response(200)
             self.send_header("Content-Type","text/html; charset=utf-8" if self.path=="/" else "application/json; charset=utf-8")
             self.send_header("Cache-Control","no-store")

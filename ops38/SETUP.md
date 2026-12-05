@@ -28,3 +28,5 @@ The 3.7 local runner is retained. Actual native model execution needs reviewed s
 
 ## Procurement
 Enter written current vendor quotations using common BOQ/scope and dated validity, including taxes, exclusions and freight only if not included already. No invented supplier quotes, ratings or prices. The original design/BOQ planner stays available. 
+
+Local gateway inspection flags: each private sensor configuration object may optionally specify `limits: [minimum, maximum]` in the configured metric's unit and `stale_seconds` (30–86400). Values must be set and reviewed for that farm; no default crop targets are assumed. The dashboard reports unavailable, stale, clock mismatch and out-of-range observations. It is a read-only, on-demand dashboard, not a background alarm, equipment controller or replacement for independent hardware safety protections.

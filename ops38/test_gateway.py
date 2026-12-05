@@ -25,6 +25,20 @@ class TestGateway(unittest.TestCase):
     def test_validation(self):
         with self.assertRaises(ValueError):m.validate_config([{"id":"sensor/../../api","metric":"temperature","zone":"Pilot"}])
         with self.assertRaises(ValueError):m.validate_config([{"id":"sensor.t","metric":"pump","zone":"Pilot"}])
+    def test_configured_alarms(self):
+        for limits in ([35,10],[0,99],[False,30],[float("nan"),30]):
+            with self.assertRaises(ValueError):m.validate_config([{"id":"sensor.t","metric":"temperature","zone":"Pilot","limits":limits}])
+        with self.assertRaises(ValueError):m.validate_config([{"id":"sensor.t","metric":"temperature","zone":"Pilot","stale_seconds":0}])
+        config=m.validate_config([{"id":"sensor.t","metric":"temperature","zone":"Pilot","limits":[15,30],"stale_seconds":120}])
+        row={"id":"sensor.t","zone":"Pilot","metric":"temperature","value":33,"unit":"°C","at":m.now()}
+        self.assertEqual(m.status(row,120,[15,30]),"ABOVE CONFIGURED LIMIT")
+        page=m.dashboard({"capturedAt":m.now(),"readings":[row]},config).decode()
+        self.assertIn("ABOVE CONFIGURED LIMIT",page)
+        self.assertIn("Inspection flags: 1 / 1",page)
+        row["value"]=12
+        self.assertEqual(m.status(row,120,[15,30]),"BELOW CONFIGURED LIMIT")
+        row["value"]=20
+        self.assertEqual(m.status(row,120,[15,30]),"RECEIVED")
     def test_dashboard_escapes_and_exposes_no_token(self):
         raw={"capturedAt":"now","readings":[{"zone":"<script>","metric":"temperature","value":None,"unit":"°C","at":"2026-12-05T00:00:00+00:00"}]}
         page=m.dashboard(raw).decode()
