@@ -1,2 +1,4 @@
 # Separate cloud setup (not provisioned)
 Only connected Supabase organization is Headline. No existing Supabase project was altered. Create an isolated project in a separately authorized organization, confirm costs, enable email/password Auth, create/confirm accounts, apply schema.sql, expose the table to authenticated users, verify two distinct accounts cannot access each other's rows. Enter only URL and sb_publishable_ key in the app. Never use a service-role secret. Manual push/pull with revision checks, session in memory, no background sync or signup/password recovery. Test login/logout, concurrent update and backup restore before use.
+
+3.8 adds combined offline export (legacyState and structuredRecords); existing manual cloud snapshot does not include IndexedDB. Use a separate authorized free project only when a slot is available. Do not pause or modify Headline or Heading380. See ops38/SETUP.md for restore formats and authorization tests.
