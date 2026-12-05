@@ -26,6 +26,7 @@ jobs:
           persist-credentials: false
       - run: |
           node --check v5/shell.js
+          node --check v5/education.js
           node ops38/test-mandi.cjs
           node ops38/test-core.cjs
           node --check ops38/reader.js

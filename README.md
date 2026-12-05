@@ -1,3 +1,6 @@
+# V5 educational foundation candidate
+Six additional original lessons, labeled plant schematic, 12 nutrient reference entries, six biological-control photo-gallery references, and a basic global search of destinations, mission chapters, symptoms and nutrients. Existing bilingual textbooks and assessments linked; full content and video review remains pending. No external media copied.
+
 # V5.0 foundation candidate
 Six-area shell, mission section navigation and URL state, explicit shared profile to DPR, clinic hub, combined backup preview and replacement restore, truthful local save indicator, updated manifest and model status. Legacy records and tools remain; backup validation is structural, cross-store writes not atomic, and migration/physical/accessibility review remain pending. AGMARKNET deferred.
 

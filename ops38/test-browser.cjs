@@ -18,7 +18,7 @@ await page.evaluate(()=>o38Go("telemetry"));await page.getByRole("button",{name:
 await page.evaluate(()=>o38Go("vendors"));
 for(const [id,x] of [["vendor","TEST supplier"],["item","TEST structure"],["scope","TEST BOQ"],["base","100"],["excluded","20"],["tax","10"],["freight","5"]])await page.locator("#o38q"+id).fill(x);
 await page.getByRole("button",{name:"Save quotation",exact:true}).click();assert.ok((await page.locator("#view").innerText()).includes("₹135"));
-await page.evaluate(()=>go("home"));await page.locator("#nav").getByRole("button",{name:"50 Ton Production in One Acre"}).click();assert.equal(await page.evaluate(()=>window.document.getElementById("crumb").textContent),"50 Ton Production in One Acre");await page.evaluate(()=>cap5Mission("all"));assert.ok((await page.locator("#view").innerText()).includes("50 Ton Production in One Acre"));
+await page.evaluate(()=>go("home"));await page.locator("#nav3bottom").getByRole("button",{name:/50 Ton/}).click();assert.equal(await page.evaluate(()=>window.document.getElementById("crumb").textContent),"50 Ton Production in One Acre");await page.evaluate(()=>cap5Mission("all"));assert.ok((await page.locator("#view").innerText()).includes("50 Ton Production in One Acre"));
 const planned=await page.evaluate(()=>CAP50_CALCULATE({area:4046.86,layout:85,bed:.9,path:.5,rows:2,spacing:.3,stems:2,survival:95,weight:160,recovery:90,target:50,marketable:false,weeks:28,actualGross:0,actualAccepted:0}));
 assert.equal(planned.positions,16380);assert.equal(planned.saleable,45);
 assert.equal(await page.locator(".cap52-lesson").count(),6);
