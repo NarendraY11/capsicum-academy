@@ -1,0 +1,30 @@
+# Illustrative ESP32 + SHT31 read-only node. Confirm board/pins/sensor model.
+# Never use this example to switch pumps or mains equipment.
+esphome:
+  name: capsicum-monitor
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+logger:
+api:
+  encryption:
+    key: !secret capsicum_api_key
+ota:
+  - platform: esphome
+    password: !secret capsicum_ota_password
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+sensor:
+  - platform: sht3xd
+    temperature:
+      name: "Capsicum Air Temperature"
+    humidity:
+      name: "Capsicum Relative Humidity"
+    address: 0x44
+    update_interval: 30s
