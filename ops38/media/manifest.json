@@ -1,0 +1,106 @@
+{
+  "drip": {
+    "file": "ops38/media/drip.jpg",
+    "sha256": "e33b7e3fb71e29117e83cfd7132a4e5633c05a0a689a5ceabf0b6c666de20f79",
+    "bytes": 44022,
+    "source": "https://commons.wikimedia.org/wiki/File:Drip_irrigation.jpg",
+    "license": "Public domain",
+    "credit": "United States Department of Agriculture"
+  },
+  "manifold": {
+    "file": "ops38/media/manifold.jpg",
+    "sha256": "7c58011d97468311bad3ae989628bdfeb31679d29f93c7a6968b4a4a8c60e161",
+    "bytes": 34793,
+    "source": "https://commons.wikimedia.org/wiki/File:Uninstalled_drip_irrigation_set_up.jpg",
+    "license": "CC BY 2.0",
+    "credit": "michael (Flickr)"
+  },
+  "ec": {
+    "file": "ops38/media/ec.jpg",
+    "sha256": "525089cccf2484d23420c7d2c1a58cc9a0127d90db6ca65cafdfe4c17b9a5364",
+    "bytes": 16888,
+    "source": "https://commons.wikimedia.org/wiki/File:Electrical_conductivity_meter.jpg",
+    "license": "CC BY-SA 2.5",
+    "credit": "Nuno Nogueira (Nmnogueira)"
+  },
+  "shears": {
+    "file": "ops38/media/shears.jpg",
+    "sha256": "306cc73beb49fb0e371150261bd5aa7728adc755fe1d88558078da2738df4792",
+    "bytes": 94827,
+    "source": "https://commons.wikimedia.org/wiki/File:Pruning_shears.jpg",
+    "license": "CC BY 2.0",
+    "credit": "barockschloss"
+  },
+  "trap": {
+    "file": "ops38/media/trap.jpg",
+    "sha256": "bf7b881c00299d93be3abbda698379857f75f7fe29bbdcf1d7c21858ab0fd791",
+    "bytes": 67224,
+    "source": "https://commons.wikimedia.org/wiki/File:Yellow_sticker_trap.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Wee Hong"
+  },
+  "phmeter": {
+    "file": "ops38/media/phmeter.jpg",
+    "sha256": "114cc26ee53918c7850cd4d65d84f6164238ae24c24a899375311a76ec483dbf",
+    "bytes": 16874,
+    "source": "https://commons.wikimedia.org/wiki/File:PH_meter.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Sarathkumaran Ranganathan"
+  },
+  "mildew": {
+    "file": "ops38/media/mildew.jpg",
+    "sha256": "d6ec358b1a9a155e30fdf924f393ac5165ced34195871f9cc16910ce60f9da73",
+    "bytes": 34974,
+    "source": "https://commons.wikimedia.org/wiki/File:5573619-PPT-powdery_mildew_(Leveillula_taurica).jpg",
+    "license": "CC BY 3.0",
+    "credit": "Dr. Parthasarathy Seethapathy, Amrita School of Agricultural Sciences, Bugwood.org"
+  },
+  "botrytis": {
+    "file": "ops38/media/botrytis.jpg",
+    "sha256": "063c97c405837165ef66c1b5a810613a44d69e90e48a7588329682738807c115",
+    "bytes": 39408,
+    "source": "https://commons.wikimedia.org/wiki/File:Paprika_Botrytisbefall-nah.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Schlaghecken Josef"
+  },
+  "sunscald": {
+    "file": "ops38/media/sunscald.jpg",
+    "sha256": "49846d3205c0b6e77e8368df6ce2eb65a6c6623924ddc83efb6b3db10b848b8d",
+    "bytes": 37784,
+    "source": "https://commons.wikimedia.org/wiki/File:5411486-PPT-Suncald_on_exposed_bell_pepper_fruit.jpg",
+    "license": "CC BY 3.0",
+    "credit": "Don Ferrin, Louisiana State University Agricultural Center, Bugwood.org"
+  },
+  "thrips": {
+    "file": "ops38/media/thrips.jpg",
+    "sha256": "1a5c663a8101b0fcc30310f5e928c4ee527b219ca9dd10f928ba8d6eef97bdee",
+    "bytes": 18522,
+    "source": "https://commons.wikimedia.org/wiki/File:Thrips_tabaci%2C_Frankliniella_occidentalis.jpg",
+    "license": "CC BY 3.0 US",
+    "credit": "Alton N. Sparks Jr., University of Georgia, Bugwood.org"
+  },
+  "whitefly": {
+    "file": "ops38/media/whitefly.jpg",
+    "sha256": "2745c8b1b6e8060d9394443f6bf507f414ff3ae9fe5840e680af9ed6ab5f1ccd",
+    "bytes": 41510,
+    "source": "https://commons.wikimedia.org/wiki/File:Bemisia_tabaci_from_USDA_1.jpg",
+    "license": "Public domain",
+    "credit": "Stephen Ausmus, USDA ARS"
+  },
+  "spider": {
+    "file": "ops38/media/spider.jpg",
+    "sha256": "52fe3466b496c1a60e6303957e11ef66abe4aaa3833444b505ebef777d6d4cb0",
+    "bytes": 53837,
+    "source": "https://commons.wikimedia.org/wiki/File:Tetranychus-urticae.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "J. Holopainen"
+  },
+  "phyt": {
+    "file": "ops38/media/phyt.jpg",
+    "sha256": "477d7aeb65a12e2994cf5cff45af4151c3f75f08416f403a04f7f444c75242bd",
+    "bytes": 59459,
+    "source": "https://commons.wikimedia.org/wiki/File:5411484-PPT-Phytophthora_blight_(Phytophthora_capsici).jpg",
+    "license": "CC BY 3.0",
+    "credit": "Don Ferrin, Louisiana State University Agricultural Center, Bugwood.org"
+  }
+}

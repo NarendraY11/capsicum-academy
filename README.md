@@ -1,3 +1,6 @@
+# Local visual assets
+13 licensed photographs acquired and stored as resized JPEGs with per-image credit, original source, license, and SHA-256 manifest. Service worker pre-caches the local photos. Videos still require internet. Ten original equipment illustrations available offline.
+
 # Visual guide refinement
 13 attributed external photographs; nine original equipment diagrams supplement the 7 equipment photo cards. Corrected soil tensiometer reference to Virginia Tech Extension. Quick visual shortcuts preserve the original handbook reading order. 
 

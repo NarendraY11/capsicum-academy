@@ -23,6 +23,7 @@ const planned=await page.evaluate(()=>CAP50_CALCULATE({area:4046.86,layout:85,be
 assert.equal(planned.positions,16380);assert.equal(planned.saleable,45);
 assert.equal(await page.locator(".cap51-atlas-item").count(),18);assert.equal(await page.locator(".cap51-tools-item").count(),16);
 assert.equal(await page.locator(".cap51-photo img").count(),13);assert.equal(await page.locator(".cap51-diagram").count(),10);
+const photoUrls=await page.evaluate(()=>Object.values(CAP50_MEDIA.photos).filter(x=>x.local).map(x=>x.url));assert.equal(photoUrls.length,13);for(const url of photoUrls){const res=await page.request.get(new URL(url,page.url()).href);assert.ok(res.ok(),url);assert.ok((await res.body()).length>1000,url)}
 await page.locator("#cap51-atlas-search").fill("थ्रिप्स");assert.equal(await page.locator(".cap51-atlas-item:visible").count(),1);
 await page.locator(".cap51-atlas-item:visible").getByRole("button",{name:"Read causes & prevention"}).click();assert.equal(await page.locator("#cap50-clinic-search").inputValue(),"Thrips");await page.locator("#cap50-clinic-search").fill("");await page.locator("#cap51-atlas-search").fill("");
 await page.locator("#cap51-tools-category").selectOption("Irrigation");assert.equal(await page.locator(".cap51-tools-item:visible").count(),4);await page.locator("#cap51-tools-category").selectOption("");
@@ -44,7 +45,7 @@ await page.evaluate(()=>o38Go("chapters"));assert.ok((await page.locator("#view"
 assert.ok((await page.locator("#view").innerText()).includes("Harvest grading, cold chain"));
 await page.evaluate(()=>o38Go("evidence"));assert.ok((await page.locator("#view").innerText()).includes("CIR-21246/2024"));
 await page.evaluate(()=>o38Go("production50"));
-assert.ok(await page.locator("#cap51-videos").getByRole("checkbox").first().isChecked());assert.equal(await page.locator(".cap51-atlas-item").count(),18);assert.ok(await page.locator("#cap50-check-goals-0").isChecked());
+assert.ok(await page.locator("#cap51-videos").getByRole("checkbox").first().isChecked());assert.equal(await page.evaluate(async()=>{let urls=Object.values(CAP50_MEDIA.photos).filter(x=>x.local).map(x=>x.url);let result=await Promise.all(urls.map(async u=>{let im=new Image();im.src=u;try{await im.decode();return im.naturalWidth>0}catch{return false}}));return result.filter(Boolean).length}),13,"offline local photo decoding");assert.equal(await page.locator(".cap51-atlas-item").count(),18);assert.ok(await page.locator("#cap50-check-goals-0").isChecked());
 assert.equal(await page.locator("input[id='cap50-target']").inputValue(),"40");
 assert.equal(await page.locator("#cap50-check-market-key").isChecked(),true);
 assert.equal(await page.locator("#cap50-check-market-data").isChecked(),false);
