@@ -27,10 +27,12 @@ def main():
         if len(matches)!=1:raise RuntimeError("Expected one release asset, found "+str([a["name"] for a in matches]))
         return matches[0]
     binary=choose(lambda n:"linux" in n and ("x86_64" in n or "x64" in n))
-    case=choose(lambda n:"test" in n or "case" in n)
+    cases=[a for a in assets if a["name"].endswith(".zip") and ("test" in a["name"].lower() or "case" in a["name"].lower())]
+    if len(cases)>1:raise RuntimeError("Multiple ambiguous test-case assets")
+    case=cases[0] if cases else None
     with tempfile.TemporaryDirectory() as tmp:
         root=pathlib.Path(tmp)
-        for a,target in [(binary,root/"bin"),(case,root/"case")]:
+        for a,target in [(binary,root/"bin")]+([(case,root/"case")] if case else []):
             data=get(a["browser_download_url"],200_000_000)
             digest=hashlib.sha256(data).hexdigest()
             if a.get("digest") and a["digest"]!="sha256:"+digest:raise RuntimeError("Release digest mismatch")
@@ -38,11 +40,12 @@ def main():
             target.mkdir();unpack(data,target)
         bins=[x for x in (root/"bin").rglob("*") if x.is_file() and x.name.lower() in ("aquacrop","aquacrop.exe")]
         if len(bins)!=1:raise RuntimeError("Unexpected binary archive structure")
-        lists=list((root/"case").rglob("ListProjects.txt"))
-        if len(lists)!=1:raise RuntimeError("Official project list not found")
+        lists=list((root/"case" if case else root/"bin").rglob("ListProjects.txt"))
+        if len(lists)!=1:raise RuntimeError("Official project list absent or ambiguous; no native simulation claimed. Archive entries: "+str([str(p.relative_to(root)) for p in root.rglob("*")][:60]))
         case_dir=lists[0].parent.parent
         exe=case_dir/"aquacrop"
-        shutil.copyfile(bins[0],exe);exe.chmod(0o700)
+        if bins[0].resolve()!=exe.resolve():shutil.copyfile(bins[0],exe)
+        exe.chmod(0o700)
         print("Example projects:",lists[0].read_text(errors="replace")[:1500])
         proc=subprocess.run([str(exe)],cwd=case_dir,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=480,check=False)
         print(proc.stdout.decode(errors="replace")[-6000:])
