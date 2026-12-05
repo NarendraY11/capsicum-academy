@@ -1,3 +1,6 @@
+# Capsicum Academy 3.7.1 — Farm studio integration and validation
+Adds opt-in Leaflet 1.9.4 / OpenStreetMap geographic map overlay with click-to-sketch boundaries, undo and import into the metric planner. Uses pinned CDN assets with integrity checks; network map loading is not yet tested on a physical browser. Existing SVG remains offline. Fixes a reproduced concave-boundary rectangle containment error; 32 regression checks passed. Adds local Python research runner for installed upstream GreenLight 2.0.7 and official AquaCrop executable, PlantCV thresholding, file provenance and ID-matched observed/predicted CSV generation. Upstream engines have not been installed or executed; HydroBuddy remains external. No paid infrastructure. No Headline/Heading380 changes.
+
 # Capsicum Academy 3.7 — Farm Design & Research
 Combined initial V3.6 and V3.7 release; prior curriculum, journal, DPR and 3.5 tools retained.
 ## Farm Design Studio
