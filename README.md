@@ -1,3 +1,6 @@
+# V4.2 expanded visual evidence
+Five more rights-cleared local photo references (aphids, leafminers, nematode root galls, bacterial spot, tomato spotted wilt virus), 18 total. Original licence/credit and hash verified by workflow; resized images remain under original licence. Six remaining profiles retain external photo galleries. Added Southern Paprika publisher-linked video (playback not independently reviewed).
+
 # Capsicum Academy 4.2 — Beginner to professional
 Six beginner lessons, 20 bilingual glossary entries, international Netherlands/New Zealand comparison and 10 adopt/pilot/avoid practices for a naturally ventilated polyhouse, 10-item completeness audit, editable weekly crop register with duplicate/weight validation and JSON export. Preserves existing task IDs, calculator settings and media progress; records are local only. Added 11 field-handbook subsections and five sources. Default plant density explicitly illustrative; local trial and commissioning required. No farm validation claim, paid service or aviation project changes.
 

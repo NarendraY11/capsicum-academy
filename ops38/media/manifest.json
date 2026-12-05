@@ -102,5 +102,45 @@
     "source": "https://commons.wikimedia.org/wiki/File:5411484-PPT-Phytophthora_blight_(Phytophthora_capsici).jpg",
     "license": "CC BY 3.0",
     "credit": "Don Ferrin, Louisiana State University Agricultural Center, Bugwood.org"
+  },
+  "bacterialspot": {
+    "file": "ops38/media/bacterialspot.jpg",
+    "sha256": "2ac4690d0d4d0d67ed81b13f9130167a9d2c61f8909af68ed34b6524da5b806f",
+    "bytes": 43014,
+    "source": "https://commons.wikimedia.org/wiki/File:Bacterial_leaf_spot_of_pepper_(Capsicum_sp.)_(43614805831).jpg",
+    "license": "CC0 1.0",
+    "credit": "Scot Nelson"
+  },
+  "spottedwilt": {
+    "file": "ops38/media/spottedwilt.jpg",
+    "sha256": "0904ad29ac56ee01ab7a1858328e571567ef1fe56aac9c4ea487fa4c1c7363fc",
+    "bytes": 51724,
+    "source": "https://commons.wikimedia.org/wiki/File:Pepper_infected_with_tomato_spotted_wilt_virus.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Carlos Gonzalez"
+  },
+  "aphid": {
+    "file": "ops38/media/aphid.jpg",
+    "sha256": "a351201fcf5403a417f645edfc86e2d5ccd73cb2859235b282065e5b1b70ac50",
+    "bytes": 33181,
+    "source": "https://commons.wikimedia.org/wiki/File:Paprika_mit_Blattlaus_Befall-2-Josef_Schlaghecken.jpg",
+    "license": "CC BY 4.0",
+    "credit": "Schlaghecken Josef"
+  },
+  "leafminer": {
+    "file": "ops38/media/leafminer.jpg",
+    "sha256": "cd48cb4da6e7dbba6b13103865b10271a3dd603f3f1b6edd0a9f2d83012184f4",
+    "bytes": 37844,
+    "source": "https://commons.wikimedia.org/wiki/File:2510028-PPT-Leafminer_fly_(Genus_Liriomyza).jpg",
+    "license": "CC BY 3.0",
+    "credit": "David Riley, University of Georgia, Bugwood.org"
+  },
+  "nematode": {
+    "file": "ops38/media/nematode.jpg",
+    "sha256": "88630659e8a1ab349a21f03c2c652bd1fece72c394d6ad8fd650a46d78ffe51d",
+    "bytes": 34200,
+    "source": "https://commons.wikimedia.org/wiki/File:Meloidogyne_incognita_at_Capsicum_spp_(01).jpg",
+    "license": "CC BY 3.0 US",
+    "credit": "Scott Bauer, USDA Agricultural Research Service, Bugwood.org"
   }
 }
