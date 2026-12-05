@@ -22,7 +22,7 @@ await page.evaluate(()=>go("home"));await page.locator("#nav").getByRole("button
 const planned=await page.evaluate(()=>CAP50_CALCULATE({area:4046.86,layout:85,bed:.9,path:.5,rows:2,spacing:.3,stems:2,survival:95,weight:160,recovery:90,target:50,marketable:false,weeks:28,actualGross:0,actualAccepted:0}));
 assert.equal(planned.positions,16380);assert.equal(planned.saleable,45);
 assert.equal(await page.locator(".cap51-atlas-item").count(),18);assert.equal(await page.locator(".cap51-tools-item").count(),16);
-assert.equal(await page.locator(".cap51-photo img").count(),13);assert.equal(await page.locator(".cap51-diagram").count(),9);
+assert.equal(await page.locator(".cap51-photo img").count(),13);assert.equal(await page.locator(".cap51-diagram").count(),10);
 await page.locator("#cap51-atlas-search").fill("थ्रिप्स");assert.equal(await page.locator(".cap51-atlas-item:visible").count(),1);
 await page.locator(".cap51-atlas-item:visible").getByRole("button",{name:"Read causes & prevention"}).click();assert.equal(await page.locator("#cap50-clinic-search").inputValue(),"Thrips");await page.locator("#cap50-clinic-search").fill("");await page.locator("#cap51-atlas-search").fill("");
 await page.locator("#cap51-tools-category").selectOption("Irrigation");assert.equal(await page.locator(".cap51-tools-item:visible").count(),4);await page.locator("#cap51-tools-category").selectOption("");
