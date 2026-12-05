@@ -1,3 +1,6 @@
+# V5 farm activity candidate
+Typed farm record entries share existing IndexedDB zone/batch IDs: irrigation, scouting, harvest, wage attendance, inventory, maintenance, purchase payments, expense payments, invoices and buyer receipts. Metrics use only typed records; legacy journal and weekly crop registration remain intact to prevent double count. No full accounting, invoice generation or payroll compliance claim. Existing quotation and BOQ tools linked, not automatically merged.
+
 # V5 educational foundation candidate
 Six additional original lessons, labeled plant schematic, 12 nutrient reference entries, six biological-control photo-gallery references, and a basic global search of destinations, mission chapters, symptoms and nutrients. Existing bilingual textbooks and assessments linked; full content and video review remains pending. No external media copied.
 
