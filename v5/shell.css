@@ -10,3 +10,15 @@ input[type=checkbox],input[type=radio]{width:20px;min-width:20px;height:20px;min
 /* Retain the familiar V4 sidebar and make mobile navigation compact. */
 .side{background:#171c36}.side .nav button.active{background:#c8f36d;color:#171c36}.side .nav button:hover:not(.active){background:#2b334d}.navgroup{color:#aebbd1}.logo{background:#c8f36d;color:#171c36}.v5hero{background:#193e32}.v5search{max-width:100%}.v5search input{min-width:0}.v5links button{white-space:normal}.main{align-self:start}.v5hero h1{font-size:clamp(1.5rem,3vw,2.2rem)}
 @media(max-width:850px){.side{position:sticky;top:0}.side .nav{max-width:100%;overflow:auto}.side .navgroup{display:none}.side .nav button{min-height:38px}.mobilebottom3{grid-template-columns:repeat(6,minmax(0,1fr))!important}.mobilebottom3 button{padding:6px 2px!important}.v5search label{font-size:12px}}
+
+/* Offline vector icons, meaningful labels and consistent alignment. */
+.v5navicon{width:20px;height:20px;flex:0 0 20px;display:inline-block;vertical-align:middle;color:inherit}
+#nav button{display:flex;align-items:center;gap:11px;text-align:left;min-height:44px}
+#nav button span{min-width:0;line-height:1.35;overflow-wrap:anywhere}
+#nav .navgroup{display:flex;align-items:center;gap:8px}
+#nav .navgroup .v5navicon{width:15px;height:15px;flex-basis:15px}
+#nav3bottom button strong{display:flex;justify-content:center;align-items:center;margin-bottom:3px}
+#nav3bottom .v5navicon{width:21px;height:21px}
+.v5mission button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.v5tiles button>.v5navicon{width:25px;height:25px;margin-bottom:7px;color:var(--accent)}
+@media(max-width:850px){#nav .navgroup{display:none}#nav button{min-height:44px}}
