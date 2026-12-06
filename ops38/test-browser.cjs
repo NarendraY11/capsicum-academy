@@ -5,7 +5,8 @@ try{
 const context=await browser.newContext({viewport:{width:412,height:915},deviceScaleFactor:2.625,isMobile:true,hasTouch:true,serviceWorkers:"allow"});
 const page=await context.newPage();let errors=[];page.on("pageerror",e=>errors.push(e.message));
 await page.goto("http://127.0.0.1:8080/",{waitUntil:"networkidle"});
-await page.evaluate(()=>navigator.serviceWorker.ready);
+await page.waitForFunction(()=>typeof CAP5_SNAPSHOT==="function",{},{timeout:10000});
+await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:20000});
 await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
 await page.evaluate(()=>o38Go("device"));
 await page.getByRole("button",{name:"Write test marker",exact:true}).click();

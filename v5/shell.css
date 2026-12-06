@@ -7,3 +7,6 @@ input[type=checkbox],input[type=radio]{width:20px;min-width:20px;height:20px;min
 :focus-visible{outline:3px solid #256b4b;outline-offset:3px}.side :focus-visible{outline-color:#b9e778}[hidden]{display:none!important}.top .tag{white-space:normal}.nav button{min-height:44px}
 @media(max-width:850px){.side{position:relative}.mobilebottom3 button{min-width:0;font-size:10px}.main{padding-bottom:100px}.v5metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.v5mission button{flex:1 1 140px}.top{flex-wrap:wrap}}
 @media print{.v5mission,.v5skip,.mobilebottom3{display:none!important}}
+/* Retain the familiar V4 sidebar and make mobile navigation compact. */
+.side{background:#171c36}.side .nav button.active{background:#c8f36d;color:#171c36}.side .nav button:hover:not(.active){background:#2b334d}.navgroup{color:#aebbd1}.logo{background:#c8f36d;color:#171c36}.v5hero{background:#193e32}.v5search{max-width:100%}.v5search input{min-width:0}.v5links button{white-space:normal}.main{align-self:start}.v5hero h1{font-size:clamp(1.5rem,3vw,2.2rem)}
+@media(max-width:850px){.side{position:sticky;top:0}.side .nav{max-width:100%;overflow:auto}.side .navgroup{display:none}.side .nav button{min-height:38px}.mobilebottom3{grid-template-columns:repeat(6,minmax(0,1fr))!important}.mobilebottom3 button{padding:6px 2px!important}.v5search label{font-size:12px}}

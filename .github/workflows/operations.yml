@@ -25,6 +25,7 @@ jobs:
         with:
           persist-credentials: false
       - run: |
+          node v5/test-entrypoint.cjs
           node --check v5/shell.js
           node --check v5/education.js
           node --check v5/ledger.js
@@ -51,5 +52,5 @@ jobs:
       - name: Test actual mobile-emulated browser and offline persistence
         run: |
           python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/capsicum-http.log 2>&1 &
-          node ops38/test-browser.cjs
           node v5/test-pages.cjs
+          node ops38/test-browser.cjs
