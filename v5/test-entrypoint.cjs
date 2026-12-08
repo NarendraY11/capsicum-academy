@@ -65,3 +65,19 @@ assert.equal(m515.interval({labels:[l515],sprays:[{...a515,labelId:""}]},"A","B"
 assert.equal(m515.valid({labels:[l515],sprays:[{...a515,product:"DIFFERENT"}]}),false);assert.equal(m515.valid({labels:[l515],sprays:[a515,a515]}),false);
 assert.equal(m515.repeated(["IRAC 28","FRAC 9"],["IRAC 28"]).join(","),"IRAC 28");
 console.log("V5.1.5 checks passed: evidence metadata, crop and scope checks, IST PHI/REI latest interval, missing evidence, duplicate rejection and resistance review.");
+
+const research516=fs.readFileSync("ops38/production-beginner.js","utf8"),mark516="/* V5.1.6 international research:";
+assert.ok(research516.includes(mark516));new vm.Script(research516);const ctx516={window:{}};vm.runInNewContext(research516.slice(research516.indexOf(mark516)),ctx516);
+const m516=ctx516.window.CAP516_MATH,d516=ctx516.window.CAP516_DATA,n516=(a,b)=>assert.ok(Math.abs(a-b)<0.001,String(a)+" != "+String(b));
+assert.equal(d516.countries.length,6);assert.equal(d516.sources.length,22);assert.equal(d516.benchmarks.length,8);assert.equal(d516.climate.length,12);assert.equal(d516.transfer.length,8);assert.equal(d516.trials.length,5);
+assert.ok(d516.countries.every(r=>r[7].every(i=>d516.sources[i])));assert.ok(d516.benchmarks.every(r=>d516.sources[r[5]]));
+const b516=m516.benchmark(10,4000,"gross",90);n516(b516.gross,40000);n516(b516.accepted,36000);n516(b516.acceptedDensity,9);
+n516(m516.benchmark(10,4000,"accepted",90).accepted,40000);assert.equal(m516.benchmark(10,4000,"gross",0),null);
+const c516=m516.climateMath(25,60,25,500,12);n516(c516.airVpd,1.26711);n516(c516.leafVpd,c516.airVpd);n516(c516.dli,21.6);assert.equal(m516.climateMath(25,101,null,500,12),null);assert.ok(m516.climateMath(25,100,20,500,12).leafVpd<0);
+const e516=m516.economics(1000,9,10,50,10000,100000,5);n516(e516.extraKg,1000);n516(e516.cash,40000);n516(e516.net,20000);n516(e516.breakEvenKg,600);n516(e516.payback,2.5);
+assert.equal(m516.economics(1000,9,10,0,10000,100000,5).breakEvenKg,null);assert.equal(m516.economics(1000,10,9,50,10000,100000,5).payback,null);
+const rows516=Array.from({length:4},()=>({ag:100,aa:90,aw:300,bg:120,ba:100,bw:350}));
+const x516=m516.trialMath(10,rows516);n516(x516.a,9);n516(x516.b,10);n516(x516.mean,1);assert.equal(x516.positive,4);n516(x516.bWater,3.5);assert.equal(m516.trialMath(10,rows516.slice(0,3)),null);assert.equal(m516.trialMath(10,[{...rows516[0],aa:101},...rows516.slice(1)]),null);
+const r516={id:"T",name:"TEST",scope:"TEST scope",cultivar:"TEST",control:"A protocol",treatment:"B protocol",stop:"Stop",units:"Independent units",start:"2026-12-08",end:"2026-12-08",area:10,independent:true,layout:["AB","BA","AB","AB"],results:null,notes:""};
+assert.ok(m516.validRecords([r516]));assert.equal(m516.validRecords([r516,r516]),false);assert.equal(m516.validRecord({...r516,independent:false}),false);assert.equal(m516.validRecord({...r516,end:"2026-02-30"}),false);assert.ok(m516.validRecord({...r516,results:rows516,notes:"Actual observations"}));
+console.log("V5.1.6 research checks passed: evidence links, yield basis, VPD/DLI, partial budget, paired blocks and record schema.");
