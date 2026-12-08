@@ -198,3 +198,15 @@ html{scroll-padding-top:16px;scroll-padding-bottom:90px}
 [data-cap518-theme=dark] #view:not([data-cap518-page=home]) :focus-visible{outline-color:#256b4b}
 [data-cap518-theme=dark] #cap517-university :focus-visible{outline-color:#b9e778}
 @media print{.cap518preferences,.cap518connection,.cap518missionlabel{display:none!important}#view{background:#fff!important;color:#203a30!important;padding:0!important;color-scheme:light!important}}
+
+/* V5.2.1 financial workbench and recovery screen */
+#cap521-dpr{min-width:0;overflow-wrap:anywhere}
+.cap521panel{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;min-width:0}
+.cap521panel .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px}
+#cap521-dpr button{min-height:44px}
+#cap521-dpr table{min-width:540px}
+#cap521-dpr .tablewrap{overflow:auto;max-width:100%;margin:12px 0}
+#cap521-dpr .v5metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.cap521recovery{position:fixed;z-index:110;top:12px;left:50%;transform:translateX(-50%);width:min(94vw,620px);max-height:90vh;overflow:auto;box-shadow:0 0 0 100vmax #0008}
+.cap521recovery button{min-height:44px;margin:4px}
+@media(max-width:480px){.cap521panel .fields{grid-template-columns:1fr}}
