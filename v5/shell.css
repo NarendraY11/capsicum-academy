@@ -43,3 +43,14 @@ input[type=checkbox],input[type=radio]{width:20px;min-width:20px;height:20px;min
 .cap513profile{min-width:0;overflow-wrap:anywhere}
 .cap513profile summary,#cap513-clinic>details>summary{padding:10px 0;cursor:pointer;line-height:1.5;font-weight:650}
 @media(max-width:480px){.cap513panel{padding:9px}.cap513comparegrid{grid-template-columns:1fr}.cap513grid{grid-template-columns:1fr}.cap513image{max-height:220px}}
+
+/* Laboratory phone-first forms, long unit labels and measured output. */
+#cap514-lab{min-width:0;overflow-wrap:anywhere}
+.cap514group{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;min-width:0}
+.cap514group .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.cap514group input,.cap514group select,.cap514group textarea{max-width:100%;min-width:0}
+.cap514group button{min-height:44px;white-space:normal}
+.cap514grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:8px}
+.cap514group details{margin:8px 0}
+.cap514group summary{padding:8px 0;font-weight:650;cursor:pointer}
+@media(max-width:480px){.cap514group{padding:9px}.cap514group .fields,.cap514grid{grid-template-columns:1fr}}
