@@ -96,3 +96,15 @@ const u517={"0-0":{read:true,note:"TEST practice",attempts:[{at:"2026-12-08T01:0
 assert.ok(m517.validStore(u517));assert.equal(m517.metrics(u517).read,1);assert.equal(m517.metrics(u517).practical,1);assert.equal(m517.metrics(u517).assessed,1);assert.equal(m517.metrics(u517).missed,1);assert.equal(m517.metrics(u517).mastered,0);
 assert.equal(m517.validStore({...u517,"bad":u517["0-0"]}),false);assert.equal(m517.validStore({"0-0":{...u517["0-0"],attempts:[{...u517["0-0"].attempts[0],answers:[5]}]}}),false);
 console.log("V5.1.7 university checks passed: 64 chapters, 68 bilingual + 120 retained English MCQs, four options, sources, glossary, scoring and record schema.");
+
+const ins519=ctx.window.CAP512_VALID_RECORDS,k519=JSON.stringify(["2026-12-05","TEST zone",0]),rec519={checks:[true,false,false,false,true],note:"Evidence",savedAt:"2026-12-05T05:00:00.000Z"};
+assert.equal(ins519({[k519]:rec519}),true);
+assert.equal(ins519({[k519]:{...rec519,note:""}}),false);
+assert.equal(ins519({[k519]:{...rec519,checks:[true]}}),false);
+assert.equal(ins519({["malformed"]:rec519}),false);
+assert.equal(m514.water(null),null);assert.equal(m514.hydraulic(1,2,30,1,20,Number.MIN_VALUE),null);assert.equal(m514.mass(1,50,Number.MIN_VALUE,"element",0,0),null);
+for(const [ec,expected] of [[.69,"No restriction indicated"],[.7,"Slight to moderate restriction indicated"],[3,"Slight to moderate restriction indicated"],[3.01,"Severe restriction indicated"]])assert.equal(m514.water({...w514,ec}).salinity,expected);
+for(const [sar,threshold,severe] of [[1,.7,.2],[4,1.2,.3],[8,1.9,.5],[15,2.9,1.3],[30,5,2.9]]){const water={...w514,na:sar*Math.sqrt(2)*22.9898};assert.equal(m514.water({...water,ec:threshold+.001}).inf,"No restriction indicated");assert.equal(m514.water({...water,ec:threshold}).inf,"Slight to moderate restriction indicated");assert.equal(m514.water({...water,ec:severe-.001}).inf,"Severe restriction indicated")}
+const shell519=fs.readFileSync("v5/shell.js","utf8"),sw519=fs.readFileSync("sw.js","utf8");new vm.Script(shell519);new vm.Script(sw519);assert.ok(!sw519.includes("self.skipWaiting()"));assert.match(sw519,/cache:'reload'/);assert.match(sw519,/cache.match\(key\)/);
+const urls519=JSON.parse(sw519.match(/const ASSETS=(\[[^\]]+\])/)[1].replaceAll("'","\""));assert.equal(new Set(urls519).size,urls519.length);for(const url of urls519)assert.ok(fs.existsSync(url),url);for(const m of html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="(\.\/[^"]+)"/g))assert.ok(urls519.includes(m[1]),"Asset not cached "+m[1]);
+console.log("V5.1.9 checks passed: inspection schema, extreme finite-output guards, FAO table boundary cases, versioned cache completeness and JavaScript syntax.");
