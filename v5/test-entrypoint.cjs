@@ -28,3 +28,23 @@ function traverse513(k,path){assert.ok(!path.includes(k),"cycle "+k);if(!d513.tr
 assert.equal(roots513.length,6);for(const k of roots513)traverse513(k,[]);assert.equal(seen513.size,Object.keys(d513.tree).length);
 for(const x of Object.values(d513.extra))assert.ok(x[1].every(k=>ids513.has(k)));
 console.log("V5.1.3 checks passed: photo credits, source references, comparison mappings and all symptom decision paths.");
+
+const lab514=fs.readFileSync("v5/education.js","utf8"),mark514="/* V5.1.4 laboratory workspace:";
+assert.ok(lab514.includes(mark514));new vm.Script(lab514);
+const ctx514={window:{}};vm.runInNewContext(lab514.slice(lab514.indexOf(mark514)),ctx514);
+const m514=ctx514.window.CAP514_MATH,near514=(a,b)=>assert.ok(Math.abs(a-b)<0.001,String(a)+" != "+String(b));
+const w514={ph:7.5,ec:1,na:45.9796,ca:40.078,mg:24.305,alk:150,basis:"caco3",hco:183.0504,co:0};
+const x514=m514.water(w514);near514(x514.sar,Math.sqrt(2));near514(x514.alkMeq,3);near514(x514.rsc,-1);near514(x514.hardness,200);
+assert.equal(x514.inf,"No restriction indicated");assert.equal(x514.salinity,"Slight to moderate restriction indicated");
+assert.equal(m514.water({...w514,ec:0.1}).inf,"Severe restriction indicated");assert.equal(m514.water({...w514,ca:0,mg:0}).sar,null);
+assert.equal(m514.water({...w514,na:-1}),null);assert.equal(m514.water({...w514,ph:15}),null);
+near514(m514.water({...w514,alk:183.0504,basis:"hco3"}).alkCaCO3,150);
+assert.equal(m514.water({...w514,hco:null}).rsc,null);
+assert.equal(m514.soil(1.5,"ece").reference,100);assert.equal(m514.soil(2.5,"ece").reference,86);assert.equal(m514.soil(2.5,"1:2").reference,null);assert.equal(m514.soil(20,"ece").reference,0);assert.equal(m514.soil(2,"ece",15),null);
+const h514=m514.hydraulic(4000,2,30,2000,20,60);near514(h514.flow,8);near514(h514.volume,4000);near514(h514.mm,2);near514(h514.kw,0.7264);assert.equal(m514.hydraulic(4000,2,30,2000,20,0),null);
+const b514=m514.mass(1,50,1000,"p2o5",10,250);near514(b514.elementKg,0.2182);near514(b514.total,228.2);near514(b514.delta,21.8);
+near514(m514.mass(1,50,1000,"k2o",0,0).added,415.05);assert.equal(m514.mass(1,50,0,"element",0,0),null);
+near514(m514.injector(100,20,100,"element"),200);assert.equal(m514.injector(100,20,0,"element"),null);
+assert.match(m514.compat("ca","phosphate"),/precipitation/);assert.match(m514.compat("sulfate","ca"),/precipitation/);assert.match(m514.compat("other","other"),/Not established safe/);
+const rec514={date:"2026-12-01",scope:"Zone A",method:"Lab / test",note:"TEST evidence",kind:"water",values:w514};assert.ok(ctx514.window.CAP514_VALID_RECORDS([rec514]));assert.equal(ctx514.window.CAP514_VALID_RECORDS([{...rec514,date:"2026-02-30"}]),false);assert.equal(ctx514.window.CAP514_VALID_RECORDS([{...rec514,values:{...w514,ec:-1}}]),false);
+console.log("V5.1.4 lab checks passed: SAR, RSC, alkalinity, ECe methods, hydraulics, nutrient mass, stock dilution, compatibility and observation validation.");
