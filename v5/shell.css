@@ -76,3 +76,18 @@ input[type=checkbox],input[type=radio]{width:20px;min-width:20px;height:20px;min
 .cap516block{border:1px solid var(--line);border-radius:10px;padding:10px;margin:12px 0;min-width:0}
 .cap516block legend{font-weight:650;padding:0 6px}
 @media(max-width:480px){.cap516panel{padding:9px}.cap516panel .fields,.cap516grid{grid-template-columns:1fr}}
+
+/* V5.1.7 accessible chapter reading and mobile exams. */
+#cap517-university{min-width:0;overflow-wrap:anywhere}
+#cap517-university .fields,.cap517grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;align-items:start}
+#cap517-university input,#cap517-university select,#cap517-university textarea{min-width:0;max-width:100%}
+#cap517-university button{min-height:44px;white-space:normal}
+.cap517panel,.cap517question{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;min-width:0}
+.cap517question legend{font-weight:650;padding:0 6px;max-width:100%;overflow-wrap:anywhere}
+.cap517option,#cap517-university label.check{display:flex;align-items:flex-start;gap:10px;padding:10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}
+.cap517option input,#cap517-university label.check input{width:auto;flex:none;margin-top:4px}
+.cap517chapter section{max-width:80ch;line-height:1.65}
+.cap517chapter section[lang=hi]{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.cap517hi{display:block;margin-top:4px}
+.cap517panel summary,.cap517chapter summary{padding:9px 0;font-weight:650;cursor:pointer}
+@media(max-width:480px){.cap517panel,.cap517question{padding:9px}#cap517-university .fields,.cap517grid{grid-template-columns:1fr}}
