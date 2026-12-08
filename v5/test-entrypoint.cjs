@@ -31,7 +31,7 @@ console.log("V5.1.3 checks passed: photo credits, source references, comparison 
 
 const lab514=fs.readFileSync("v5/education.js","utf8"),mark514="/* V5.1.4 laboratory workspace:";
 assert.ok(lab514.includes(mark514));new vm.Script(lab514);
-const ctx514={window:{}};vm.runInNewContext(lab514.slice(lab514.indexOf(mark514)),ctx514);
+const ctx514={window:{}};vm.runInNewContext(lab514.slice(lab514.indexOf(mark514),lab514.indexOf("/* V5.1.5 Indian IPM evidence desk.")),ctx514);
 const m514=ctx514.window.CAP514_MATH,near514=(a,b)=>assert.ok(Math.abs(a-b)<0.001,String(a)+" != "+String(b));
 const w514={ph:7.5,ec:1,na:45.9796,ca:40.078,mg:24.305,alk:150,basis:"caco3",hco:183.0504,co:0};
 const x514=m514.water(w514);near514(x514.sar,Math.sqrt(2));near514(x514.alkMeq,3);near514(x514.rsc,-1);near514(x514.hardness,200);
@@ -50,7 +50,7 @@ const rec514={date:"2026-12-01",scope:"Zone A",method:"Lab / test",note:"TEST ev
 console.log("V5.1.4 lab checks passed: SAR, RSC, alkalinity, ECe methods, hydraulics, nutrient mass, stock dilution, compatibility and observation validation.");
 
 const ipm515=fs.readFileSync("v5/education.js","utf8"),mark515="/* V5.1.5 Indian IPM evidence desk.";
-assert.ok(ipm515.includes(mark515));new vm.Script(ipm515);const ctx515={window:{},URL};vm.runInNewContext(ipm515.slice(ipm515.indexOf(mark515)),ctx515);
+assert.ok(ipm515.includes(mark515));new vm.Script(ipm515);const ctx515={window:{},URL};vm.runInNewContext(ipm515.slice(ipm515.indexOf(mark515),ipm515.indexOf("/* V5.1.7 university content:")),ctx515);
 const m515=ctx515.window.CAP515_MATH,d515=ctx515.window.CAP515_DATA;
 assert.equal(d515.evidence.length,3);assert.equal(d515.enemies.length,8);assert.equal(d515.groups.length,7);assert.ok(d515.evidence.every(r=>r.refs.every(i=>d515.sources[i])));
 const l515={id:"L",product:"TEST PRODUCT",formulation:"TEST formulation",reg:"TEST certificate",crop:"capsicum",target:"TEST target/method",setting:"TEST protected setting",reviewer:"TEST reviewer",reviewDate:"2026-12-01",label:"https://example.com/label",authority:"https://example.com/authority",phi:3,rei:24,checks:Array(8).fill(true)};
@@ -81,3 +81,18 @@ const x516=m516.trialMath(10,rows516);n516(x516.a,9);n516(x516.b,10);n516(x516.m
 const r516={id:"T",name:"TEST",scope:"TEST scope",cultivar:"TEST",control:"A protocol",treatment:"B protocol",stop:"Stop",units:"Independent units",start:"2026-12-08",end:"2026-12-08",area:10,independent:true,layout:["AB","BA","AB","AB"],results:null,notes:""};
 assert.ok(m516.validRecords([r516]));assert.equal(m516.validRecords([r516,r516]),false);assert.equal(m516.validRecord({...r516,independent:false}),false);assert.equal(m516.validRecord({...r516,end:"2026-02-30"}),false);assert.ok(m516.validRecord({...r516,results:rows516,notes:"Actual observations"}));
 console.log("V5.1.6 research checks passed: evidence links, yield basis, VPD/DLI, partial budget, paired blocks and record schema.");
+
+const uni517=fs.readFileSync("v5/education.js","utf8"),mark517="/* V5.1.7 university content:";
+assert.ok(uni517.includes(mark517));new vm.Script(uni517);
+const ctx517={};ctx517.window=ctx517;vm.createContext(ctx517);
+for(const file of ["textbook/part-1.js","textbook/part-2.js","textbook/part-3.js","study33/hindi-1.js","study33/hindi-2.js","study32/exams.js","study32/glossary.js"])vm.runInContext(fs.readFileSync(file,"utf8"),ctx517);
+vm.runInContext(uni517.slice(uni517.indexOf(mark517)),ctx517);
+const d517=ctx517.CAP517_DATA,m517=ctx517.CAP517_MATH;
+assert.equal(d517.chapters.length,64);assert.equal(new Set(d517.chapters.map(c=>c.id)).size,64);assert.equal(new Set(d517.chapters.map(c=>c.level)).size,4);assert.equal(d517.gloss.length,97);
+const qs517=d517.chapters.flatMap(c=>c.questions);assert.equal(qs517.length,188);assert.equal(qs517.filter(q=>q.kind==="bi").length,68);assert.equal(qs517.filter(q=>q.kind==="en").length,120);assert.equal(new Set(qs517.map(q=>q.id)).size,188);
+for(const c of d517.chapters){assert.ok(c.en.length>=5&&c.hi.length>=4&&c.hi.every(t=>/[\u0900-\u097F]/.test(t)));assert.ok(c.assignment.every(Boolean));assert.ok(c.sources.length&&c.sources.every(s=>ctx517.CAP517_CONTENT.sources[s]));assert.ok(c.questions.some(q=>q.kind==="bi"));for(const q of c.questions){assert.equal(q.options.length,4);assert.equal(new Set(q.options.map(x=>x[0])).size,4);assert.ok(q.prompt[0]&&q.why[0]);if(q.kind==="bi"){assert.ok(q.prompt[1]&&q.why[1]&&q.options.every(o=>o[1]));assert.equal(new Set(q.options.map(x=>x[1])).size,4);}}}
+const first517=d517.chapters[0];assert.equal(m517.score(first517,"bi",[0]).correct,1);assert.equal(m517.score(first517,"bi",[1]).missed.length,1);assert.equal(m517.score(first517,"en",[0,1,0]).correct,2);assert.equal(m517.score(first517,"bi",[]),null);assert.equal(m517.score(first517,"bi",[null]),null);assert.equal(m517.score(first517,"bi",[4]),null);
+const u517={"0-0":{read:true,note:"TEST practice",attempts:[{at:"2026-12-08T01:00:00.000Z",mode:"bi",answers:[1]}]}};
+assert.ok(m517.validStore(u517));assert.equal(m517.metrics(u517).read,1);assert.equal(m517.metrics(u517).practical,1);assert.equal(m517.metrics(u517).assessed,1);assert.equal(m517.metrics(u517).missed,1);assert.equal(m517.metrics(u517).mastered,0);
+assert.equal(m517.validStore({...u517,"bad":u517["0-0"]}),false);assert.equal(m517.validStore({"0-0":{...u517["0-0"],attempts:[{...u517["0-0"].attempts[0],answers:[5]}]}}),false);
+console.log("V5.1.7 university checks passed: 64 chapters, 68 bilingual + 120 retained English MCQs, four options, sources, glossary, scoring and record schema.");
