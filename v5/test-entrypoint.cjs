@@ -112,7 +112,7 @@ console.log("V5.1.9 checks passed: inspection schema, extreme finite-output guar
 const fin521=fs.readFileSync("v5/ledger.js","utf8"),mark521="/* V5.2.1 source-linked farm finance model";
 assert.ok(fin521.includes(mark521));new vm.Script(fin521);const ctx521={window:{}};vm.runInNewContext(fin521.slice(fin521.indexOf(mark521)),ctx521);
 const m521=ctx521.window.CAP521_FINANCE,near521=(a,b)=>assert.ok(Math.abs(a-b)<0.001,a+" != "+b);
-const x521={...m521.defaults,area:4046.8564224,gross:40,recovery:90,price:50,variable:5,loan:120000,rate:0,term:12,grace:0,equity:0,eligible:100000,subRate:50,subMonth:8,subMode:"cash",lag:1};
+const x521={...m521.defaults,area:4046.8564224,gross:40,recovery:90,price:50,variable:5,loan:120000,rate:0,term:12,grace:0,equity:0,eligible:100000,subRate:50,subMonth:8,subMode:"cash",lag:1,harvestMonths:8};
 const y521=m521.calc(x521);assert.ok(y521);near521(y521.accepted,36000);near521(y521.revenue,1800000);near521(y521.varCost,180000);near521(y521.subsidy,50000);near521(y521.debt,120000);near521(y521.loans[11].balance,0);near521(y521.months.reduce((s,m)=>s+m.receipt,0),y521.revenue);near521(y521.months.reduce((s,m)=>s+m.grant,0),50000);near521(y521.months.reduce((s,m)=>s+m.setup+m.ongoing+m.variable,0),y521.operating);near521(y521.months[11].closing,y521.yearEnd);
 assert.ok(y521.extraFunding>0);assert.ok(y521.receivables>0);near521(y521.be,(y521.fixed+y521.alloc+y521.interest)/45);
 const l521=m521.loanSchedule(120000,12,12,3);near521(l521[0].interest,1200);near521(l521[2].principal,0);near521(l521.reduce((s,m)=>s+m.principal,0),120000);near521(l521[11].balance,0);near521(l521[3].payment,l521[4].payment);
