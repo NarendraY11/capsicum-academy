@@ -1,1 +1,15 @@
 const fs=require("fs"),assert=require("node:assert/strict"),vm=require("node:vm");const html=fs.readFileSync("index.html","utf8");const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];assert.equal(scripts.filter(m=>!m[1].includes("src=")).length,2,"expected exactly two inline scripts");for(const m of scripts){if(!m[1].includes("src="))new vm.Script(m[2]);else{let src=m[1].match(/src="([^"]+)"/)?.[1];assert.ok(src&&fs.existsSync(src),src)}}for(const name of ["education","ledger","shell"]){let tag='<script src="./v5/'+name+'.js"></script>';assert.equal(html.split(tag).length,2);assert.ok(html.indexOf(tag)>html.indexOf('<script src="./ops38/reader.js">'))}assert.ok(html.trim().endsWith('<script src="./v5/shell.js"></script></body></html>'));console.log("HTML inline scripts parse and V5 modules load in correct document position");
+const opSource=fs.readFileSync("ops38/production-beginner.js","utf8"),marker="/* V5.1.2: stage-gated operating programme.";
+assert.ok(opSource.includes(marker));new vm.Script(opSource);
+const ctx={window:{}};vm.runInNewContext(opSource.slice(opSource.indexOf(marker)),ctx);
+const pace=ctx.window.CAP512_PACE,harvest=(id,date,zone,batch,gross,accepted)=>({id,date,zone,batch,kind:"harvest",detail:{type:"harvest",gross,accepted}});
+const records=[harvest("1","2026-12-01","A","X",1000,850),harvest("2","2026-12-02","B","Y",500,450),harvest("3","2026-11-30","A","X",500,400),{kind:"harvest",id:"legacy",zone:"A",batch:"X",date:"2026-12-01",quantity:900}];
+const p=pace(records,4046.86,50,10,"2026-12-01","2026-12-31","A","X");
+assert.equal(p.count,1);assert.equal(p.accepted,850);assert.equal(p.packout,85);assert.equal(p.remaining,49150);assert.equal(p.required,4915);assert.equal(p.scenarios[0].remaining,29150);
+assert.equal(pace(records,4046.86,50,0,"2026-12-01","2026-12-31","","").required,null);
+assert.equal(pace(records,0,50,10,"2026-12-01","2026-12-31","",""),null);
+assert.equal(pace(records,4046.86,50,10,"2026-02-30","2026-12-31","",""),null);
+assert.equal(pace([...records,records[0]],4046.86,50,10,"2026-12-01","2026-12-31","",""),null);
+assert.equal(pace([harvest("4","2026-12-01","A","X",100,120)],4046.86,50,10,"2026-12-01","2026-12-31","",""),null);
+assert.equal(pace([],4046.86,50,10,"2026-12-01","2026-12-31","","").packout,null);
+console.log("V5.1.2 pure pace checks passed: scoped date/zone/batch, legacy exclusion, invalid inputs, duplicates and zero weeks.");
