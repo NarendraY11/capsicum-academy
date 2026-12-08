@@ -54,3 +54,14 @@ input[type=checkbox],input[type=radio]{width:20px;min-width:20px;height:20px;min
 .cap514group details{margin:8px 0}
 .cap514group summary{padding:8px 0;font-weight:650;cursor:pointer}
 @media(max-width:480px){.cap514group{padding:9px}.cap514group .fields,.cap514grid{grid-template-columns:1fr}}
+
+#cap515-ipm{min-width:0;overflow-wrap:anywhere}
+.cap515panel{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;min-width:0}
+.cap515panel .fields,.cap515grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px;align-items:start}
+.cap515panel input,.cap515panel select,.cap515panel textarea{min-width:0;max-width:100%}
+.cap515panel button{min-height:44px;white-space:normal}
+.cap515panel label.check{display:flex;align-items:flex-start;gap:10px;padding:8px 0}
+.cap515panel label.check input{width:auto;flex:none;margin-top:4px}
+.cap515panel details{margin:8px 0}
+.cap515panel summary{padding:8px 0;font-weight:650;cursor:pointer}
+@media(max-width:480px){.cap515panel{padding:9px}.cap515panel .fields,.cap515grid{grid-template-columns:1fr}}

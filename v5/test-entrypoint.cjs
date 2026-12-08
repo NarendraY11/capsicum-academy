@@ -48,3 +48,20 @@ near514(m514.injector(100,20,100,"element"),200);assert.equal(m514.injector(100,
 assert.match(m514.compat("ca","phosphate"),/precipitation/);assert.match(m514.compat("sulfate","ca"),/precipitation/);assert.match(m514.compat("other","other"),/Not established safe/);
 const rec514={date:"2026-12-01",scope:"Zone A",method:"Lab / test",note:"TEST evidence",kind:"water",values:w514};assert.ok(ctx514.window.CAP514_VALID_RECORDS([rec514]));assert.equal(ctx514.window.CAP514_VALID_RECORDS([{...rec514,date:"2026-02-30"}]),false);assert.equal(ctx514.window.CAP514_VALID_RECORDS([{...rec514,values:{...w514,ec:-1}}]),false);
 console.log("V5.1.4 lab checks passed: SAR, RSC, alkalinity, ECe methods, hydraulics, nutrient mass, stock dilution, compatibility and observation validation.");
+
+const ipm515=fs.readFileSync("v5/education.js","utf8"),mark515="/* V5.1.5 Indian IPM evidence desk.";
+assert.ok(ipm515.includes(mark515));new vm.Script(ipm515);const ctx515={window:{},URL};vm.runInNewContext(ipm515.slice(ipm515.indexOf(mark515)),ctx515);
+const m515=ctx515.window.CAP515_MATH,d515=ctx515.window.CAP515_DATA;
+assert.equal(d515.evidence.length,3);assert.equal(d515.enemies.length,8);assert.equal(d515.groups.length,7);assert.ok(d515.evidence.every(r=>r.refs.every(i=>d515.sources[i])));
+const l515={id:"L",product:"TEST PRODUCT",formulation:"TEST formulation",reg:"TEST certificate",crop:"capsicum",target:"TEST target/method",setting:"TEST protected setting",reviewer:"TEST reviewer",reviewDate:"2026-12-01",label:"https://example.com/label",authority:"https://example.com/authority",phi:3,rei:24,checks:Array(8).fill(true)};
+const a515={id:"A",zone:"A",batch:"B",product:l515.product,labelId:"L",at:"2026-12-02T08:30",actual:"TEST application record",operator:"TEST",scopeConfirmed:true,groups:["IRAC 28"],note:""};
+const b515={...a515,id:"B",at:"2026-12-03T09:30"};
+const s515={labels:[l515],sprays:[a515,b515]};
+assert.equal(m515.valid(s515),true);assert.equal(m515.review(l515,"2026-12-02"),true);assert.equal(m515.review({...l515,crop:"Chilli"},"2026-12-02"),false);assert.equal(m515.review({...l515,phi:null},"2026-12-02"),false);assert.equal(m515.review({...l515,checks:Array(8).fill(false)},"2026-12-02"),false);
+assert.equal(m515.review({...l515,reviewDate:"2026-12-04"},"2026-12-02"),false);assert.equal(m515.labelValid({...l515,label:"javascript:alert(1)"}),false);assert.equal(m515.dateOK("2026-02-30"),false);assert.equal(m515.tsOK("2026-12-02T24:01"),false);
+const g515=m515.interval(s515,"A","B","2026-12-04T08:30",true);assert.equal(g515.harvest,Date.parse("2026-12-06T09:30+05:30"));assert.equal(g515.entry,Date.parse("2026-12-04T09:30+05:30"));assert.equal(g515.harvestPending,true);assert.equal(g515.entryPending,true);
+assert.equal(m515.interval(s515,"A","B","2026-12-06T09:30",true).harvestPending,false);assert.equal(m515.interval(s515,"A","B","2026-12-06T09:30",false).blocked,true);assert.equal(m515.interval(s515,"OTHER","B","2026-12-06T09:30",true).blocked,true);assert.equal(m515.interval(s515,"A","B","2026-12-02T09:30",true).blocked,true);
+assert.equal(m515.interval({labels:[l515],sprays:[{...a515,labelId:""}]},"A","B","2026-12-08T10:00",true).blocked,true);assert.equal(m515.interval({labels:[l515],sprays:[{...a515,scopeConfirmed:false}]},"A","B","2026-12-08T10:00",true).blocked,true);
+assert.equal(m515.valid({labels:[l515],sprays:[{...a515,product:"DIFFERENT"}]}),false);assert.equal(m515.valid({labels:[l515],sprays:[a515,a515]}),false);
+assert.equal(m515.repeated(["IRAC 28","FRAC 9"],["IRAC 28"]).join(","),"IRAC 28");
+console.log("V5.1.5 checks passed: evidence metadata, crop and scope checks, IST PHI/REI latest interval, missing evidence, duplicate rejection and resistance review.");
