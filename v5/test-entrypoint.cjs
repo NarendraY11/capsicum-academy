@@ -31,7 +31,7 @@ console.log("V5.1.3 checks passed: photo credits, source references, comparison 
 
 const lab514=fs.readFileSync("v5/education.js","utf8"),mark514="/* V5.1.4 laboratory workspace:";
 assert.ok(lab514.includes(mark514));new vm.Script(lab514);
-const ctx514={window:{}};vm.runInNewContext(lab514.slice(lab514.indexOf(mark514)),ctx514);
+const ctx514={window:{}};vm.runInNewContext(lab514.slice(lab514.indexOf(mark514),lab514.indexOf("/* V5.1.5 Indian IPM evidence desk.")),ctx514);
 const m514=ctx514.window.CAP514_MATH,near514=(a,b)=>assert.ok(Math.abs(a-b)<0.001,String(a)+" != "+String(b));
 const w514={ph:7.5,ec:1,na:45.9796,ca:40.078,mg:24.305,alk:150,basis:"caco3",hco:183.0504,co:0};
 const x514=m514.water(w514);near514(x514.sar,Math.sqrt(2));near514(x514.alkMeq,3);near514(x514.rsc,-1);near514(x514.hardness,200);
@@ -50,7 +50,7 @@ const rec514={date:"2026-12-01",scope:"Zone A",method:"Lab / test",note:"TEST ev
 console.log("V5.1.4 lab checks passed: SAR, RSC, alkalinity, ECe methods, hydraulics, nutrient mass, stock dilution, compatibility and observation validation.");
 
 const ipm515=fs.readFileSync("v5/education.js","utf8"),mark515="/* V5.1.5 Indian IPM evidence desk.";
-assert.ok(ipm515.includes(mark515));new vm.Script(ipm515);const ctx515={window:{},URL};vm.runInNewContext(ipm515.slice(ipm515.indexOf(mark515)),ctx515);
+assert.ok(ipm515.includes(mark515));new vm.Script(ipm515);const ctx515={window:{},URL};vm.runInNewContext(ipm515.slice(ipm515.indexOf(mark515),ipm515.indexOf("/* V5.1.7 university content:")),ctx515);
 const m515=ctx515.window.CAP515_MATH,d515=ctx515.window.CAP515_DATA;
 assert.equal(d515.evidence.length,3);assert.equal(d515.enemies.length,8);assert.equal(d515.groups.length,7);assert.ok(d515.evidence.every(r=>r.refs.every(i=>d515.sources[i])));
 const l515={id:"L",product:"TEST PRODUCT",formulation:"TEST formulation",reg:"TEST certificate",crop:"capsicum",target:"TEST target/method",setting:"TEST protected setting",reviewer:"TEST reviewer",reviewDate:"2026-12-01",label:"https://example.com/label",authority:"https://example.com/authority",phi:3,rei:24,checks:Array(8).fill(true)};
