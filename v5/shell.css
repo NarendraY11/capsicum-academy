@@ -22,3 +22,7 @@ input[type=checkbox],input[type=radio]{width:20px;min-width:20px;height:20px;min
 .v5mission button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .v5tiles button>.v5navicon{width:25px;height:25px;margin-bottom:7px;color:var(--accent)}
 @media(max-width:850px){#nav .navgroup{display:none}#nav button{min-height:44px}}
+
+/* Distinguish prose links without relying on color. */
+#view a:not([role=button]){text-decoration:underline;text-underline-offset:0.15em}
+#view a:focus-visible,#view [tabindex="0"]:focus-visible{outline:3px solid #256b4b;outline-offset:3px}
