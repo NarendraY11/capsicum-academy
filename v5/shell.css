@@ -26,3 +26,20 @@ input[type=checkbox],input[type=radio]{width:20px;min-width:20px;height:20px;min
 /* Distinguish prose links without relying on color. */
 #view a:not([role=button]){text-decoration:underline;text-underline-offset:0.15em}
 #view a:focus-visible,#view [tabindex="0"]:focus-visible{outline:3px solid #256b4b;outline-offset:3px}
+
+/* Advanced plant clinic: phone-first, no horizontal photo scrolling. */
+#cap513-clinic{min-width:0}
+.cap513panel{border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;min-width:0}
+.cap513choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.cap513choices button{min-height:48px;text-align:left;white-space:normal}
+.cap513grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:10px;align-items:start}
+.cap513comparegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cap513photo{margin:0;border:1px solid var(--line);border-radius:12px;min-width:0;overflow:hidden}
+.cap513image{min-height:105px;aspect-ratio:4/3;background:var(--soft);display:flex;align-items:center;justify-content:center;padding:8px}
+.cap513image img{width:100%;height:100%;object-fit:contain;max-height:260px}
+.cap513image button{min-height:48px;white-space:normal;font-size:14px}
+.cap513photo figcaption{padding:10px;overflow-wrap:anywhere}
+.cap513photo figcaption p{font-size:14px}
+.cap513profile{min-width:0;overflow-wrap:anywhere}
+.cap513profile summary,#cap513-clinic>details>summary{padding:10px 0;cursor:pointer;line-height:1.5;font-weight:650}
+@media(max-width:480px){.cap513panel{padding:9px}.cap513comparegrid{grid-template-columns:1fr}.cap513grid{grid-template-columns:1fr}.cap513image{max-height:220px}}
