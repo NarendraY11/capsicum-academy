@@ -91,3 +91,110 @@ input[type=checkbox],input[type=radio]{width:20px;min-width:20px;height:20px;min
 .cap517hi{display:block;margin-top:4px}
 .cap517panel summary,.cap517chapter summary{padding:9px 0;font-weight:650;cursor:pointer}
 @media(max-width:480px){.cap517panel,.cap517question{padding:9px}#cap517-university .fields,.cap517grid{grid-template-columns:1fr}}
+
+/* V5.1.8 · compact, task-first workspace. No remote fonts or assets. */
+:root{--cap518-focus:#256b4b;--cap518-nav:#193e32;--cap518-navactive:#e6f1e8}
+html{scroll-padding-top:16px;scroll-padding-bottom:90px}
+.main{max-width:1160px;min-width:0}
+#view{min-width:0;overflow-wrap:anywhere}
+#view :where(.card,.cap50-panel,.fields,.grid,.v5metrics,.v5tiles){min-width:0;max-width:100%}
+#view :where(input,select,textarea){min-width:0;max-width:100%}
+#view :where(img,video,canvas,svg){max-width:100%}
+#view button{white-space:normal;overflow-wrap:anywhere}
+#view .tablewrap{max-width:100%;overflow:auto}
+#view :where(.fields,.cap50-fields)>label{min-width:0;font-size:.875rem;line-height:1.45}
+#view :where(.fields,.cap50-fields) :where(input:not([type=radio]):not([type=checkbox]),select,textarea){font-size:1rem;min-height:44px}
+#view :where(.cap517chapter,.bookarticle,.study32chapter) p{line-height:1.75;max-width:76ch}
+.cap518hero{margin-bottom:12px}
+.cap518hero h1{margin:8px 0 12px}
+.cap518hero button{display:inline-flex;align-items:center;gap:7px;min-height:48px;margin:6px 6px 0 0}
+.cap518hero button.cap518heroSecondary{background:transparent;color:#fff;border:1px solid #c0d5c8}
+.cap518today,.cap518dashboard,.cap518more{margin:12px 0}
+.cap518tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:9px}
+.cap518tasks button{display:flex;align-items:center;gap:12px;text-align:left;min-height:76px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px}
+.cap518tasks button>.v5navicon{width:26px;height:26px;flex-basis:26px;color:var(--accent)}
+.cap518tasks button>span:nth-child(2){flex:1;min-width:0}
+.cap518tasks button small{display:block;font-size:.82rem;font-weight:450;margin-top:3px}
+.cap518tasks button>span:last-child{font-size:1.3rem;color:var(--muted)}
+.cap518dashboard .v5metrics{margin:8px 0}
+.cap518more summary,.cap518preferences summary{min-height:44px;padding:10px 0}
+.cap518preferences{margin:6px 0 12px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.cap518preferences summary>.v5navicon{margin-right:5px}
+.cap518preferences[open]{padding-bottom:10px}
+.cap518connection{color:var(--muted);font-size:.8rem;margin:0 0 8px}
+.v5search{margin-bottom:12px!important}
+.v5search label{font-size:.875rem}
+.v5search input{font-size:1rem;min-height:44px}
+.v5mission{display:block}
+.cap518missionlabel{display:none}
+.cap518missionbuttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px}
+.cap518missionbuttons button{width:100%;justify-content:flex-start;text-align:left;min-height:48px;font-size:.86rem;padding:10px}
+.v5metrics article,.v5tiles button,.v5mission button{background:var(--surface)}
+.cap517chapter{padding:clamp(12px,3vw,22px)}
+.cap517chapter h4{margin-top:1.1em;margin-bottom:.45em}
+[data-cap518-reading=large] #view :where(p,li,label,summary,button,td,th){font-size:max(1.125rem,1em);line-height:1.7}
+[data-cap518-reading=large] #view :where(input,select,textarea){font-size:1.125rem}
+@media(max-width:850px){
+ .side{position:relative;top:auto;padding:10px 12px}
+ .side .nav{max-width:100%;padding:3px 0;scrollbar-width:thin}
+ .side .brand{min-width:0;gap:8px}
+ .side .brand>div{min-width:0}
+ .side .navselect3{max-width:48%;font-size:.8rem;min-height:44px}
+ .main{padding:14px 12px calc(102px + env(safe-area-inset-bottom))}
+ .top{margin-bottom:8px;padding-bottom:8px}
+ .top .tag{font-size:.72rem}
+ .mobilebottom3{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+ .mobilebottom3 button{min-height:54px!important;min-width:0;font-size:10px;line-height:1.2;padding:4px 1px!important;overflow-wrap:anywhere}
+ .mobilebottom3 button strong{margin-bottom:4px}
+ .cap518missionlabel{display:block;font-size:.875rem}
+ .cap518missionlabel select{font-size:1rem;min-height:48px}
+ .cap518missionbuttons{display:none}
+ .cap518hero button{width:100%;justify-content:center}
+ .cap518tasks{grid-template-columns:1fr}
+ .v5metrics{gap:8px}
+ .v5metrics article{padding:11px}
+ .v5metrics strong{font-size:1.08rem}
+ #view .card{padding:14px}
+ #view .fields,#view .cap50-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
+ #view .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
+ #view :where(.cap517chapter,.bookarticle,.study32chapter) p{font-size:1rem;line-height:1.75}
+}
+@media(max-width:380px){
+ .main{padding-left:9px;padding-right:9px}
+ .side{padding-left:8px;padding-right:8px}
+ #view .card{padding:11px}
+ #view .fields,#view .cap50-fields{grid-template-columns:1fr}
+ .v5metrics strong{font-size:1rem}
+ .cap518dashboard .v5metrics{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+/* Dark outer shell and explicitly adapted workspaces. Legacy diagrams and
+   historically hard-coded palettes remain light; no inversion of photos. */
+:root[data-cap518-theme=dark]{color-scheme:dark;--bg:#111a20;--surface:#1c2b32;--text:#eff6f2;--muted:#b9cbc3;--line:#41564f;--accent:#a8dfa8;--soft:#263c34;--shadow:none}
+[data-cap518-theme=dark] body{background:var(--bg);color:var(--text)}
+[data-cap518-theme=dark] .side{background:#111a20}
+[data-cap518-theme=dark] .top .eyebrow{color:#b9cbc3}
+[data-cap518-theme=dark] .top .tag{color:#eff6f2;background:#263c34}
+[data-cap518-theme=dark] .mobilebottom3{background:#1c2b32;border-color:#41564f}
+[data-cap518-theme=dark] .mobilebottom3 button{color:#d5e5dd}
+[data-cap518-theme=dark] .mobilebottom3 button.active{background:#d4efb1;color:#17352c}
+[data-cap518-theme=dark] .cap518preferences select,[data-cap518-theme=dark] .v5search input{background:var(--surface);color:var(--text);border-color:var(--line)}
+[data-cap518-theme=dark] .v5searchResults button,[data-cap518-theme=dark] #v5searchResults button{background:#a8dfa8;color:#17352c}
+[data-cap518-theme=dark] .cap518preferences label,[data-cap518-theme=dark] .v5search label{color:var(--muted)}
+[data-cap518-theme=dark] :focus-visible{outline-color:#b9e778}
+[data-cap518-theme=dark] #view{color-scheme:light;--bg:#f5f7f3;--surface:#fff;--text:#203a30;--muted:#53655c;--line:#d6e1d9;--accent:#256b4b;--soft:#e6f1e8;--shadow:0 2px 12px #00000009;color:var(--text);background:#f5f7f3;border-radius:14px;padding:10px}
+[data-cap518-theme=dark] #view[data-cap518-page=home]{color-scheme:dark;--bg:#111a20;--surface:#1c2b32;--text:#eff6f2;--muted:#b9cbc3;--line:#41564f;--accent:#a8dfa8;--soft:#263c34;color:var(--text);background:transparent;padding:0}
+[data-cap518-theme=dark] #view[data-cap518-page=home] .card{background:var(--surface)}
+[data-cap518-theme=dark] #view[data-cap518-page=home] .v5tiles button,[data-cap518-theme=dark] #view[data-cap518-page=home] .v5metrics article{background:var(--surface)}
+[data-cap518-theme=dark] #view[data-cap518-page=home] section.card>button{background:#a8dfa8;color:#17352c}
+[data-cap518-theme=dark] #view[data-cap518-page=home] .v5hero{background:#193e32}
+[data-cap518-theme=dark] #cap517-university{color-scheme:dark;--surface:#1c2b32;--text:#eff6f2;--muted:#b9cbc3;--line:#41564f;--accent:#a8dfa8;--soft:#263c34;background:var(--surface);color:var(--text)}
+[data-cap518-theme=dark] #cap517-university .card,[data-cap518-theme=dark] #cap517-university .v5metrics article{background:var(--surface);color:var(--text)}
+[data-cap518-theme=dark] #cap517-university :where(input,select,textarea){background:var(--surface);color:var(--text)}
+[data-cap518-theme=dark] #cap517-university :where(label,small,.muted){color:var(--muted)}
+[data-cap518-theme=dark] #cap517-university .pill{background:var(--soft);color:var(--accent)}
+[data-cap518-theme=dark] #cap517-university button{background:#a8dfa8;color:#17352c}
+[data-cap518-theme=dark] #cap517-university a{color:#a8dfa8}
+[data-cap518-theme=dark] #view:not([data-cap518-page=home]) :focus-visible{outline-color:#256b4b}
+[data-cap518-theme=dark] #cap517-university :focus-visible{outline-color:#b9e778}
+@media print{.cap518preferences,.cap518connection,.cap518missionlabel{display:none!important}#view{background:#fff!important;color:#203a30!important;padding:0!important;color-scheme:light!important}}
