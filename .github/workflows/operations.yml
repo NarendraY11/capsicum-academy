@@ -28,6 +28,7 @@ jobs:
       - run: |
           node v5/test-entrypoint.cjs
           node cloud/test530.cjs
+          node cloud/test530-account.cjs
           node --check v5/shell.js
           node --check v5/education.js
           node --check v5/ledger.js

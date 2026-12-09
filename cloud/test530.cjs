@@ -17,3 +17,9 @@ assert.equal(a.validConfig({enabled:true,url:"https://abcdefghijklmnopqrst.supab
 assert.equal(a.ownerDecision(null,id),"new");assert.equal(a.ownerDecision(id,id),"existing");assert.throws(()=>a.ownerDecision(id,"22222222-2222-2222-2222-222222222222"),/another cloud account/);assert.throws(()=>a.ownerDecision(null,null),/Sign in/);assert.equal(a.previewEmail({previewOnly:true},"cap530-test-003@cap.in"),true);assert.equal(a.previewEmail({previewOnly:true},"cap530-test-004@cap.in"),true);assert.equal(a.previewEmail({previewOnly:true},"real@example.invalid"),false);console.log("V5.3.0 preview-account and device-ownership guards passed.");
 
 assert.equal(a.initialPlan(null,snap({done:{},notes:{},start:"",log:[]},[]),b).kind,"pull");assert.equal(a.initialPlan(null,l,r).kind,"review");assert.equal(a.initialPlan(b,l,r).kind,"merge");console.log("Automatic first-device reconciliation guards passed.");
+
+assert.equal(a.initialPlan(null,l,r,l).kind,"review");
+const initialized=snap({done:{},settings:{area:4046.86}},[]);
+assert.equal(a.initialPlan(null,initialized,r,initialized).kind,"pull");
+assert.equal(a.initialPlan(null,snap({done:{x:true},settings:{area:4046.86}},[]),r,initialized).kind,"review");
+(async()=>{const requests=[];let response;const c=a.createClient({...config,current:true},async(url,opt)=>{requests.push({url,opt});return {ok:true,status:200,json:async()=>response}});response={user:{id},access_token:"mock-token",expires_in:3600};await c.signin("fixture","mock");response=[{revision:61,payload:b}];await c.publish(60,b);assert.equal(requests.at(-1).opt.method,"PATCH");assert.ok(requests.at(-1).url.includes("revision=eq.60"));assert.equal(JSON.parse(requests.at(-1).opt.body).user_id,undefined);response=[];await assert.rejects(c.publish(61,b),/Concurrent/);console.log("Current-state CAS and revision >60 passed")})().catch(e=>{console.error(e);process.exitCode=1});
