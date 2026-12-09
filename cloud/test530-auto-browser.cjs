@@ -40,17 +40,17 @@ async function restore(p,data){await p.locator("#cap530restoreTools summary").cl
 (async()=>{const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});try{
 const contexts=[],pages=[];for(let i=0;i<2;i++){const ctx=await browser.newContext({viewport:{width:390,height:900},serviceWorkers:"block",acceptDownloads:true});contexts.push(ctx);await ctx.route("**/*",routeRequest);const p=await ctx.newPage();p.on("dialog",d=>d.accept());pages.push(p);await p.goto(local+"/",{waitUntil:"domcontentloaded"});await ready(p);await openCloud(p)}
 const [a,b]=pages;
-await zone(a,"auto-zone-a");await openCloud(a);await login(a);assert.equal(writes,1);
-const base=await snapshot(a);assert.ok(base.structuredRecords.records.some(r=>r.id==="auto-zone-a"));
+await zone(a,"auto-zone-a");await a.evaluate(()=>{state.done["0-0"]=true;state.v3??={};state.v3.dpr={area:4046.86,yield:12};save()});await openCloud(a);await login(a);assert.equal(writes,1);
+const base=await snapshot(a);assert.ok(base.structuredRecords.records.some(r=>r.id==="auto-zone-a"));assert.equal(base.legacyState.done["0-0"],true);assert.equal(base.legacyState.v3.dpr.yield,12);
 assert.equal(await a.locator("#cap530restoreTools").count(),0);assert.equal(await button(a,"export").count(),1);
 await login(b);assert.deepEqual(await snapshot(b),base);assert.equal(writes,1);
 await contexts[0].setOffline(true);await zone(a,"auto-offline");assert.ok((await snapshot(a)).structuredRecords.records.some(r=>r.id==="auto-offline"));
 await zone(b,"auto-online");await openCloud(b);
 // Wait for the throttled automatic upload, no manual publish action.
-await b.waitForFunction(()=>document.querySelector("#cap530root [data-status]")?.textContent==="All saved progress is up to date.",{},{timeout:45000});
+for(let i=0;i<90&&!revisions.at(-1)?.payload.structuredRecords.records.some(r=>r.id==="auto-online");i++)await new Promise(r=>setTimeout(r,500));assert.ok(revisions.at(-1)?.payload.structuredRecords.records.some(r=>r.id==="auto-online"),"Automatic second device upload not observed");
 await contexts[0].setOffline(false);await openCloud(a);
 await a.waitForFunction(async()=>{const x=await CAP5_SNAPSHOT();return x.structuredRecords.records.some(r=>r.id==="auto-online")&&x.structuredRecords.records.some(r=>r.id==="auto-offline")},{},{timeout:60000});
-await button(b,"retry").click();await b.waitForFunction(async()=>{const x=await CAP5_SNAPSHOT();return x.structuredRecords.records.some(r=>r.id==="auto-offline")},{},{timeout:30000});assert.deepEqual(await snapshot(a),await snapshot(b));
+await button(b,"retry").click();await b.waitForFunction(async()=>{const x=await CAP5_SNAPSHOT();return x.structuredRecords.records.some(r=>r.id==="auto-offline")},{},{timeout:30000});assert.deepEqual(await snapshot(a),await snapshot(b));assert.equal((await snapshot(b)).legacyState.done["0-0"],true);assert.equal((await snapshot(b)).legacyState.v3.dpr.yield,12);
 assert.deepEqual(revisions[0].payload,base);assert.ok(writes>=3);
 await button(b,"logout").click();await button(b,"login").waitFor({state:"visible"});await button(b,"email").fill("cap530-test-004@cap.in");await button(b,"password").fill("synthetic-password-not-real");await button(b,"login").click();await waitStatus(b,"linked to another cloud account");
 console.log("Automatic sync fixture: first upload, fresh device restore, offline edits, merge, preserved revision and account guard passed.");
