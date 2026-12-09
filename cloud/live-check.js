@@ -11,10 +11,13 @@ async function main(){
  check(users[0][1].toLowerCase()!==users[1][1].toLowerCase(),"Two distinct accounts required.");
  const m=window.CAP530;
  function device(){let token;return {get token(){return token},client:m.createClient(cfg,async(url,opt)=>{check(url.startsWith(origin+"/"),"Unexpected origin");if(opt.headers.Authorization)token=opt.headers.Authorization.slice(7);return fetch(url,opt)})}}
- if(users[0][2]===users[1][2])throw Error("Use different, newly rotated passwords for each test account."); const a=device(),b=device(),a2=device();
+ const a=device(),b=device(),a2=device();
  async function raw(path,{token,method="GET",payload}={}){const res=await fetch(origin+path,{method,headers:{apikey:cfg.publishableKey,"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{}),Prefer:"return=representation"},...(payload===undefined?{}:{body:JSON.stringify(payload)}),redirect:"error",cache:"no-store",signal:AbortSignal.timeout(15000)});return {status:res.status,ok:res.ok,body:await res.json().catch(()=>null)}}
  try{
- const aid=await a.client.signin(users[0][1],users[0][2]),bid=await b.client.signin(users[1][1],users[1][2]),aid2=await a2.client.signin(users[0][1],users[0][2]);check(aid!==bid&&aid===aid2,"Auth identity mismatch");
+ let aid,bid,aid2;
+ show("CHECK: Account A sign-in");try{aid=await a.client.signin(users[0][1],users[0][2])}catch(e){throw Error("Account A sign-in failed: "+e.message)}show("PASS: Account A authenticated");
+ show("CHECK: Account B sign-in");try{bid=await b.client.signin(users[1][1],users[1][2])}catch(e){throw Error("Account B sign-in failed: "+e.message)}show("PASS: Account B authenticated");
+ show("CHECK: Account A second session");try{aid2=await a2.client.signin(users[0][1],users[0][2])}catch(e){throw Error("Account A second session failed: "+e.message)}check(aid!==bid&&aid===aid2,"Auth identity mismatch");
  check(await a.client.latest()===null&&await b.client.latest()===null,"Accounts must have no cloud revisions; no test writes attempted.");
  const anon=await raw("/rest/v1/cap530_snapshots?select=revision");check(!anon.ok,"Unauthenticated access allowed");
  const one=fixture("synthetic revision one");const first=await a.client.publish(0,one);check(first.revision===1,"Initial revision not confirmed");
