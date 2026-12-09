@@ -1,2 +1,2 @@
-/* Fail closed. Set these ONLY after a separately authorized Capsicum project passes schema and two-account tests. Never use a secret or Heading380 project. */
-window.CAP530_CONFIG=Object.freeze({enabled:false,url:"",publishableKey:""});
+/* Controlled V5.3.0 application trial. Only the dedicated project public key, never a privileged key. Production and localhost remain disabled. */
+(function(){const preview=/^capsicum-academy-[a-z0-9-]+-narendray112050-5804s-projects\.vercel\.app$/.test(location.hostname);window.CAP530_CONFIG=Object.freeze({enabled:preview,previewOnly:true,url:"https://ybvahrmdkyhofytiwtvn.supabase.co",publishableKey:"sb_publishable_EEKItiqYhZx4XuH1SG1Z3w_Rcc4HDf6"})})();
