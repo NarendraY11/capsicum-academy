@@ -1,0 +1,17 @@
+-- Capsicum Academy ONLY: ybvahrmdkyhofytiwtvn. Never apply to Heading380.
+-- 2026-12-09: migration 20261209012435 applied cloud/schema530.sql
+-- (outer transaction delimiters omitted for migration runner).
+-- Migration 20261209012444 applied the following restriction.
+-- Reproducible, idempotent hardening; already applied to the dedicated project.
+revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
+-- Verification: public.cap530_snapshots RLS enabled; anonymous SELECT denied;
+-- authenticated SELECT and column INSERT granted, UPDATE and DELETE denied.
+-- Rolled-back synthetic two-identity SQL tests passed owner read/insert,
+-- cross-account read/insert denial, immutable revisions, duplicate/gap rejection,
+-- malformed/oversize rejection, and anonymous JWT rejection.
+-- After testing: zero users, zero snapshots; security advisor returned zero lints.
+-- Performance advisor reported two auth_rls_initplan findings despite existing
+-- scalar SELECT wrappers; review separately. No production client activation.
+-- Pending: actual Auth settings, confirmed accounts, password recovery,
+-- API-level sessions, concurrent transactions, two physical devices and
+-- combined backup export/restore. Keep config530.js fail-closed until verified.
