@@ -251,3 +251,31 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.25}h1{font-size:clamp(1.7rem,3vw,2
 @media(max-width:850px){.shell{display:block}.side{height:auto;position:relative;overflow:visible;padding:10px 14px;border:0;border-bottom:1px solid var(--line);gap:0}.side #nav,.sidefoot{display:none}.side .brand{display:flex;align-items:center;width:100%;gap:10px}.side .brand>div:nth-child(2){flex:1;min-width:0}.side .brand small{font-size:.67rem!important}.side .navselect3{display:block;flex:0 1 42%;min-width:0;max-width:42%;height:44px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:.78rem;padding:7px}.main{padding:16px 14px calc(100px + env(safe-area-inset-bottom));max-width:760px}.top #crumb{font-size:1.25rem}.top .eyebrow{font-size:.65rem}.top .tag{font-size:.65rem;max-width:48%;text-align:center}.cap540-toolbar>details{flex-basis:130px}.mobilebottom3{background:var(--surface);border-top:1px solid var(--line);padding:5px 2px calc(5px + env(safe-area-inset-bottom));grid-template-columns:repeat(6,minmax(0,1fr))!important}.mobilebottom3 button{color:var(--muted);font-size:.7rem;min-height:54px!important;border-radius:10px;font-weight:650;line-height:1.25}.mobilebottom3 button.active{color:#155b3a;background:#e3efe6}.mobilebottom3 .v5navicon{width:22px;height:22px}.cap518tasks,.cap540-list{grid-template-columns:1fr}#view{gap:12px}#view .cap540-next button{width:100%;margin:6px 0 0}#view .fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}}
 @media(max-width:380px){.main{padding-left:11px;padding-right:11px}.side{padding-left:10px;padding-right:10px}.side .brand{font-size:.9rem}.side .logo{width:34px;height:34px}.cap540-overview article{padding:11px}.cap540-toolbar>details{padding:0 9px;flex-basis:125px}.mobilebottom3 button{font-size:.64rem}}
 @media(prefers-contrast:more){:root{--line:#71867a;--muted:#35483c}[data-cap518-theme=dark]{--line:#8fa79a;--muted:#e0ece4}}
+
+/* R2–R9: task-first module entry points, stable reading and input surfaces. */
+#view .capUX-intro{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:clamp(14px,3vw,22px);color:var(--text);min-width:0}
+.capUX-intro h2{margin:0 0 6px;font-size:1.35rem}.capUX-intro p{color:var(--muted);margin:0 0 12px;font-size:.94rem;line-height:1.5}
+.capUX-actions,.capUX-onboard-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:8px}
+#view .capUX-actions button,#view .capUX-onboard-actions button{display:flex;align-items:center;gap:9px;text-align:left;padding:12px;background:var(--soft);color:var(--text);border:1px solid var(--line);min-height:48px;font-size:.9rem;overflow-wrap:anywhere}
+.capUX-actions button .v5navicon,.capUX-onboard-actions button .v5navicon{flex:0 0 21px;color:var(--accent)}
+.capUX-module-nav,.capUX-onboard{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:0 12px;margin:10px 0}
+.capUX-module-nav summary,.capUX-onboard summary{min-height:44px;padding:12px 0;font-weight:650;font-size:.9rem;cursor:pointer;line-height:1.4}
+.capUX-module-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;padding:0 0 12px}
+#view .capUX-module-links button{background:var(--soft);color:var(--text);text-align:left;border:1px solid var(--line)}
+.capUX-onboard>p{font-size:.9rem;color:var(--muted);margin-bottom:12px}.capUX-onboard-actions{padding:0 0 12px}
+#view :is(.cap521panel,.cap514group,.cap515panel,.cap516panel,.cap517panel,.cap513panel){border-radius:14px;padding:clamp(12px,2vw,18px);margin:14px 0;scroll-margin-top:18px}
+#view :is(.cap521panel,.cap514group,.cap515panel,.cap516panel,.cap517panel)>h3{font-size:1.1rem;margin:0 0 8px}#view .cap517chapter{max-width:80ch;margin:12px auto;padding:clamp(15px,3vw,28px);line-height:1.75}#view .cap517chapter p{max-width:72ch;line-height:1.75}#view .cap517chapter h3{font-size:1.3rem}#view .cap517chapter h4{font-size:1.05rem}
+#view .cap517question{padding:14px;margin:14px 0}#view .cap517option{min-height:44px;align-items:center}#view .cap517option input{flex:none}
+#view .cap513choices button{padding:12px;text-align:left}#view .cap513photo figcaption{padding:12px}#view .cap513photo figcaption p{line-height:1.5}
+#view .cap50-panel{scroll-margin-top:18px}#view .cap518missionlabel select{min-height:48px}
+#view :is(.cap521panel,.cap514group,.cap515panel,.cap516panel,.cap517panel) .fields{margin:10px 0 14px}
+#view [role=status]:not(:empty){overflow-wrap:anywhere}#view .cap530-review{border-color:var(--line)}#view .cap530-review [data-conflict] summary{min-height:44px}
+[data-cap518-theme=dark] #view:not([data-cap518-page=home]):not([data-cap518-page=cloud]){background:#f5f7f3;color:#203a30;padding:10px;border-radius:16px}
+[data-cap518-theme=dark] #view:not([data-cap518-page=home]):not([data-cap518-page=cloud]) .capUX-intro,[data-cap518-theme=dark] #view:not([data-cap518-page=home]):not([data-cap518-page=cloud])>.cap540-pageindex{background:#fff;color:#203a30;border-color:#d6e1d9}
+[data-cap518-theme=dark] #view:not([data-cap518-page=home]):not([data-cap518-page=cloud])>.cap540-pageindex button{background:#e6f1e8;color:#203a30}
+[data-cap518-theme=dark] #view #cap517-university .capUX-module-nav{background:#1c2b32;color:#eff6f2;border-color:#41564f}
+[data-cap518-theme=dark] #view #cap517-university .capUX-module-nav button{background:#263c34;color:#eff6f2;border-color:#41564f}
+[data-cap518-theme=dark] #view #cap517-university :where(.cap517panel,.cap517chapter,.cap517question){color:var(--text)}
+@media(max-width:480px){#view .capUX-intro{padding:14px}.capUX-actions,.capUX-onboard-actions{grid-template-columns:1fr 1fr}.capUX-actions button span{min-width:0}.capUX-actions button{font-size:.82rem!important}.capUX-module-links{grid-template-columns:1fr}#view .cap517chapter{padding:15px}#view .cap517chapter p{font-size:1rem}#view :is(.cap521panel,.cap514group,.cap515panel,.cap516panel) .fields{grid-template-columns:1fr}}
+@media(max-width:350px){.capUX-actions,.capUX-onboard-actions{grid-template-columns:1fr}}
+@media print{.capUX-intro,.capUX-module-nav,.capUX-onboard{display:none!important}}
