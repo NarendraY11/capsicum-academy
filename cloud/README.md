@@ -21,3 +21,6 @@ Read-only recheck: dedicated project ACTIVE_HEALTHY, RLS enabled, anon SELECT de
 
 ## Navigation certification follow-up
 #158: first mocked cloud publish succeeded; second browser inspection did not become visible. Added pre-success UI paint and connected-state assertions with sanitized DOM diagnostics, plus Settings round trip. Not confirmed until exact CI passes. Live backup/restore and recovery remain mandatory.
+
+## Workflow #159 root cause
+Cloud fixture failed at sign-in: status said connected and badge was true but inspect was invisible. Diagnostic connectedDisplay:block was for badge, not actual panel. paint used b("connected") while also setting data-connected on the badge; subsequent querySelector selected the badge. R13 follow-up separates the badge data-session-active marker from the panel's data-connected selector. Added explicit selector uniqueness, visibility and logout assertions. Memory-only session design and device binding retained; no database writes or credential changes. Await end-to-end mocked regression, then real preview tests and recovery delivery before release.

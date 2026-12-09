@@ -40,7 +40,26 @@ for(const dim of cases)for(const theme of ["light","dark"]){
   report.cases.push(entry);if(entry.errors.length)report.failures.push({viewport:dim.name,theme,route:id,errors:entry.errors,violations:entry.violations});
   console.log("R13-NAV",dim.name,theme,id,entry.errors.length?JSON.stringify(entry.errors):"PASS");
  }
- for(const [name,trigger,dialog] of [["search","cap550SearchButton","cap550Search"],["menu","cap550MenuButton","cap550Menu"]]){const entry={viewport:dim.name,theme,route:"dialog-"+name,screenshot:dim.name+"-"+theme+"-dialog-"+name+".png",errors:[]};try{await p.evaluate(()=>go("home"));await p.locator("#"+trigger).click();if(name==="search")await p.locator("#v5search").fill("wilt");await p.screenshot({path:path.join(out,entry.screenshot),animations:"disabled",timeout:10000});entry.violations=await p.evaluate(async flags=>{const a=await axe.run(document,{runOnly:{type:"tag",values:flags}});return a.violations.map(x=>({id:x.id,impact:x.impact,targets:x.nodes.map(n=>n.target)}))},flags);if(entry.violations.some(x=>["serious","critical"].includes(x.impact)))entry.errors.push("Serious/critical dialog accessibility violation");await p.keyboard.press("Escape");if(await p.locator("#"+dialog).evaluate(d=>d.open))entry.errors.push("Escape did not dismiss dialog")}catch(e){entry.errors.push(e.message)}report.dialogs.push(entry);if(entry.errors.length)report.failures.push(entry)}
+ for(const [name,trigger,dialog] of [["search","cap550SearchButton","cap550Search"],["menu","cap550MenuButton","cap550Menu"]]){
+ const entry={viewport:dim.name,theme,route:"dialog-"+name,screenshot:dim.name+"-"+theme+"-dialog-"+name+".png",errors:[]};const d=p.locator("#"+dialog);
+ try{
+ await p.evaluate(()=>go("home"));await p.locator("#"+trigger).click({timeout:7000});await d.waitFor({state:"visible",timeout:5000});
+ if(name==="search")await p.locator("#v5search").fill("wilt");
+ await p.screenshot({path:path.join(out,entry.screenshot),animations:"disabled",timeout:10000});
+ entry.violations=await p.evaluate(async flags=>{const a=await axe.run(document,{runOnly:{type:"tag",values:flags}});return a.violations.map(x=>({id:x.id,impact:x.impact,targets:x.nodes.map(n=>n.target),summary:x.nodes.map(n=>n.failureSummary)}))},flags);
+ if(entry.violations.some(x=>["serious","critical"].includes(x.impact)))entry.errors.push("Serious/critical dialog accessibility violation");
+ await p.keyboard.press("Escape");await d.waitFor({state:"hidden",timeout:2000});
+ if(await d.evaluate(e=>e.open))entry.errors.push("Escape did not dismiss dialog");
+ if(await p.evaluate(()=>document.activeElement.id)!==trigger)entry.errors.push("Dialog did not restore focus to its trigger");
+ }catch(e){entry.errors.push(e.message)}
+ finally{
+ // Never mask the failure, but recover the test state so the next dialog can be captured independently.
+ if(await d.evaluate(e=>e.open)){try{await d.locator(".cap550-close").click({timeout:3000});await d.waitFor({state:"hidden",timeout:3000})}catch(e){entry.errors.push("Close control failed: "+e.message);await d.evaluate(e=>{if(e.open)e.close()})}}
+ }
+ if(!fs.existsSync(path.join(out,entry.screenshot)))entry.errors.push("Screenshot missing");
+ report.dialogs.push(entry);if(entry.errors.length)report.failures.push(entry);
+ console.log("R13-NAV",dim.name,theme,entry.route,entry.errors.length?JSON.stringify(entry.errors):"PASS");
+ }
  await ctx.close();
 }
 }finally{await browser.close();fs.writeFileSync(path.join(out,"report.json"),JSON.stringify(report,null,2));console.log("R13-NAV matrix:",report.cases.length,"route cases;",report.dialogs.length,"dialog cases;",report.failures.length,"failed");if(report.failures.length)console.log(JSON.stringify(report.failures));}
