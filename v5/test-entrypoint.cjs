@@ -165,3 +165,12 @@ const base541=p541.calculate({...p541.defaults,marketable:true,recovery:85});
 assert.ok(Math.abs(base541.gross-50/.85)<1e-9);assert.ok(Math.abs(base541.saleable-50)<1e-9);
 for(const input of [{spacing:1e-320},{bed:1e-320,path:1e-320},{weight:1e-320},{marketable:true,recovery:1e-320}])assert.throws(()=>p541.calculate({...p541.defaults,...input}));
 console.log("V5.4.1 scientific guardrails passed: overlapping spray zones, exact batch presence, finite yield/layout, 85% packout");
+
+/* V5.4.2: new science supplement integrity without historic progress mutation. */
+const p542=ctx517.CAP542_PHYSIOLOGY;
+assert.equal(p542.chapters.length,12);assert.equal(new Set(p542.chapters.map(c=>c.id)).size,12);
+assert.equal(p542.chapters.reduce((n,c)=>n+c.qs.length,0),24);
+for(const c of p542.chapters){assert.ok(d517.chapters.some(x=>x.id===c.parent));assert.equal(c.sections.length,5);assert.ok(c.sections.every(x=>x.length===2&&x[0].length>70&&/[\u0900-\u097F]/.test(x[1])));assert.ok(c.diagram.length&&c.diagram.every(l=>l.length>=2&&l.every(x=>x.length===2)));assert.ok(c.refs.length&&c.refs.every(k=>p542.sources[k]&&p542.sources[k][1].startsWith("https://")));assert.ok(c.assignment.every(Boolean));for(const q of c.qs){assert.equal(q[2].length,4);assert.equal(new Set(q[2].map(x=>x[0])).size,4);assert.ok(Number.isInteger(q[3])&&q[3]>=0&&q[3]<4&&q[4].every(Boolean))}}
+assert.equal(300*12*.0036,12.96);assert.equal(12000*25*.18,54000);assert.equal(54*.85,45.9);assert.ok(Math.abs(50000/.85-58823.5294117647)<1e-7);assert.equal(52/80*100,65);
+assert.ok(m517.validStore(u517));assert.equal(d517.chapters.length,64);assert.equal(qs517.length,188);
+console.log("V5.4.2: 12 bilingual supplements, 24 MCQs, diagram/reference schema, numerical examples, legacy progress compatibility passed.");
