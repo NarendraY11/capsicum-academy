@@ -394,3 +394,45 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.25}h1{font-size:clamp(1.7rem,3vw,2
 [data-cap518-theme=dark] #view[data-cap518-page=learn] :is(.study32opts label.bad,.cap33q label.bad){background:#4b3329;color:#ffe4ba}
 [data-cap518-theme=dark] #view[data-cap518-page=learn] .bookdiagram figcaption{color:#505b74}
 }
+
+/* Compact academy navigation and device-local Settings. */
+.cap550-tools{display:flex;align-items:center;gap:2px;flex:0 0 auto}
+.side .brand .cap550-tools button,.cap550-dialog .cap550-close{display:grid;place-items:center;min-width:44px;width:44px;min-height:44px;height:44px;padding:9px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--text)}
+.cap550-tools .v5navicon,.cap550-close .v5navicon{width:22px;height:22px}
+.side .brand .cap550-tools button:hover,.side .brand .cap550-tools button[aria-pressed=true]{background:var(--soft);border-color:var(--line)}
+#nav3select{display:none!important}
+.side .brand{flex-wrap:wrap}
+.side .brand .cap550-tools{width:100%;justify-content:flex-start}
+.top{align-items:center;margin-bottom:12px;padding-bottom:10px;gap:10px}
+.top .tag{font-size:.7rem;font-weight:500;background:transparent!important;border:0;color:var(--muted)!important;padding:0;max-width:130px}
+.top #crumb{font-size:1.3rem}.top .eyebrow{font-size:.68rem;text-transform:none;letter-spacing:.01em}
+.top[data-page=home] #crumb{font-size:.9rem;font-weight:650}
+.top[data-page=home] .eyebrow{display:none}
+.cap518connection[hidden]{display:none!important}
+.cap550-dialog{color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:20px;width:min(560px,calc(100% - 24px));max-height:min(88dvh,800px);padding:0;overflow:auto;box-shadow:0 20px 70px #0005}
+.cap550-dialog::backdrop{background:#10182099}
+.cap550-dialogHead{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface);z-index:1}
+.cap550-dialogHead h2{font-size:1.25rem;margin:0}
+.cap550-dialogBody{padding:16px;display:grid;gap:12px}
+.cap550-dialogBody h3{font-size:.78rem;color:var(--muted);margin:16px 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.cap550-dialogBody label{font-size:.875rem;color:var(--text)}.cap550-dialogBody input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:1rem;padding:9px 12px}
+.cap550-directory,.cap550-settingsList{display:grid;gap:4px}
+.cap550-directory button,.cap550-settingsList button{width:100%;display:grid!important;grid-template-columns:22px minmax(0,1fr) 16px;gap:10px;align-items:center;text-align:left;min-height:48px;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--surface)!important;color:var(--text)!important}
+.cap550-directory button[aria-current=page]{background:var(--soft)!important;border-color:var(--accent)}
+.cap550-directory .v5navicon,.cap550-settingsList .v5navicon{width:20px;height:20px;color:var(--accent)}
+#cap550Search #v5searchResults{display:grid;gap:6px}#cap550Search #v5searchResults button{min-height:44px;text-align:left;background:var(--soft);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;white-space:normal}
+#view .cap550-settings{padding:18px;border-radius:16px;background:var(--surface);color:var(--text);border-color:var(--line)}
+.cap550-settings h2{font-size:1.1rem;margin:0 0 8px}.cap550-settings p{line-height:1.5;margin:8px 0 12px}
+.cap550-settingFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:12px 0}
+.cap550-settingFields label{display:grid;gap:5px;color:var(--text);font-size:.875rem}
+.cap550-settingFields select{min-height:46px;background:var(--bg);color:var(--text);border-color:var(--line)}
+.cap550-settingsList b,.cap550-settingsList small{display:block}.cap550-settingsList small{font-weight:400;color:var(--muted);margin-top:4px}
+#view[data-cap518-page=settings]{display:grid;gap:12px}#view[data-cap518-page=settings] button.secondary{min-height:44px;background:var(--soft);color:var(--text)}
+#view .cap550-shortcuts{padding:0 12px;border-radius:12px}
+.cap550-shortcuts summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:44px;font-weight:650;font-size:.9rem;cursor:pointer}
+.cap550-shortcuts summary::-webkit-details-marker{display:none}.cap550-shortcuts summary::after{content:"›";margin-left:auto;font-size:1.2rem}.cap550-shortcuts[open] summary::after{transform:rotate(90deg)}
+.cap550-shortcuts summary .v5navicon{width:18px;height:18px}.cap550-shortcuts[open]{padding-bottom:12px!important}
+.cap540-welcome h1{margin:0 0 12px;font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.15}
+@media(max-width:850px){.side .brand{flex-wrap:nowrap;gap:5px}.side .brand .cap550-tools{width:auto;justify-content:flex-end}.side .brand>div:nth-child(2){font-size:.88rem;line-height:1.18}.side .brand small{font-size:.62rem!important;white-space:normal}.side .logo{width:32px;height:32px;flex:0 0 32px;border-radius:10px}.side{padding:7px 10px}.main{padding-top:10px}.top{margin-bottom:10px;padding-bottom:8px}.top .tag{max-width:115px;font-size:.66rem}.top #crumb{font-size:1.2rem}.cap540-welcome h1{font-size:1.55rem}.cap540-overview article{padding:12px}.cap540-overview strong{font-size:1.25rem}.cap540-next{padding:15px!important}.cap540-next h2{font-size:1.2rem}.cap550-dialog{max-height:88dvh}.cap550-tools{gap:0}}
+@media(max-width:350px){.side .brand>div:nth-child(2){font-size:.82rem}.side .brand small{display:none}.cap540-overview article{padding:9px}.cap550-dialogBody{padding:12px}}
+@media print{.cap550-tools,.cap550-dialog,.cap550-shortcuts{display:none!important}}

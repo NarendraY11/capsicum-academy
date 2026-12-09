@@ -40,7 +40,7 @@ async function expectKind(p,kind){await button(p,"inspect").click();await p.wait
 (async()=>{const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});try{
  const contexts=[],pages=[];for(let i=0;i<2;i++){const ctx=await browser.newContext({viewport:{width:i?768:390,height:900},serviceWorkers:"block",acceptDownloads:true});contexts.push(ctx);await ctx.route("**/*",routeRequest);const p=await ctx.newPage();p.on("dialog",d=>d.accept());pages.push(p);await p.goto(local+"/",{waitUntil:"domcontentloaded"});await ready(p);await openCloud(p)}
  const [a,b]=pages;console.log("Cloud fixture: initial two isolated contexts ready");
- await login(a);await zone(a,"r12-zone-a");await expectKind(a,"First backup");await button(a,"publish").click();await waitStatus(a,"Published revision 1");assert.equal(writes,1);
+ await login(a);await zone(a,"r12-zone-a");await openCloud(a);await expectKind(a,"First backup");await button(a,"publish").click();await waitStatus(a,"Published revision 1");assert.equal(writes,1);
  console.log("Cloud fixture: first revision published");const base=await snapshot(a);assert.ok(base.structuredRecords.records.some(r=>r.id==="r12-zone-a"));
  await login(b);await expectKind(b,"Review needed");const remote=await download(b,"remote");assert.deepEqual(remote,base);await restore(b,remote);assert.deepEqual(await snapshot(b),base);await login(b);await expectKind(b,"Up to date");
  await expectKind(a,"Up to date");console.log("Cloud fixture: second browser restored and both copies match");
