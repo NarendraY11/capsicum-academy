@@ -34,6 +34,10 @@ async function openCloud(p){await p.evaluate(()=>go("cloud"));await button(p,"st
 async function login(p,email="cap530-test-003@cap.in"){await button(p,"email").fill(email);await button(p,"password").fill("synthetic-password-not-real");await button(p,"login").click();try{await waitStatus(p,"All saved progress is up to date.")}catch(e){console.error("Automatic sign-in diagnostic",await button(p,"status").textContent());throw e}}
 async function zone(p,id){await p.evaluate(async id=>{await CAP5_ADD_ROW({id,kind:"zone",date:"2026-12-09",name:"R12 synthetic "+id,zone:"",batch:"",quantity:null,unit:"",note:"",status:"recorded"})},id)}
 async function snapshot(p){return p.evaluate(async()=>CAP530.normalized(await CAP5_SNAPSHOT()))}
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function until(check,label,ms=75000){const deadline=Date.now()+ms;while(Date.now()<deadline){if(await check())return;await sleep(250)}throw Error("Timed out: "+label)}
+function includes(data,ids){return ids.every(id=>data?.structuredRecords.records.some(r=>r.id===id))}
+async function converged(p,ids){const x=await snapshot(p),head=revisions.filter(x=>x.user_id===uid).at(-1)?.payload;return includes(x,ids)&&includes(head,ids)&&JSON.stringify(x)===JSON.stringify(head)&&(await button(p,"status").textContent()).includes("All saved progress is up to date.")}
 async function download(p,k){const [d]=await Promise.all([p.waitForEvent("download"),button(p,k).click()]);return JSON.parse(await fs.readFile(await d.path(),"utf8"))}
 async function restore(p,data){await p.locator("#cap530restoreTools summary").click();await p.locator("input[onchange*=cap5Preview]").setInputFiles({name:"synthetic-backup.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(data))});await p.waitForFunction(()=>document.getElementById("v5restore")?.disabled===false);await Promise.all([p.waitForEvent("load"),p.locator("#v5restore").click()]);await ready(p);await openCloud(p)}
 
@@ -49,9 +53,9 @@ await zone(b,"auto-online");await openCloud(b);
 // Wait for the throttled automatic upload, no manual publish action.
 for(let i=0;i<90&&!revisions.at(-1)?.payload.structuredRecords.records.some(r=>r.id==="auto-online");i++)await new Promise(r=>setTimeout(r,500));assert.ok(revisions.at(-1)?.payload.structuredRecords.records.some(r=>r.id==="auto-online"),"Automatic second device upload not observed");
 await contexts[0].setOffline(false);await openCloud(a);
-await a.waitForFunction(async()=>{const x=await CAP5_SNAPSHOT();return x.structuredRecords.records.some(r=>r.id==="auto-online")&&x.structuredRecords.records.some(r=>r.id==="auto-offline")},{},{timeout:60000});
-await button(b,"retry").click();await b.waitForFunction(async()=>{const x=await CAP5_SNAPSHOT();return x.structuredRecords.records.some(r=>r.id==="auto-offline")},{},{timeout:30000});assert.deepEqual(await snapshot(a),await snapshot(b));assert.equal((await snapshot(b)).legacyState.done["0-0"],true);assert.equal((await snapshot(b)).legacyState.v3.dpr.yield,12);
-assert.deepEqual(revisions[0].payload,base);assert.ok(writes>=3);
+const ids=["auto-zone-a","auto-online","auto-offline"];await until(()=>converged(a,ids),"first device merge committed and applied");console.log("Current-state fixture: both divergent records merged and committed");
+await button(b,"retry").click();await until(()=>converged(b,ids),"second device applied merged head");assert.deepEqual(await snapshot(a),await snapshot(b));assert.equal((await snapshot(b)).legacyState.done["0-0"],true);assert.equal((await snapshot(b)).legacyState.v3.dpr.yield,12);
+assert.deepEqual(revisions[0].payload,base);assert.equal(writes,3);assert.ok(includes(await snapshot(a),ids));assert.ok(includes(await snapshot(b),ids));console.log("Current-state fixture: both devices match all three saved records");
 await button(b,"logout").click();await button(b,"login").waitFor({state:"visible"});await button(b,"email").fill("cap530-test-004@cap.in");await button(b,"password").fill("synthetic-password-not-real");await button(b,"login").click();await waitStatus(b,"linked to another cloud account");
 console.log("Automatic sync fixture: first upload, fresh device restore, offline edits, merge, preserved revision and account guard passed.");
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
