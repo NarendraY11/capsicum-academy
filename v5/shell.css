@@ -210,3 +210,22 @@ html{scroll-padding-top:16px;scroll-padding-bottom:90px}
 .cap521recovery{position:fixed;z-index:110;top:12px;left:50%;transform:translateX(-50%);width:min(94vw,620px);max-height:90vh;overflow:auto;box-shadow:0 0 0 100vmax #0008}
 .cap521recovery button{min-height:44px;margin:4px}
 @media(max-width:480px){.cap521panel .fields{grid-template-columns:1fr}}
+
+/* Cloud workspace: mobile-first, state-aware, native dark mode. */
+#view[data-cap518-page=cloud]{display:grid;gap:14px;align-content:start}
+#view .cap530-card{margin:0;padding:clamp(16px,3vw,24px);border-radius:18px;background:var(--surface);color:var(--text);box-shadow:none;display:grid;gap:14px}
+.cap530-head{display:flex;align-items:center;gap:12px;min-width:0}.cap530-head>div{flex:1;min-width:0}.cap530-head h2{font-size:1.22rem;line-height:1.3;margin:0}.cap530-head p{font-size:.86rem;line-height:1.4;margin:3px 0 0;color:var(--muted)}
+.cap530-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:14px;background:var(--soft);color:var(--accent)}
+.cap530-state{font-size:.72rem;font-weight:750;white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted)}.cap530-state[data-connected=true]{background:var(--soft);color:var(--accent)}
+.cap530-trial{font-size:.8rem;color:var(--muted);border-left:3px solid var(--line);padding:3px 10px;margin:0}
+.cap530-status{padding:12px;background:var(--soft);color:var(--text);border-radius:10px;font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}
+.cap530-stack,.cap530-review{display:grid;gap:12px;min-width:0}.cap530-review{padding:14px;border:1px solid var(--line);border-radius:12px}.cap530-review h3,.cap530-review p{margin:0}
+#view .cap530-card label{display:grid;gap:6px;font-size:.86rem;color:var(--muted);margin:0;font-weight:650}#view .cap530-card input{width:100%;box-sizing:border-box;background:var(--bg);color:var(--text);border:1px solid var(--line);margin:0;min-height:48px;font-size:16px;border-radius:10px;padding:10px 12px}
+#view .cap530-card button{display:block;width:100%;min-height:48px;box-sizing:border-box;border:1px solid transparent;border-radius:11px;padding:11px 14px;font-size:.92rem;line-height:1.4;margin:0;background:#256b4b;color:#fff;font-weight:700;text-align:center}#view .cap530-card button.cap530-secondary{background:transparent;color:var(--text);border-color:var(--line)}#view .cap530-card button:disabled{opacity:.5;cursor:not-allowed}
+.cap530-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cap530-metrics>div{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.cap530-metrics small{display:block;color:var(--muted);font-size:.78rem}.cap530-metrics strong{display:block;margin-top:4px;font-size:1rem;overflow-wrap:anywhere}
+.cap530-card details{border-top:1px solid var(--line);padding-top:9px}.cap530-card details summary{cursor:pointer;font-weight:650;min-height:44px;display:list-item;padding:9px 0;font-size:.9rem;color:var(--text)}.cap530-card details p{font-size:.85rem;color:var(--muted);margin:0 0 10px}.cap530-card details label{margin-bottom:10px!important}.cap530-card #v5backupStatus:empty{display:none}.cap530-card #v5backupStatus{font-size:.85rem;color:var(--muted);margin:0}
+[data-cap518-theme=dark] #view[data-cap518-page=cloud]{color-scheme:dark;--bg:#111a20;--surface:#1c2b32;--text:#eff6f2;--muted:#b9cbc3;--line:#41564f;--accent:#a8dfa8;--soft:#263c34;color:var(--text);background:transparent;padding:0}
+[data-cap518-theme=dark] #view[data-cap518-page=cloud] .cap530-card button:not(.cap530-secondary){background:#a8dfa8;color:#17352c}
+[data-cap518-theme=dark] #view[data-cap518-page=cloud] :focus-visible{outline-color:#b9e778}
+[data-cap518-theme=dark] .side .navselect3{color:#eff6f2;background:#1c2b32;border-color:#41564f;color-scheme:dark}
+@media(max-width:480px){#view .cap530-card{padding:16px;gap:12px}.cap530-head{gap:9px}.cap530-icon{width:40px;height:40px;flex-basis:40px}.cap530-head h2{font-size:1.12rem}.cap530-head p{font-size:.78rem}.cap530-state{padding:4px 7px;font-size:.68rem}}
