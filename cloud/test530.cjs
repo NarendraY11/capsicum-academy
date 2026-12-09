@@ -15,3 +15,5 @@ await assert.rejects(c.latest());response=ok({user:{id},access_token:"mock-token
 assert.equal(a.validConfig({enabled:true,url:"https://abcdefghijklmnopqrst.supabase.co",publishableKey:"sb_publishable_abcdefghijklmnop"}),false,"wrong Supabase project must be rejected");
 
 assert.equal(a.ownerDecision(null,id),"new");assert.equal(a.ownerDecision(id,id),"existing");assert.throws(()=>a.ownerDecision(id,"22222222-2222-2222-2222-222222222222"),/another cloud account/);assert.throws(()=>a.ownerDecision(null,null),/Sign in/);assert.equal(a.previewEmail({previewOnly:true},"cap530-test-003@cap.in"),true);assert.equal(a.previewEmail({previewOnly:true},"cap530-test-004@cap.in"),true);assert.equal(a.previewEmail({previewOnly:true},"real@example.invalid"),false);console.log("V5.3.0 preview-account and device-ownership guards passed.");
+
+assert.equal(a.initialPlan(null,snap({done:{},notes:{},start:"",log:[]},[]),b).kind,"pull");assert.equal(a.initialPlan(null,l,r).kind,"review");assert.equal(a.initialPlan(b,l,r).kind,"merge");console.log("Automatic first-device reconciliation guards passed.");

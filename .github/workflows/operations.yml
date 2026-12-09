@@ -64,6 +64,9 @@ jobs:
             sleep 1
           fi
           node cloud/test530-browser.cjs
+      - name: Automatic account sync (mocked transport)
+        if: always() && !cancelled()
+        run: node cloud/test530-auto-browser.cjs
       - name: R13 navigation visual QA (synthetic local fixture)
         if: always() && !cancelled()
         run: |
