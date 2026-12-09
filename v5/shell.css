@@ -366,3 +366,31 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.25}h1{font-size:clamp(1.7rem,3vw,2
 [data-cap518-theme=dark] #view :is(.cap521panel,.cap514group,.cap515panel,.cap516panel,.cap517panel) button:not(.secondary):not(.outline){background:#a8dfa8;color:#17352c}
 [data-cap518-theme=dark] #view .capUX-module-nav button{background:#263c34;color:#eff6f2}
 @media print{[data-cap518-theme=dark] #view[data-cap518-page]{color-scheme:light!important;--surface:#fff!important;--text:#172b23!important;--muted:#51625a!important;--accent:#176343!important;--soft:#e7f1ea!important;--line:#d6dfd8!important;background:#fff!important;color:#172b23!important}}
+
+/* R13: targeted contrast corrections from R12 report (home, learn, atlas, library).
+   Card/list controls are secondary surfaces, not mint-filled primary actions. */
+@media screen{
+[data-cap518-theme=dark] #view[data-cap518-page=home] :is(.cap518tasks,.cap540-list) button{background:var(--surface)!important;color:var(--text)!important;border-color:var(--line)}
+[data-cap518-theme=dark] #view[data-cap518-page=home] :is(.cap518tasks,.cap540-list) button small{color:var(--muted)}
+[data-cap518-theme=dark] #view[data-cap518-page=learn] :is(.cap33unit,.study32unit,.cap33nav,.study32bar,.bookunit header){background:var(--surface);color:var(--text);border-color:var(--line)}
+[data-cap518-theme=dark] #view[data-cap518-page=learn] :is(.cap33unit,.study32unit,.bookunit header) :is(p,small){color:var(--muted)}
+[data-cap518-theme=dark] #view[data-cap518-page=learn] :is(.booktopic,.cap33grid button,.study32buttonlist button){background:var(--surface)!important;color:var(--text)!important;border-color:var(--line)}
+[data-cap518-theme=dark] #view[data-cap518-page=learn] :is(.booktopic,.cap33grid button,.study32buttonlist button) small{color:var(--muted)}
+[data-cap518-theme=dark] #view[data-cap518-page=learn] :is(.booknum,.bookarrow){color:var(--accent)}
+[data-cap518-theme=dark] #view[data-cap518-page=learn] :is(.cap33nav,.study32bar) button{background:var(--soft)!important;color:var(--text)!important}
+[data-cap518-theme=dark] #view[data-cap518-page=learn] :is(button[onclick="cap33Go('legacy')"],button[onclick="study32Go('index')"]){background:#a8dfa8!important;color:#17352c!important}
+[data-cap518-theme=dark] #view[data-cap518-page=atlas] .clinicIllustration figcaption{color:#46564c;font-weight:550}
+[data-cap518-theme=dark] #view[data-cap518-page=library] :is(.i35card,.i35scroll,.i35tile){background:var(--surface)!important;color:var(--text)!important;border-color:var(--line)}
+[data-cap518-theme=dark] #view[data-cap518-page=library] :is(.i35card,.i35tile) :is(small,label){color:var(--muted)}
+[data-cap518-theme=dark] #view[data-cap518-page=library] button[onclick^="cap35Subject("]{background:var(--surface)!important;color:var(--text)!important}
+[data-cap518-theme=dark] #view[data-cap518-page=library] button[onclick^="cap35Subject("] small{color:var(--muted)}
+/* Dark library reading content; keep color-coded scientific figures on their original canvas. */
+[data-cap518-theme=dark] #view[data-cap518-page=learn] :is(.bookarticle,.study32read){color:var(--text)}
+[data-cap518-theme=dark] #view[data-cap518-page=learn] :is(.booklead,.bookexample,.bookhindi,.bookarticle details,.study32lead,.study32term,.study32q,.study32feedback,.study32metric>div,.hindi32,.cap33hindi,.cap33case,.cap33q,.cap33lab){background:var(--soft);color:var(--text);border-color:var(--line)}
+[data-cap518-theme=dark] #view[data-cap518-page=learn] :is(.bookcaution,.study32warning,.cap33warn){background:#3c3022;color:#ffe4ba}
+[data-cap518-theme=dark] #view[data-cap518-page=learn] :is(.study32opts label,.cap33q label){background:var(--surface);color:var(--text);border-color:var(--line)}
+[data-cap518-theme=dark] #view[data-cap518-page=learn] :is(.study32opts label,.cap33q label):has(input:checked){background:#263c34;color:var(--text);border-color:var(--accent)}
+[data-cap518-theme=dark] #view[data-cap518-page=learn] :is(.study32opts label.good,.cap33q label.good){background:#264b38;color:#eff6f2}
+[data-cap518-theme=dark] #view[data-cap518-page=learn] :is(.study32opts label.bad,.cap33q label.bad){background:#4b3329;color:#ffe4ba}
+[data-cap518-theme=dark] #view[data-cap518-page=learn] .bookdiagram figcaption{color:#505b74}
+}

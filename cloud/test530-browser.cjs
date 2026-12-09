@@ -39,16 +39,16 @@ async function restore(p,data){await p.locator("#cap530restoreTools summary").cl
 async function expectKind(p,kind){await button(p,"inspect").click();await p.waitForFunction(k=>document.querySelector("#cap530root [data-syncstate]")?.textContent===k,kind)}
 (async()=>{const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});try{
  const contexts=[],pages=[];for(let i=0;i<2;i++){const ctx=await browser.newContext({viewport:{width:i?768:390,height:900},serviceWorkers:"block",acceptDownloads:true});contexts.push(ctx);await ctx.route("**/*",routeRequest);const p=await ctx.newPage();p.on("dialog",d=>d.accept());pages.push(p);await p.goto(local+"/",{waitUntil:"domcontentloaded"});await ready(p);await openCloud(p)}
- const [a,b]=pages;
+ const [a,b]=pages;console.log("Cloud fixture: initial two isolated contexts ready");
  await login(a);await zone(a,"r12-zone-a");await expectKind(a,"First backup");await button(a,"publish").click();await waitStatus(a,"Published revision 1");assert.equal(writes,1);
- const base=await snapshot(a);assert.ok(base.structuredRecords.records.some(r=>r.id==="r12-zone-a"));
+ console.log("Cloud fixture: first revision published");const base=await snapshot(a);assert.ok(base.structuredRecords.records.some(r=>r.id==="r12-zone-a"));
  await login(b);await expectKind(b,"Review needed");const remote=await download(b,"remote");assert.deepEqual(remote,base);await restore(b,remote);assert.deepEqual(await snapshot(b),base);await login(b);await expectKind(b,"Up to date");
- await expectKind(a,"Up to date");
+ await expectKind(a,"Up to date");console.log("Cloud fixture: second browser restored and both copies match");
  await contexts[0].setOffline(true);await zone(a,"r12-offline-zone");assert.ok((await snapshot(a)).structuredRecords.records.some(r=>r.id==="r12-offline-zone"));
  await zone(b,"r12-online-zone");await expectKind(b,"Local changes");await button(b,"publish").click();await waitStatus(b,"Published revision 2");assert.equal(writes,2);
- await contexts[0].setOffline(false);await expectKind(a,"Merge available");const merged=await download(a,"merge");assert.ok(["r12-zone-a","r12-offline-zone","r12-online-zone"].every(id=>merged.structuredRecords.records.some(r=>r.id===id)));assert.equal(writes,2);
- await restore(a,merged);assert.deepEqual(await snapshot(a),merged);await login(a);await expectKind(a,"Review needed");await a.locator("#cap530root [data-conflict] summary").click();await button(a,"resolve").click();await waitStatus(a,"Resolution published as revision 3");assert.equal(writes,3);assert.deepEqual(revisions[0].payload,base);await expectKind(a,"Up to date");
+ console.log("Cloud fixture: second revision published after divergent edits");await contexts[0].setOffline(false);await expectKind(a,"Merge available");const merged=await download(a,"merge");assert.ok(["r12-zone-a","r12-offline-zone","r12-online-zone"].every(id=>merged.structuredRecords.records.some(r=>r.id===id)));assert.equal(writes,2);
+ console.log("Cloud fixture: reviewed merged candidate downloaded");await restore(a,merged);assert.deepEqual(await snapshot(a),merged);await login(a);await expectKind(a,"Review needed");await a.locator("#cap530root [data-conflict] summary").click();await button(a,"resolve").click();await waitStatus(a,"Resolution published as revision 3");assert.equal(writes,3);assert.deepEqual(revisions[0].payload,base);await expectKind(a,"Up to date");
  await expectKind(b,"Cloud changes");const updated=await download(b,"remote");assert.deepEqual(updated,merged);await restore(b,updated);await login(b);await expectKind(b,"Up to date");
  await button(b,"logout").click();await button(b,"login").waitFor({state:"visible"});await button(b,"email").fill("cap530-test-004@cap.in");await button(b,"password").fill("synthetic-password-not-real");await button(b,"login").click();await waitStatus(b,"linked to another cloud account");assert.equal(writes,3);assert.deepEqual(await snapshot(b),merged);
- console.log("R12 PASS mocked application login, combined backup publish/download/restore, offline divergent edits, merge review, immutable revisions, second browser recovery and account binding.");
+ console.log("R13 PASS mocked application login, combined backup publish/download/restore, offline divergent edits, merge review, immutable revisions, second browser recovery and account binding.");
  }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
