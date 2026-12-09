@@ -3,6 +3,10 @@ on:
   push:
     paths:
       - 'ops38/**'
+      - 'textbook/**'
+      - 'study32/**'
+      - 'study33/**'
+      - 'research/**'
       - 'v5/**'
       - 'cloud/**'
       - 'integration35/**'

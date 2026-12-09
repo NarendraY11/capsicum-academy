@@ -151,3 +151,17 @@ const t528=m528.trace(rows528,"2026-12-08");assert.equal(t528.lots[0].grades[0].
 const release529=ctx528.window.CAP529;const legacyDuplicate529={...lot528,id:"legacy-h",sales528:undefined};const before529=JSON.stringify(rows528);const duplicate529=release529.audit([...rows528,legacyDuplicate529],"2026-12-08");assert.ok(duplicate529.some(g=>g.kind==="Same-day harvest weight"&&g.ids.includes("h")&&g.ids.includes("legacy-h")));assert.equal(JSON.stringify(rows528),before529);assert.equal(release529.audit(rows528,"2026-12-08").length,0);assert.equal(release529.audit([lot528,{...legacyDuplicate529,date:"2026-12-09"}],"2026-12-08").length,0);assert.ok(release529.audit([ex527,{...ex527,id:"legacy-cash",ops527:undefined,detail:{type:"purchase",amount:1000,reference:"P1",vendor:"TEST"}}],"2026-12-08").some(g=>g.kind==="Cash reference"));console.log("V5.2.9 non-destructive reconciliation checks passed.");
 
 require("../cloud/test530.cjs");
+
+/* V5.4.1 P0 scientific safety regressions. Keep historic records unchanged. */
+const overlap541={labels:[l515],sprays:[a515,{...b515,zone:" a ",batch:"Other"}]};
+const check541=m515.interval(overlap541,"A","B","2026-12-04T08:30",true);
+assert.equal(check541.otherBatchCount,1);assert.equal(check541.batchCount,1);assert.equal(check541.entryPending,true);assert.equal(check541.harvestPending,true);
+assert.equal(m515.interval(overlap541,"A","missing","2026-12-10T00:00",true).blocked,true);
+assert.equal(m515.interval({labels:[l515],sprays:[a515,{...b515,batch:"Other",labelId:""}]},"A","B","2026-12-10T00:00",true).blocked,true);
+const src541=fs.readFileSync("ops38/production50.js","utf8"), start541=src541.indexOf("const defaults="),end541=src541.indexOf("window.CAP50_CALCULATE=calculate;",start541);
+assert.ok(start541>=0&&end541>start541);
+const p541=vm.runInNewContext(src541.slice(start541,end541)+";({calculate,defaults})");
+const base541=p541.calculate({...p541.defaults,marketable:true,recovery:85});
+assert.ok(Math.abs(base541.gross-50/.85)<1e-9);assert.ok(Math.abs(base541.saleable-50)<1e-9);
+for(const input of [{spacing:1e-320},{bed:1e-320,path:1e-320},{weight:1e-320},{marketable:true,recovery:1e-320}])assert.throws(()=>p541.calculate({...p541.defaults,...input}));
+console.log("V5.4.1 scientific guardrails passed: overlapping spray zones, exact batch presence, finite yield/layout, 85% packout");
