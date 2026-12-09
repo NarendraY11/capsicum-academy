@@ -279,3 +279,11 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.25}h1{font-size:clamp(1.7rem,3vw,2
 @media(max-width:480px){#view .capUX-intro{padding:14px}.capUX-actions,.capUX-onboard-actions{grid-template-columns:1fr 1fr}.capUX-actions button span{min-width:0}.capUX-actions button{font-size:.82rem!important}.capUX-module-links{grid-template-columns:1fr}#view .cap517chapter{padding:15px}#view .cap517chapter p{font-size:1rem}#view :is(.cap521panel,.cap514group,.cap515panel,.cap516panel) .fields{grid-template-columns:1fr}}
 @media(max-width:350px){.capUX-actions,.capUX-onboard-actions{grid-template-columns:1fr}}
 @media print{.capUX-intro,.capUX-module-nav,.capUX-onboard{display:none!important}}
+
+/* R10: stable reflow and visual focus in long workspaces. */
+#view > :where(section,article,div,details){min-width:0;max-width:100%}
+#view :where(.capUX-actions,.capUX-module-links,.cap540-indexlist) button{white-space:normal;overflow-wrap:anywhere;min-width:0}
+#view :where(.capUX-intro,.capUX-module-nav,.cap540-pageindex) :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#view .capUX-module-nav button:focus-visible{outline-offset:2px}
+#view .tablewrap table{max-width:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

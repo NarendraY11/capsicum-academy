@@ -40,7 +40,7 @@ jobs:
           python3 -m unittest discover -s ops38 -p 'test_gateway.py'
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -54,3 +54,19 @@ jobs:
           python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/capsicum-http.log 2>&1 &
           node v5/test-pages.cjs
           node ops38/test-browser.cjs
+      - name: R10 visual QA (synthetic local fixture)
+        if: always() && !cancelled()
+        run: |
+          if ! curl --fail --silent http://127.0.0.1:8080/ >/dev/null; then
+            python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/capsicum-visual-http.log 2>&1 &
+            sleep 1
+          fi
+          node v5/visual-qa.cjs
+      - name: Retain R10 screenshots and report
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: capsicum-r10-visual-qa
+          path: qa-r10/
+          retention-days: 3
+          if-no-files-found: error
