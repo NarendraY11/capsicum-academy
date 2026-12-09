@@ -436,3 +436,24 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.25}h1{font-size:clamp(1.7rem,3vw,2
 @media(max-width:850px){.side .brand{flex-wrap:nowrap;gap:5px}.side .brand .cap550-tools{width:auto;justify-content:flex-end}.side .brand>div:nth-child(2){font-size:.88rem;line-height:1.18}.side .brand small{font-size:.62rem!important;white-space:normal}.side .logo{width:32px;height:32px;flex:0 0 32px;border-radius:10px}.side{padding:7px 10px}.main{padding-top:10px}.top{margin-bottom:10px;padding-bottom:8px}.top .tag{max-width:115px;font-size:.66rem}.top #crumb{font-size:1.2rem}.cap540-welcome h1{font-size:1.55rem}.cap540-overview article{padding:12px}.cap540-overview strong{font-size:1.25rem}.cap540-next{padding:15px!important}.cap540-next h2{font-size:1.2rem}.cap550-dialog{max-height:88dvh}.cap550-tools{gap:0}}
 @media(max-width:350px){.side .brand>div:nth-child(2){font-size:.82rem}.side .brand small{display:none}.cap540-overview article{padding:9px}.cap550-dialogBody{padding:12px}}
 @media print{.cap550-tools,.cap550-dialog,.cap550-shortcuts{display:none!important}}
+
+/* #158 evidence-based navigation and legacy surface polish. */
+#view .cap550-shortcuts h3{margin:12px 0 6px;font-size:.9rem;color:var(--muted)}
+#view .cap550-shortcuts .cap540-indexlist{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));padding:0 0 4px}
+#view .cap550-shortcuts .cap540-indexlist button{background:var(--soft);color:var(--text);border:1px solid var(--line);text-align:left}
+#view .cap551-clinic{padding:12px 15px;display:grid;gap:6px}
+#view .cap551-clinic-note{font-size:.88rem;margin:0;color:var(--muted);line-height:1.5}
+#view .cap551-clinic details{border-top:1px solid var(--line)}
+#view .cap551-clinic summary{cursor:pointer;min-height:44px;padding:10px 0;font-size:.9rem;font-weight:650}
+#view .cap551-clinic .v5links button{background:var(--soft);color:var(--text);border:1px solid var(--line)}
+[data-cap518-theme=dark] #view[data-cap518-page] > :is(.s37card,.i35card){background:var(--surface);color:var(--text);border-color:var(--line)}
+[data-cap518-theme=dark] #view[data-cap518-page] > :is(.s37card,.i35card)>:is(p,small){color:var(--muted)}
+[data-cap518-theme=dark] #view[data-cap518-page] > :is(.s37card,.i35card) :is(.s37actions,.i35actions)>button,[data-cap518-theme=dark] #view[data-cap518-page] > :is(.s37card,.i35card)>button{background:var(--soft);color:var(--text);border:1px solid var(--line)}
+#view[data-cap518-page] > :is(.s37card,.i35card){margin:0;padding:16px;border-radius:14px}
+#view[data-cap518-page] > :is(.s37card,.i35card) h2{font-size:1.1rem;line-height:1.35;margin:8px 0}
+#view[data-cap518-page] > :is(.s37card,.i35card) p{font-size:.9rem;margin:6px 0 10px;line-height:1.5}
+#view .cap550-settingFields select{width:100%;max-width:100%}
+#view .cap550-settingsList button{min-height:56px}
+@media(min-width:851px){.cap550-tools{justify-content:space-between!important}.side .brand{gap:8px}}
+@media (min-width:600px) and (max-width:850px){#view[data-cap518-page=playbook] .grid,#view[data-cap518-page=videos] .grid,#view[data-cap518-page=training] .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.top .eyebrow{font-size:.7rem}.top #crumb{font-size:1.15rem}.cap550-dialogBody{padding:12px}.cap550-dialogHead{padding:8px 12px}.cap550-directory button{min-height:48px}#view .cap550-shortcuts .cap540-indexlist{grid-template-columns:1fr}#view .cap551-clinic{padding:10px 12px}#view .cap551-clinic .v5links button{width:100%}}

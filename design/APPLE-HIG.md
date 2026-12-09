@@ -27,3 +27,38 @@ Workflow #156 (R12): core passed, functional browser stopped at dark home contra
 
 ## R13 navigation and Settings refinement
 R13 workflow 157 reached 156/156 visual cases, with functional/offline regression passing. Reviewed the real 26-route mobile and desktop screenshot contact sheets: shared controls repeated on every page, duplicate breadcrumb and title, and excessive above-fold scaffolding. Replaced the global search and display disclosure cards with icon actions, a grouped directory and a dedicated Settings route. Six bottom destinations remain stable; subroutes and all 27 destinations are reachable from the directory. Workspace shortcuts now use a compact disclosure rather than a tall redundant header card. Home promotes the recommended action above optional onboarding. Settings stores the existing device-local theme and reading settings, links to existing farm/data tools, and provides device/privacy details without introducing fake settings. No farm data, record schema, production branch, or RLS changes. Cloud fixture returns to Cloud after adding a local record; actual integration remains gated. Added settings, icon target, offline preference, grouped directory and full 27-route × 3 widths × 2 themes (162 screenshot) coverage. Review new artifacts before certifying; no production promotion.
+
+## #158 screenshot review and navigation follow-up
+All 162 route captures reviewed in six contact sheets, 27 routes each. Report: 162/162 passed; core and offline functional browser suite passed. Cloud mocked two-browser check failed after first revision, while waiting for the second browser inspect control. Added a signed-in-state assertion and safe diagnostics; no confirmed cloud fix until CI passes. First-viewport scope; 12 additional dialog captures and axe scans now included.
+
+| Route | Individual observation and action |
+|---|---|
+| home | Main action visible; retain hierarchy |
+| learn | Bright legacy entry cards; dark surfaces |
+| plan | Readable timetable; retain |
+| playbook | Narrow four-column tablet cards; two columns where grid applies |
+| subsidy | Duplicate shortcut/index; consolidate |
+| hybrid | Purposeful purple hero; retain |
+| globalgrow | Readable country comparison; retain |
+| rotation | Prominent safety notice; retain |
+| videos | Narrow tablet cards; two columns |
+| atlas | Clinic actions obscure diagnosis; collapse related tools |
+| library | Bright legacy cards; adapt |
+| tools | Bright studio card; adapt |
+| journal | Bright structured-records card; adapt |
+| launch | Readiness status and checks visible; retain |
+| calendar | Bright weather card; adapt |
+| mastery | Intentional color-coded levels; retain |
+| photos | Repeated clinic tools and bright reference card; collapse/adapt |
+| pesticides | Duplicate navigation; consolidate, preserve safety |
+| dpr | Repeated index and shortcuts; consolidate |
+| equipment | Repeated navigation; consolidate |
+| market | Repeated navigation; consolidate, retain cautions |
+| training | Narrow tablet providers; two columns where grid applies |
+| cloud | Local/backup distinction clear; preserve guarded restore |
+| production50 | Mission hero visible; retain |
+| farm5 | Repeated navigation; consolidate |
+| education5 | Repeated navigation before reading; consolidate |
+| settings | Readable fields; improve field widths and row targets |
+
+No scientific data, formulas, storage or authorization changes. Preview only.

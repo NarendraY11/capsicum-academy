@@ -4,7 +4,7 @@ const fs=require("node:fs"),path=require("node:path"),{chromium}=require("playwr
 const out=path.resolve(process.env.CAP_QA_DIR||"qa-r13-nav");
 fs.mkdirSync(out,{recursive:true});
 const cases=[{name:"phone",width:320,height:740},{name:"tablet",width:768,height:1024},{name:"desktop",width:1536,height:960}];
-const report={version:"V5.3.0-R13-NAV",scope:"Synthetic local-browser fixture; viewport captures, not physical devices",cases:[],failures:[]};
+const report={version:"V5.3.0-R13-NAV",scope:"Synthetic local-browser fixture; viewport captures, not physical devices",cases:[],dialogs:[],failures:[]};
 const flags=["wcag2a","wcag2aa","wcag21aa","wcag22aa"];
 (async()=>{const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});try{
 for(const dim of cases)for(const theme of ["light","dark"]){
@@ -40,8 +40,9 @@ for(const dim of cases)for(const theme of ["light","dark"]){
   report.cases.push(entry);if(entry.errors.length)report.failures.push({viewport:dim.name,theme,route:id,errors:entry.errors,violations:entry.violations});
   console.log("R13-NAV",dim.name,theme,id,entry.errors.length?JSON.stringify(entry.errors):"PASS");
  }
+ for(const [name,trigger,dialog] of [["search","cap550SearchButton","cap550Search"],["menu","cap550MenuButton","cap550Menu"]]){const entry={viewport:dim.name,theme,route:"dialog-"+name,screenshot:dim.name+"-"+theme+"-dialog-"+name+".png",errors:[]};try{await p.evaluate(()=>go("home"));await p.locator("#"+trigger).click();if(name==="search")await p.locator("#v5search").fill("wilt");await p.screenshot({path:path.join(out,entry.screenshot),animations:"disabled",timeout:10000});entry.violations=await p.evaluate(async flags=>{const a=await axe.run(document,{runOnly:{type:"tag",values:flags}});return a.violations.map(x=>({id:x.id,impact:x.impact,targets:x.nodes.map(n=>n.target)}))},flags);if(entry.violations.some(x=>["serious","critical"].includes(x.impact)))entry.errors.push("Serious/critical dialog accessibility violation");await p.keyboard.press("Escape");if(await p.locator("#"+dialog).evaluate(d=>d.open))entry.errors.push("Escape did not dismiss dialog")}catch(e){entry.errors.push(e.message)}report.dialogs.push(entry);if(entry.errors.length)report.failures.push(entry)}
  await ctx.close();
 }
-}finally{await browser.close();fs.writeFileSync(path.join(out,"report.json"),JSON.stringify(report,null,2));console.log("R13-NAV matrix:",report.cases.length,"cases;",report.failures.length,"failed");if(report.failures.length)console.log(JSON.stringify(report.failures));}
+}finally{await browser.close();fs.writeFileSync(path.join(out,"report.json"),JSON.stringify(report,null,2));console.log("R13-NAV matrix:",report.cases.length,"route cases;",report.dialogs.length,"dialog cases;",report.failures.length,"failed");if(report.failures.length)console.log(JSON.stringify(report.failures));}
 if(report.failures.length)process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1});
