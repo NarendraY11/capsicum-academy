@@ -322,3 +322,47 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.25}h1{font-size:clamp(1.7rem,3vw,2
  .capUX-actions button .v5navicon,.capUX-onboard-actions button .v5navicon{flex-basis:17px;width:17px;height:17px}
 }
 @media print{#view[data-cap518-page=plan] a[onclick^="lesson("]{display:inline;min-height:0;padding:0;color:#172b23}#view[data-cap518-page=plan] a[onclick^="lesson("]+br{display:initial}}
+
+/* R12: all workspace roots use the selected semantic theme. The specificity
+   deliberately exceeds the R2 legacy light wrapper; never invert photos/SVG. */
+[data-cap518-theme=dark] #view[data-cap518-page]:not([data-cap518-page=home]):not([data-cap518-page=cloud]){
+ color-scheme:dark;--bg:#111a20;--surface:#1c2b32;--text:#eff6f2;--muted:#b9cbc3;--line:#41564f;--accent:#a8dfa8;--soft:#263c34;--warm:#4a3926;--shadow:none;background:transparent;color:var(--text);padding:0;border-radius:0
+}
+[data-cap518-theme=dark] #view :where(.card,.weekcard,.v5metrics article,.cap50-panel,.cap50-mini,.cap51-card,.cap518dashboard){background:var(--surface);color:var(--text);border-color:var(--line)}
+[data-cap518-theme=dark] #view :where(.muted,small,label){color:var(--muted)}
+[data-cap518-theme=dark] #view > .muted{color:var(--muted)}
+[data-cap518-theme=dark] #view :where(input,select,textarea){background:var(--bg);color:var(--text);border-color:var(--line)}
+[data-cap518-theme=dark] #view :where(button.secondary,button.outline,.v5mission button,.v5tiles button,.tile3,.answer,.lessonlist button,.cap50-nav a){background:var(--soft);color:var(--text);border-color:var(--line)}
+[data-cap518-theme=dark] #view button:not(.secondary):not(.outline):not(.cap530-secondary):not(.levelcard):not(.tile3):not(.answer):not(.weekcard):not(.cap51-photo-button){--accent:#a8dfa8}
+[data-cap518-theme=dark] #view button:not(.secondary):not(.outline):not(.cap530-secondary):not(.levelcard):not(.tile3):not(.answer):not(.weekcard):not(.cap51-photo-button):not(.cap518heroSecondary):not(.active):not([aria-current=page]){background:#a8dfa8;color:#17352c}
+[data-cap518-theme=dark] #view :is(.capUX-actions,.capUX-onboard-actions,.capUX-module-links,.cap540-indexlist,.cap518tasks,.cap540-list,.v5mission,.v5tiles,.lessonlist) button{background:var(--soft);color:var(--text);border-color:var(--line)}
+[data-cap518-theme=dark] #view .v5mission button[aria-current=page]{background:#a8dfa8;color:#17352c}
+[data-cap518-theme=dark] #view .cap530-card button.cap530-secondary{color:var(--text)}
+[data-cap518-theme=dark] #view .cap540-next button{background:#a8dfa8;color:#17352c}
+[data-cap518-theme=dark] #view .cap540-next button.cap518heroSecondary{background:transparent;color:#fff}
+[data-cap518-theme=dark] #view .tile3 :where(b,span),[data-cap518-theme=dark] #view .stat strong{color:var(--text)}
+[data-cap518-theme=dark] #view .stat,[data-cap518-theme=dark] #view .metric3>div,[data-cap518-theme=dark] #view .videoBanner,[data-cap518-theme=dark] #view .hindi3,[data-cap518-theme=dark] #view .practice,[data-cap518-theme=dark] #view .result{background:var(--soft);color:var(--text)}
+[data-cap518-theme=dark] #view .pill,[data-cap518-theme=dark] #view .tag{background:var(--soft);color:var(--accent)}
+[data-cap518-theme=dark] #view .notice,[data-cap518-theme=dark] #view .cap50-avoid{background:#3c3022;color:#ffe4ba;border-color:#92754b}
+[data-cap518-theme=dark] #view .notice :where(a,small,label),[data-cap518-theme=dark] #view .cap50-avoid :where(a,small,label){color:#ffe4ba}
+[data-cap518-theme=dark] #view :is(.cap50-note,.cap51-note,.cap53-gate,.cap51-gallery){background:var(--soft);color:var(--text)}
+[data-cap518-theme=dark] #view :is(.cap51-note,.cap53-gate,.cap51-gallery,.cap50-note) :where(a,small,label){color:var(--muted)}
+[data-cap518-theme=dark] #view :is(.cap51-tag,.cap52-priority,.cap50-kicker,.cap50-metric){color:var(--accent)}
+[data-cap518-theme=dark] #view .cap52-practice[data-priority="Avoid for now"] .cap52-priority{color:#ffd5a5}
+[data-cap518-theme=dark] #view .cap50-hero .cap50-kicker{color:#c8f58d}
+[data-cap518-theme=dark] #view :is(.levelcard,.cap51-diagram,.cap51-photo-button,.cap52-number){color:#17352c}
+[data-cap518-theme=dark] #view .levelcard small{color:#414962}
+[data-cap518-theme=dark] #view .cap51-diagram figcaption{color:#465f50}
+[data-cap518-theme=dark] #view .cap50-check:has(input:checked){background:#263c34;color:var(--text);border-color:var(--line)}
+[data-cap518-theme=dark] #view .answer.correct{background:#264b38;color:#eff6f2}
+[data-cap518-theme=dark] #view .answer.wrong{background:#4b3329;color:#ffe4ba}
+[data-cap518-theme=dark] #view .tablewrap table{color:var(--text)}
+[data-cap518-theme=dark] #view th{background:var(--soft);color:var(--text)}
+[data-cap518-theme=dark] #view a:not(.cap51-gallery):not(.cap50-nav a){color:var(--accent)}
+[data-cap518-theme=dark] #view .cap51-gallery a{color:var(--accent)}
+[data-cap518-theme=dark] #view :focus-visible{outline-color:#a8dfa8}
+/* Explicit dark foreground/background for default action buttons; preserve semantic secondary controls. */
+[data-cap518-theme=dark] #view button{border-color:var(--line)}
+[data-cap518-theme=dark] #view :is(.cap521panel,.cap514group,.cap515panel,.cap516panel,.cap517panel) button:not(.secondary):not(.outline){background:#a8dfa8;color:#17352c}
+[data-cap518-theme=dark] #view .capUX-module-nav button{background:#263c34;color:#eff6f2}
+@media print{[data-cap518-theme=dark] #view[data-cap518-page]{color-scheme:light!important;--surface:#fff!important;--text:#172b23!important;--muted:#51625a!important;--accent:#176343!important;--soft:#e7f1ea!important;--line:#d6dfd8!important;background:#fff!important;color:#172b23!important}}

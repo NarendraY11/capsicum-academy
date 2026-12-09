@@ -4,6 +4,7 @@ on:
     paths:
       - 'ops38/**'
       - 'v5/**'
+      - 'cloud/**'
       - 'integration35/**'
       - 'studio37/**'
       - 'manifest.webmanifest'
@@ -54,7 +55,8 @@ jobs:
           python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/capsicum-http.log 2>&1 &
           node v5/test-pages.cjs
           node ops38/test-browser.cjs
-      - name: R11 visual QA (synthetic local fixture)
+          node cloud/test530-browser.cjs
+      - name: R12 visual QA (synthetic local fixture)
         if: always() && !cancelled()
         run: |
           if ! curl --fail --silent http://127.0.0.1:8080/ >/dev/null; then
@@ -62,11 +64,11 @@ jobs:
             sleep 1
           fi
           node v5/visual-qa.cjs
-      - name: Retain R11 screenshots and report
+      - name: Retain R12 screenshots and report
         if: always() && !cancelled()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: capsicum-r11-visual-qa
-          path: qa-r11/
+          name: capsicum-r12-visual-qa
+          path: qa-r12/
           retention-days: 3
           if-no-files-found: error
