@@ -171,6 +171,6 @@ const p542=ctx517.CAP542_PHYSIOLOGY;
 assert.equal(p542.chapters.length,12);assert.equal(new Set(p542.chapters.map(c=>c.id)).size,12);
 assert.equal(p542.chapters.reduce((n,c)=>n+c.qs.length,0),24);
 for(const c of p542.chapters){assert.ok(d517.chapters.some(x=>x.id===c.parent));assert.equal(c.sections.length,5);assert.ok(c.sections.every(x=>x.length===2&&x[0].length>70&&/[\u0900-\u097F]/.test(x[1])));assert.ok(c.diagram.length&&c.diagram.every(l=>l.length>=2&&l.every(x=>x.length===2)));assert.ok(c.refs.length&&c.refs.every(k=>p542.sources[k]&&p542.sources[k][1].startsWith("https://")));assert.ok(c.assignment.every(Boolean));for(const q of c.qs){assert.equal(q[2].length,4);assert.equal(new Set(q[2].map(x=>x[0])).size,4);assert.ok(Number.isInteger(q[3])&&q[3]>=0&&q[3]<4&&q[4].every(Boolean))}}
-assert.equal(300*12*.0036,12.96);assert.equal(12000*25*.18,54000);assert.equal(54*.85,45.9);assert.ok(Math.abs(50000/.85-58823.5294117647)<1e-7);assert.equal(52/80*100,65);
+assert.ok(Math.abs(300*12*.0036-12.96)<1e-9);assert.ok(Math.abs(12000*25*.18-54000)<1e-7);assert.ok(Math.abs(54*.85-45.9)<1e-9);assert.ok(Math.abs(50000/.85-58823.5294117647)<1e-7);assert.equal(52/80*100,65);
 assert.ok(m517.validStore(u517));assert.equal(d517.chapters.length,64);assert.equal(qs517.length,188);
 console.log("V5.4.2: 12 bilingual supplements, 24 MCQs, diagram/reference schema, numerical examples, legacy progress compatibility passed.");
