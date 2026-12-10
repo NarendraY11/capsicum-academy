@@ -1,0 +1,90 @@
+{
+  "total": 976,
+  "checked": 63,
+  "partial": 26,
+  "unreviewed": 887,
+  "unresolved": 913,
+  "previous": "research/V5.5.4.1-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.2:P08:section:0",
+      "status": "PARTIAL",
+      "claim": "General hormone roles supported by review; each pepper-specific developmental role not independently checked.",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jipb.70238",
+      "location": "Intracellular auxin signaling; GA GID1/DELLA; ethylene EIN2/EIN3; ABA signaling and cross-regulation; full HTML",
+      "limits": "General model-plant pathways; not experimentally mapped in Narwal pepper"
+    },
+    {
+      "id": "5.4.2:P08:mcq:0",
+      "status": "CHECKED",
+      "claim": "ABA water-stress signaling corroborated in canonical signaling review.",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jipb.70238",
+      "location": "Intracellular auxin signaling; GA GID1/DELLA; ethylene EIN2/EIN3; ABA signaling and cross-regulation; full HTML",
+      "limits": "General model-plant pathways; not experimentally mapped in Narwal pepper"
+    },
+    {
+      "id": "5.4.2:P08:section:3",
+      "status": "PARTIAL",
+      "claim": "30% vs 60% difference is not diagnosis; source/sink and heat alternatives supported, full field protocol unvalidated.",
+      "url": "https://research.wur.nl/en/publications/flower-and-fruit-abortion-in-sweet-pepper-in-relation-to-source-a/",
+      "location": "Authors' abstract, source and sink manipulations; PARTIAL full publisher unavailable this batch",
+      "limits": "Specific experimental conditions; dominance also matters"
+    },
+    {
+      "id": "5.4.2:P09:section:0",
+      "status": "PARTIAL",
+      "claim": "Pollination and developmental distinction supported by original reproductive study; complete anatomy not separately verified.",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1046/j.0016-8025.2001.00807.x",
+      "location": "Methods, Table 1, Results Fig 1; full HTML",
+      "limits": "Experimental 33°C exposure; stage/duration dependent, no universal threshold"
+    },
+    {
+      "id": "5.4.2:P09:mcq:0",
+      "status": "CHECKED",
+      "claim": "Pollination transfers pollen to stigma; study hand-pollination methods distinguish this from subsequent development.",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1046/j.0016-8025.2001.00807.x",
+      "location": "Methods, Table 1, Results Fig 1; full HTML",
+      "limits": "Experimental 33°C exposure; stage/duration dependent, no universal threshold"
+    },
+    {
+      "id": "5.4.2:P09:section:1",
+      "status": "PARTIAL",
+      "claim": "Heat and pollen factors and parthenocarpy supported; broad self-compatibility/pollinator claims not independently resolved.",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1046/j.0016-8025.2001.00807.x",
+      "location": "Methods, Table 1, Results Fig 1; full HTML",
+      "limits": "Experimental 33°C exposure; stage/duration dependent, no universal threshold"
+    },
+    {
+      "id": "5.4.2:P11:section:0",
+      "status": "PARTIAL",
+      "claim": "Cell expansion/division and colour stage supported, but comparative commercial maturation duration unverified.",
+      "url": "https://research.wur.nl/en/publications/physiological-and-morphological-changes-during-early-and-later-st/",
+      "location": "Original authors' abstract on ovary development; PARTIAL",
+      "limits": "Full article not reviewed; association not universal"
+    },
+    {
+      "id": "5.4.2:P11:mcq:0",
+      "status": "CHECKED",
+      "claim": "Cultivar-dependent mature colour confirmed by FAO p.532.",
+      "url": "https://www.fao.org/4/i3284e/i3284e.pdf#page=548",
+      "location": "Printed p.532, Fig 1 and Bell pepper paragraph; page image inspected",
+      "limits": "Mediterranean guidance; buyer stage and cultivar matter"
+    },
+    {
+      "id": "5.4.2:P04:section:3",
+      "status": "CHECKED",
+      "claim": "Illustrative conservation 6+2+2=10; not measured partitioning.",
+      "url": "",
+      "location": "Independent arithmetic",
+      "limits": "Illustrative example"
+    },
+    {
+      "id": "5.4.2:P05:mcq:1",
+      "status": "CHECKED",
+      "claim": "3.17×(1−0.70)=0.951 kPa, rounded 0.95.",
+      "url": "",
+      "location": "Independent arithmetic",
+      "limits": "Illustrative example"
+    }
+  ]
+}
