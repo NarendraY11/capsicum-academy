@@ -1,0 +1,107 @@
+{
+  "base": "862cba7509737dedcc2777b7748b2a78ae8ed1e0",
+  "description": "Scoped review results, not scientific certification. Original 976-unit locator register preserved.",
+  "total": 976,
+  "checked": 9,
+  "partial": 3,
+  "unreviewed": 964,
+  "unresolved": 967,
+  "reviewed": [
+    {
+      "id": "5.4.6:W06:section:0",
+      "status": "PARTIAL_CORRECTED",
+      "claim": "pH is minus the base-10 logarithm of hydrogen-ion activity, not activity itself. Other statements in this paragraph not fully reviewed.",
+      "hi": "pH हाइड्रोजन आयन सक्रियता का ऋणात्मक दशमलव लघुगणक है; अन्य दावे शेष।",
+      "url": "https://goldbook.iupac.org/terms/view/P04524/plain",
+      "location": "IUPAC Gold Book P04524, Definition, pH = −lg[a(H⁺)]."
+    },
+    {
+      "id": "5.4.5:S05:section:1",
+      "status": "PARTIAL",
+      "claim": "Joint ECw/SAR evaluation and SAR equivalent basis supported; remaining paragraph details not independently audited.",
+      "hi": "ECw व SAR संयुक्त जांच; शेष दावे अपुष्ट।",
+      "url": "https://www.fao.org/4/t0234e/T0234E04.htm",
+      "location": "FAO 29 §3.1.1, Fig.21 and equation 1; Table 1 in §1."
+    },
+    {
+      "id": "5.4.5:S05:mcq:0",
+      "status": "CHECKED",
+      "claim": "Correct answer ECw and SAR; distractors and Hindi checked for meaning.",
+      "hi": "सही उत्तर ECw और SAR; दोनों साथ देखें।",
+      "url": "https://www.fao.org/4/t0234e/T0234E01.htm",
+      "location": "FAO 29 Table 1, infiltration row."
+    },
+    {
+      "id": "5.4.5:S05:section:3",
+      "status": "CHECKED",
+      "claim": "600 mg/L × 10,000 L = 6,000,000 mg = 6 kg input; not net salt accumulation. Accounting boundary and Hindi reviewed.",
+      "hi": "6 किग्रा प्रवेश, शुद्ध संचय नहीं।",
+      "url": "",
+      "location": "Independent dimensional arithmetic, explicit hypothetical example; no EC-to-TDS factor."
+    },
+    {
+      "id": "5.4.6:W06:section:3",
+      "status": "CHECKED",
+      "claim": "(100000+10000)/1500 = 73.333 mg/L for conservative solute; pH is logarithmic, not a conservative mass concentration.",
+      "hi": "73.33 mg/L; pH का सीधा आयतन औसत नहीं।",
+      "url": "https://goldbook.iupac.org/terms/view/P04524/plain",
+      "location": "Definition P04524 plus independently derived conservative mass balance; assumes additive volumes and no reaction."
+    },
+    {
+      "id": "5.4.7:F04:section:0",
+      "status": "PARTIAL",
+      "claim": "Oxide-equivalent convention checked in NMSU guide; exact FAO factors retrieved as PDF text, page image unavailable. Independent stoichiometry corroborates factors; other assay guidance not independently audited.",
+      "hi": "ऑक्साइड समतुल्य सही; PDF चित्र व शेष दावे शेष।",
+      "url": "https://pubs.nmsu.edu/_a/A133/",
+      "location": "NMSU A-133, introductory paragraph and Table 1. FAO aq348e Appendix Table 16 extracted, PDF page 74 image failed."
+    },
+    {
+      "id": "5.4.7:F04:section:3",
+      "status": "CHECKED",
+      "claim": "10 kg × 0.19 = 1.9 kg each label quantity; 1.9 × 0.4364 = 0.82916 kg P; 1.9 × 0.8302 = 1.57738 kg K; ₹100/kg product. Not application dose.",
+      "hi": "1.9 किग्रा लेबल मात्रा; P 0.82916, K 1.57738 किग्रा; ₹100/किग्रा उत्पाद।",
+      "url": "https://pubs.nmsu.edu/_a/A133/",
+      "location": "NMSU A-133 oxide reporting; conversion independently checked by molar mass and arithmetic, FAO Appendix Table 16 image unavailable."
+    },
+    {
+      "id": "5.4.7:F04:mcq:0",
+      "status": "CHECKED",
+      "claim": "Elemental P mass fraction 2×30.97376/(2×30.97376+5×15.999) = 0.43643; 0.4364 is correct rounded answer.",
+      "hi": "P₂O₅ में तत्व P भार अंश 0.4364।",
+      "url": "",
+      "location": "Independent stoichiometry; FAO Appendix Table 16 extracted text corroborates, image unavailable."
+    },
+    {
+      "id": "5.4.8:C05:section:3",
+      "status": "CHECKED",
+      "claim": "FAO-56 instantaneous 25°C/80% RH gives e_s≈3.168 kPa, VPD≈0.634 kPa, dew point≈21.31°C. Leaf 20°C ≈1.31°C below dew point. RH=0 makes logarithmic inversion undefined.",
+      "hi": "वायु VPD 0.63 kPa, ओसांक 21.3°C; 20°C सतह पर संघनन संभव।",
+      "url": "https://www.fao.org/4/x0490e/x0490e07.htm",
+      "location": "FAO-56 Chapter 3, definitions and equation 11, example 6; independent inverse calculation."
+    },
+    {
+      "id": "5.4.8:C05:mcq:0",
+      "status": "CHECKED",
+      "claim": "Correct: condensation can occur at ambient RH below 100% if surface sufficiently cool.",
+      "hi": "हवा RH 100% से कम होने पर भी ठंडी सतह पर संघनन संभव।",
+      "url": "https://www.fao.org/4/x0490e/x0490e07.htm",
+      "location": "FAO-56 Chapter 3, dewpoint temperature and relative humidity definitions."
+    },
+    {
+      "id": "5.4.2:P07:section:3",
+      "status": "CHECKED",
+      "claim": "24−5−7=12; 24−5−9=10; illustrative gross carbon units, not fresh fruit mass.",
+      "hi": "काल्पनिक शुद्ध कार्बन 12 और 10; फल भार नहीं।",
+      "url": "",
+      "location": "Independent arithmetic and stated model boundary."
+    },
+    {
+      "id": "5.4.2:P07:mcq:1",
+      "status": "CHECKED",
+      "claim": "24−5−7=12; keyed answer and Hindi agree.",
+      "hi": "सही उत्तर 12।",
+      "url": "",
+      "location": "Independent arithmetic."
+    }
+  ]
+}
