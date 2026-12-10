@@ -1,0 +1,82 @@
+{
+  "total": 976,
+  "checked": 41,
+  "partial": 14,
+  "unreviewed": 921,
+  "unresolved": 935,
+  "previous": "research/V5.5.3-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.5:S04:section:0",
+      "status": "PARTIAL",
+      "claim": "SLU corroborates CEC unit and pH method dependence; full pH buffering statements not independently reviewed.",
+      "url": "https://www.slu.se/en/about-slu/organisation/departments/soil-environment/environmental-monitoring/markinfo-eng/soil-chemistry/cation-exchange-capacity-and-base-saturation/",
+      "location": "Charge, clay and humus sections; full HTML",
+      "limits": "General soil science; Swedish forest values not local targets"
+    },
+    {
+      "id": "5.4.5:S05:section:2",
+      "status": "PARTIAL",
+      "claim": "FAO/USU support salt accumulation and drainage principles; no measured Narwal site data.",
+      "url": "https://extension.usu.edu/irrigation/research/managing-saline-and-sodic-soils",
+      "location": "Salinity Management in Soil; full HTML",
+      "limits": "Drainage and leaching principles; no site-specific leaching fraction"
+    },
+    {
+      "id": "5.4.5:S05:section:4",
+      "status": "PARTIAL",
+      "claim": "FAO infiltration mechanisms and USU drainage support caution; gypsum requirement and all extract comparisons not independently verified.",
+      "url": "https://www.fao.org/4/T0234e/T0234E04.htm",
+      "location": "§3.1.1, Figure 21 and SAR discussion; full HTML",
+      "limits": "General infiltration mechanisms"
+    },
+    {
+      "id": "5.4.7:F06:mcq:0",
+      "status": "CHECKED",
+      "claim": "Precipitation risk is the correct key; UMN tunnel guidance specifically warns about P and calcium; Penn State excerpt includes sulfate separation.",
+      "url": "https://extension.umn.edu/agriculture/specialty-crops/soil-health-and-nutrient-management-in-high-tunnels",
+      "location": "Choosing the right products for fertigation; full HTML",
+      "limits": "Minnesota tunnel examples; no Narwal recipe"
+    },
+    {
+      "id": "5.4.7:F07:section:2",
+      "status": "PARTIAL",
+      "claim": "Ontario supports matched affected and unaffected soil/tissue and sampling stage; full photo and pest assessment not independently reviewed.",
+      "url": "https://licultures.omafra.gov.on.ca/en-ca/soil-diagnostics/plant-tissue-analysis",
+      "location": "Sampling and Interpretation; full HTML",
+      "limits": "Crop-specific sampling and interpretation; local lab protocol required"
+    },
+    {
+      "id": "5.4.7:F07:mcq:1",
+      "status": "CHECKED",
+      "claim": "Ontario Interpretation states tissue analysis usually cannot identify corrective amount; photograph alone insufficient.",
+      "url": "https://licultures.omafra.gov.on.ca/en-ca/soil-diagnostics/plant-tissue-analysis",
+      "location": "Sampling and Interpretation; full HTML",
+      "limits": "Crop-specific sampling and interpretation; local lab protocol required"
+    },
+    {
+      "id": "5.4.7:F07:section:3",
+      "status": "PARTIAL",
+      "claim": "24/600=4% verified independently; lesion irreversibility not independently checked.",
+      "url": "https://licultures.omafra.gov.on.ca/en-ca/soil-diagnostics/plant-tissue-analysis",
+      "location": "Sampling and Interpretation; full HTML",
+      "limits": "Crop-specific sampling and interpretation; local lab protocol required"
+    },
+    {
+      "id": "5.4.5:S06:section:3",
+      "status": "CHECKED",
+      "claim": "Independent dimensional analysis: 100×0.20×1.30=26 Mg; 26000×0.01=260 kg carbon, conditional on negligible coarse fragments; not compost dose.",
+      "url": "",
+      "location": "Independent dimensional analysis",
+      "limits": "Illustrative assumptions"
+    },
+    {
+      "id": "5.4.5:S06:mcq:1",
+      "status": "CHECKED",
+      "claim": "Stock estimate is not amendment mass: independent dimensional distinction.",
+      "url": "",
+      "location": "Independent dimensional analysis",
+      "limits": "Illustrative assumptions"
+    }
+  ]
+}
