@@ -1,0 +1,237 @@
+{
+  "base": "c0f9bfdb0c6535a2f51735a336744a55cb2667dd",
+  "total": 976,
+  "checked": 33,
+  "partial": 7,
+  "unreviewed": 936,
+  "unresolved": 943,
+  "batchChecked": 24,
+  "batchPartial": 4,
+  "previous": "research/V5.5.1-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.5:S02:section:1",
+      "status": "PARTIAL",
+      "claim": "Bulk/particle density and porosity derivation corroborated; air-filled fraction derived at matched water state. Compaction and texture claims not independently reviewed in full.",
+      "hi": "स्थूल व कण घनत्व से कुल रंध्रता; समान दशा में जल अंश घटाएं।",
+      "url": "https://www.gov.mb.ca/agriculture/environment/soil-management/soil-management-guide/water-use-and-moisture-management.html",
+      "location": "Manitoba Agriculture, Soil porosity and water infiltration, porosity equation and Table 3.4 (HTML)."
+    },
+    {
+      "id": "5.4.5:S02:section:3",
+      "status": "CHECKED",
+      "claim": "135/100 = 1.35 g/cm³; 100(1−1.35/2.65)=49.0566%; minus 30 percentage points = 19.0566%. Negative air space indicates inconsistent inputs.",
+      "hi": "रंध्रता 49.06%, वायु अंश 19.06%; 2.65 अनुमान है।",
+      "url": "https://www.gov.mb.ca/agriculture/environment/soil-management/soil-management-guide/water-use-and-moisture-management.html",
+      "location": "Manitoba Agriculture, Soil porosity and water infiltration, porosity equation and Table 3.4 (HTML)."
+    },
+    {
+      "id": "5.4.5:S02:mcq:0",
+      "status": "CHECKED",
+      "claim": "Dry mass divided by bulk volume including pores; key and bilingual meaning checked.",
+      "hi": "शुष्क भार / रंध्र सहित कुल आयतन।",
+      "url": "https://www.gov.mb.ca/agriculture/environment/soil-management/soil-management-guide/water-use-and-moisture-management.html",
+      "location": "Manitoba Agriculture, Soil porosity and water infiltration, porosity equation and Table 3.4 (HTML)."
+    },
+    {
+      "id": "5.4.5:S02:mcq:1",
+      "status": "CHECKED",
+      "claim": "2.65 g/cm³ is an assumed reference, not a universal measurement; key and meaning checked.",
+      "hi": "2.65 सार्वभौमिक माप नहीं।",
+      "url": "https://www.gov.mb.ca/agriculture/environment/soil-management/soil-management-guide/water-use-and-moisture-management.html",
+      "location": "Manitoba Agriculture, Soil porosity and water infiltration, porosity equation and Table 3.4 (HTML)."
+    },
+    {
+      "id": "5.4.5:S03:section:1",
+      "status": "CHECKED",
+      "claim": "TAW and RAW equations and crop/demand dependence corroborated. Volumetric fractions, effective depth and drip boundary explicitly distinguished; no fixed irrigation prescription.",
+      "hi": "आयतन अंश व प्रभावी जड़ गहराई से TAW; RAW = p × TAW।",
+      "url": "https://www.fao.org/4/X0490E/x0490e0e.htm",
+      "location": "FAO 56 (1998), Chapter 8, Soil water availability, equations 82–83."
+    },
+    {
+      "id": "5.4.5:S03:section:3",
+      "status": "CHECKED",
+      "claim": "1000(.30−.15).30=45 mm; .4×45=18 mm; 18×100=1800 L; 15/.5=30 mm/h. Storage equivalent, not a dose.",
+      "hi": "45 mm, 18 mm, 1800 L और 30 mm/h; मात्रा निर्देश नहीं।",
+      "url": "https://www.fao.org/4/X0490E/x0490e0e.htm",
+      "location": "FAO 56 (1998), Chapter 8, Soil water availability, equations 82–83."
+    },
+    {
+      "id": "5.4.5:S03:mcq:0",
+      "status": "CHECKED",
+      "claim": "Key FC minus WP times depth; factor 1000 converts to mm when depth in metres.",
+      "hi": "FC घटा WP गुणा गहराई; मीटर से mm हेतु 1000।",
+      "url": "https://www.fao.org/4/X0490E/x0490e0e.htm",
+      "location": "FAO 56 (1998), Chapter 8, Soil water availability, equations 82–83."
+    },
+    {
+      "id": "5.4.5:S03:mcq:1",
+      "status": "CHECKED",
+      "claim": "RAW is storage depletion at stress onset under assumptions, not an automatic irrigation amount.",
+      "hi": "RAW स्वतः सिंचाई मात्रा नहीं।",
+      "url": "https://www.fao.org/4/X0490E/x0490e0e.htm",
+      "location": "FAO 56 (1998), Chapter 8, Soil water availability, equations 82–83."
+    },
+    {
+      "id": "5.4.6:W02:section:0",
+      "status": "CHECKED",
+      "claim": "Standard unstressed ETc=Kc ETo; coefficient varies with crop development, wetting and climate.",
+      "hi": "मानक ETc = Kc ETo; गुणांक स्थिर नहीं।",
+      "url": "https://www.fao.org/4/X0490E/x0490e0b.htm",
+      "location": "FAO 56 (1998), Chapter 6, equation 58 and adjustment for partial wetting, equations 60–61."
+    },
+    {
+      "id": "5.4.6:W02:section:3",
+      "status": "CHECKED",
+      "claim": "4×.75=3 mm/day; 3000 L net; /0.9=3333.33 L gross under stated assumptions; no local schedule.",
+      "hi": "3 mm, 3000 L शुद्ध, 3333.33 L सकल; उदाहरण।",
+      "url": "https://www.fao.org/4/X0490E/x0490e0b.htm",
+      "location": "FAO 56 (1998), Chapter 6, equation 58 and adjustment for partial wetting, equations 60–61."
+    },
+    {
+      "id": "5.4.6:W02:mcq:0",
+      "status": "CHECKED",
+      "claim": "0.001 m×1 m²=0.001 m³=1 L; key and Hindi checked.",
+      "hi": "1 mm × 1 m² = 1 L।",
+      "url": "",
+      "location": "Independent dimensional analysis of the illustrative example; not an agronomic dose or local threshold."
+    },
+    {
+      "id": "5.4.6:W02:mcq:1",
+      "status": "CHECKED",
+      "claim": "Kc transfer requires matching reference and crop conditions; outdoor coefficients not automatically applicable inside NVPH.",
+      "hi": "बाहरी Kc अंदर स्वतः लागू नहीं।",
+      "url": "https://www.fao.org/4/X0490E/x0490e0b.htm",
+      "location": "FAO 56 (1998), Chapter 6, equation 58 and adjustment for partial wetting, equations 60–61."
+    },
+    {
+      "id": "5.4.6:W02:section:4",
+      "status": "PARTIAL",
+      "claim": "ICAR abstract supports site-specific mulch/irrigation interaction. Added context; full paper and local advice not independently verified.",
+      "hi": "IARI का परीक्षण स्थानीय है, नरवल में सीधे 20% कमी न करें।",
+      "url": "https://epubs.icar.org.in/index.php/IJAgS/article/view/114249",
+      "location": "Kumari et al. 2021, publisher abstract, methods and results for California Wonder, 2013–16, New Delhi NVPH; not independently verified full paper."
+    },
+    {
+      "id": "5.4.6:W09:section:0",
+      "status": "CHECKED",
+      "claim": "Corrected effective rainfall plus runoff ambiguity. Use P reaching boundary before runoff, or P net of runoff and omit that runoff. I is net infiltrated if applying FAO Eq 85; no double subtraction. Storage change positive when storage increases.",
+      "hi": "बारिश/बहाव को दो बार न घटाएं; भंडार वृद्धि धनात्मक।",
+      "url": "https://www.fao.org/4/X0490E/x0490e0e.htm",
+      "location": "FAO 56 (1998), Chapter 8, Soil water balance, equation 85 and definitions of P, RO, I, CR, ETc, DP."
+    },
+    {
+      "id": "5.4.6:W09:section:3",
+      "status": "CHECKED",
+      "claim": "50000/2500=20 kg/m³; reciprocal=50 L/kg; 100/500=20% measured drainage. Distinguish denominator and period.",
+      "hi": "20 kg/m³, 50 L/kg, 20% निकास; लक्ष्य नहीं।",
+      "url": "",
+      "location": "Independent dimensional analysis of the illustrative example; not an agronomic dose or local threshold."
+    },
+    {
+      "id": "5.4.6:W08:section:3",
+      "status": "CHECKED",
+      "claim": "Eight catches total 1600 mL; mean 200, lowest two mean 185; DU=92.5%; 200 mL/6 min=2 L/h.",
+      "hi": "DU 92.5%, प्रवाह 2 L/h; छोटा उदाहरण।",
+      "url": "",
+      "location": "Independent dimensional analysis of the illustrative example; not an agronomic dose or local threshold."
+    },
+    {
+      "id": "5.4.7:F05:section:3",
+      "status": "CHECKED",
+      "claim": "(100−20)×1000/(1e6×.2)=0.4 kg; negative algebraic result is infeasible addition, not successful zero dose; corrected both languages.",
+      "hi": "0.4 kg; पृष्ठभूमि अधिक तो जोड़ से लक्ष्य असंभव।",
+      "url": "",
+      "location": "Independent dimensional analysis of the illustrative example; not an agronomic dose or local threshold."
+    },
+    {
+      "id": "5.4.7:F05:mcq:0",
+      "status": "CHECKED",
+      "claim": "Adding same solute at fixed final volume cannot remove excess; key and explanation verified.",
+      "hi": "समान अंतिम आयतन में जोड़ से अधिकता नहीं हटती।",
+      "url": "",
+      "location": "Independent dimensional analysis of the illustrative example; not an agronomic dose or local threshold."
+    },
+    {
+      "id": "5.4.7:F06:section:0",
+      "status": "PARTIAL",
+      "claim": "Separate concentrated calcium from phosphate/sulfate is supported by accessible index excerpt; full source inaccessible and exact products not tested.",
+      "hi": "सांद्र Ca अलग; पूरी संगतता अपुष्ट।",
+      "url": "https://extension.psu.edu/hydroponics-systems-nutrient-solution-programs-and-recipes",
+      "location": "Penn State article search excerpt on separate concentrated tanks; full page inaccessible, no full claim verification."
+    },
+    {
+      "id": "5.4.7:F06:section:3",
+      "status": "CHECKED",
+      "claim": "10/1000=.01; 1% stock fraction; factor 100; 2000×.01=20 mg/L contribution, not total including carrier.",
+      "hi": "1%, तनुकरण 100, योगदान 20 mg/L।",
+      "url": "",
+      "location": "Independent dimensional analysis of the illustrative example; not an agronomic dose or local threshold."
+    },
+    {
+      "id": "5.4.7:F06:mcq:1",
+      "status": "CHECKED",
+      "claim": "Final-volume fraction is 1%; keyed answer and Hindi checked.",
+      "hi": "अंतिम आयतन का 1%।",
+      "url": "",
+      "location": "Independent dimensional analysis of the illustrative example; not an agronomic dose or local threshold."
+    },
+    {
+      "id": "5.4.7:F08:section:3",
+      "status": "CHECKED",
+      "claim": "1000×100/1000=100 g; 200×150/1000=30 g; 100−30−10=60 g residual, not identified crop uptake.",
+      "hi": "100 g प्रवेश, 30 g निकास, 60 g अवशेष; अवशोषण सिद्ध नहीं।",
+      "url": "",
+      "location": "Independent dimensional analysis of the illustrative example; not an agronomic dose or local threshold."
+    },
+    {
+      "id": "5.4.7:F08:mcq:0",
+      "status": "CHECKED",
+      "claim": "Residual does not prove plant uptake in an open system; storage/unmeasured fluxes matter.",
+      "hi": "अवशेष स्वतः पौध अवशोषण नहीं।",
+      "url": "",
+      "location": "Independent dimensional analysis of the illustrative example; not an agronomic dose or local threshold."
+    },
+    {
+      "id": "5.4.7:F07:section:1",
+      "status": "PARTIAL",
+      "claim": "Publisher abstract supports separate fruit growth and calcium effects; added study-specific nuance. Other transport and field diagnosis claims not completely verified.",
+      "hi": "फल वृद्धि और Ca दोनों प्रभावी; अकेली Ca मात्रा समाधान नहीं।",
+      "url": "https://academic.oup.com/jxb/article-abstract/50/332/357/540860",
+      "location": "Marcelis & Ho 1999, J Exp Bot 50:357–363, publisher abstract only; full article unavailable."
+    },
+    {
+      "id": "5.4.2:P06:section:3",
+      "status": "CHECKED",
+      "claim": "300×12×3600/1e6=12.96 mol/m²/day, if mean PPFD representative and remainder dark. Added explicit interval method.",
+      "hi": "12.96 mol/m²/day; बदलते प्रकाश में अंतराल योग।",
+      "url": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "location": "Virginia Tech SPES-720, How do I Calculate DLI? electrical-light equation and sunlight subsection."
+    },
+    {
+      "id": "5.4.2:P06:mcq:1",
+      "status": "CHECKED",
+      "claim": "Correct key 12.96, units and bilingual calculation checked.",
+      "hi": "सही उत्तर 12.96 mol/m²/day।",
+      "url": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "location": "Virginia Tech SPES-720, How do I Calculate DLI? electrical-light equation and sunlight subsection."
+    },
+    {
+      "id": "5.4.2:P11:section:3",
+      "status": "CHECKED",
+      "claim": "85/100=85% packout; 85×65=5525 rupees illustrative invoice before fees, rejects not priced without buyer.",
+      "hi": "85% और ₹5,525; उदाहरण, लाभ नहीं।",
+      "url": "",
+      "location": "Independent dimensional analysis of the illustrative example; not an agronomic dose or local threshold."
+    },
+    {
+      "id": "5.4.2:P11:mcq:1",
+      "status": "CHECKED",
+      "claim": "85 accepted kg/100 gross kg=85%; key and Hindi checked.",
+      "hi": "85% स्वीकृत भार।",
+      "url": "",
+      "location": "Independent dimensional analysis of the illustrative example; not an agronomic dose or local threshold."
+    }
+  ]
+}
