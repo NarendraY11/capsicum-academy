@@ -1,0 +1,52 @@
+{
+  "total": 976,
+  "checked": 37,
+  "partial": 9,
+  "unreviewed": 930,
+  "unresolved": 939,
+  "previous": "research/V5.5.2-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.5:S04:section:3",
+      "status": "CHECKED",
+      "claim": "ESP 100×3/20=15%, compatible charge units required; example not a treatment.",
+      "source": "https://www.slu.se/en/about-slu/organisation/departments/soil-environment/environmental-monitoring/markinfo-eng/soil-chemistry/cation-exchange-capacity-and-base-saturation/",
+      "location": "The amount of bound ions depends on charge; clay minerals and humus; base saturation"
+    },
+    {
+      "id": "5.4.5:S04:mcq:0",
+      "status": "CHECKED",
+      "claim": "CEC measures exchange charge, not fertilizer demand.",
+      "source": "https://www.slu.se/en/about-slu/organisation/departments/soil-environment/environmental-monitoring/markinfo-eng/soil-chemistry/cation-exchange-capacity-and-base-saturation/",
+      "location": "The amount of bound ions depends on charge; clay minerals and humus; base saturation"
+    },
+    {
+      "id": "5.4.5:S04:mcq:1",
+      "status": "CHECKED",
+      "claim": "Water Na is not exchangeable soil sodium; matching analytical basis needed.",
+      "source": "https://www.slu.se/en/about-slu/organisation/departments/soil-environment/environmental-monitoring/markinfo-eng/soil-chemistry/cation-exchange-capacity-and-base-saturation/",
+      "location": "The amount of bound ions depends on charge; clay minerals and humus; base saturation"
+    },
+    {
+      "id": "5.4.5:S05:section:0",
+      "status": "PARTIAL",
+      "claim": "FAO supports salinity and infiltration distinction; full alkalinity claim not independently verified.",
+      "source": "https://www.fao.org/4/t0234e/T0234E01.htm",
+      "location": "§1.2.1–1.2.2; Table 1 and Table 2"
+    },
+    {
+      "id": "5.4.5:S05:mcq:1",
+      "status": "CHECKED",
+      "claim": "Salt inputs cannot alone determine net accumulation; conservation accounting.",
+      "source": "https://www.fao.org/4/t0234e/T0234E01.htm",
+      "location": "§1.2.1–1.2.2; Table 1 and Table 2"
+    },
+    {
+      "id": "5.4.5:S04:section:1",
+      "status": "PARTIAL",
+      "claim": "Clay/humus exchange supported; other precipitation, microbial and transport statements not all reviewed.",
+      "source": "https://www.slu.se/en/about-slu/organisation/departments/soil-environment/environmental-monitoring/markinfo-eng/soil-chemistry/cation-exchange-capacity-and-base-saturation/",
+      "location": "The amount of bound ions depends on charge; clay minerals and humus; base saturation"
+    }
+  ]
+}
