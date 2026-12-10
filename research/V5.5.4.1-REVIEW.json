@@ -1,0 +1,106 @@
+{
+  "total": 976,
+  "checked": 58,
+  "partial": 21,
+  "unreviewed": 897,
+  "unresolved": 918,
+  "previous": "research/V5.5.4-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.2:P07:section:0",
+      "status": "PARTIAL",
+      "claim": "Chloroplast carbohydrate and respiratory ATP relationship corroborated; full claims on dark growth/transport not independently sourced this batch.",
+      "url": "https://openstax.org/books/biology-2e/pages/8-3-using-light-energy-to-make-organic-molecules",
+      "location": "Stages 1–3; Fig 8.19; Fig 8.21; full HTML inspected",
+      "limits": "Scoped check; no universal field recipe"
+    },
+    {
+      "id": "5.4.2:P07:mcq:0",
+      "status": "CHECKED",
+      "claim": "Respiration in darkness is correct; cellular energy metabolism not light-reaction-dependent.",
+      "url": "https://openstax.org/books/biology-2e/pages/7-introduction",
+      "location": "Chapter introduction; search excerpt only in this batch",
+      "limits": "Scoped check; no universal field recipe"
+    },
+    {
+      "id": "5.4.2:P10:section:0",
+      "status": "PARTIAL",
+      "claim": "Competition/demand and abortion definitions supported; whole development-stage account not independently checked.",
+      "url": "https://academic.oup.com/jxb/article/55/406/2261/585850",
+      "location": "Abstract, Methods cultivar Mazurka and Discussion; publisher text inspected",
+      "limits": "Scoped check; no universal field recipe"
+    },
+    {
+      "id": "5.4.2:P10:section:4",
+      "status": "PARTIAL",
+      "claim": "Cyclic fruit set and growth in Marcelis introduction supported; practical commercial comparisons and other cautions not independently reviewed.",
+      "url": "https://academic.oup.com/jxb/article/55/406/2261/585850",
+      "location": "Abstract, Methods cultivar Mazurka and Discussion; publisher text inspected",
+      "limits": "Scoped check; no universal field recipe"
+    },
+    {
+      "id": "5.4.2:P06:section:2",
+      "status": "PARTIAL",
+      "claim": "DLI interval measurement and distinct photon units supported; specific Narwal shade/cleaning strategy untested.",
+      "url": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "location": "DLI calculation and supplemental lighting; HTML inspected",
+      "limits": "Scoped check; no universal field recipe"
+    },
+    {
+      "id": "5.4.2:P08:section:1",
+      "status": "PARTIAL",
+      "claim": "2024 far-red original study measured sugar and hormone changes; broad hormone-network lesson only partially corroborated.",
+      "url": "https://academic.oup.com/plphys/article/195/2/924/7609001",
+      "location": "Results FR/sucrose Fig 6; Discussion and Conclusion; publisher text inspected; proposed mechanism not definitive",
+      "limits": "Scoped check; no universal field recipe"
+    },
+    {
+      "id": "5.4.2:P08:mcq:1",
+      "status": "CHECKED",
+      "claim": "Flower drop alone does not identify a hormone deficiency; competing stress and source–sink mechanisms documented.",
+      "url": "https://academic.oup.com/jxb/article/55/406/2261/585850",
+      "location": "Abstract, Methods cultivar Mazurka and Discussion; publisher text inspected",
+      "limits": "Scoped check; no universal field recipe"
+    },
+    {
+      "id": "5.4.2:P09:section:3",
+      "status": "CHECKED",
+      "claim": "52/80×100=65%; missing tags cannot be assigned outcome without observation.",
+      "url": "",
+      "location": "Independent arithmetic and measurement boundary",
+      "limits": "Illustrative values only"
+    },
+    {
+      "id": "5.4.2:P09:mcq:1",
+      "status": "CHECKED",
+      "claim": "52 retained/80 tagged =65%.",
+      "url": "",
+      "location": "Independent arithmetic and measurement boundary",
+      "limits": "Illustrative values only"
+    },
+    {
+      "id": "5.4.2:P03:section:3",
+      "status": "CHECKED",
+      "claim": "2.5×2=5 stems/m²; 2.5×3=7.5; no guaranteed yield scaling.",
+      "url": "",
+      "location": "Independent arithmetic and measurement boundary",
+      "limits": "Illustrative values only"
+    },
+    {
+      "id": "5.4.2:P03:mcq:0",
+      "status": "CHECKED",
+      "claim": "2.5 plants/m² ×2 leaders=5 stems/m².",
+      "url": "",
+      "location": "Independent arithmetic and measurement boundary",
+      "limits": "Illustrative values only"
+    },
+    {
+      "id": "5.4.2:P05:section:3",
+      "status": "CHECKED",
+      "claim": "At 25°C saturation vapour pressure 3.17 kPa, 70% RH implies 0.951 kPa air VPD; not leaf VPD. Independent arithmetic; prior FAO56 equation reviewed in existing register.",
+      "url": "",
+      "location": "Independent arithmetic and measurement boundary",
+      "limits": "Illustrative values only"
+    }
+  ]
+}
