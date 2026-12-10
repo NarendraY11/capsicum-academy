@@ -10,12 +10,12 @@ const fmt=n=>Number.isFinite(n)?n.toLocaleString("en-IN",{maximumFractionDigits:
 const non=x=>Number.isFinite(x)&&x>=0;
 function scope(rows,batch,area,target,calc){
  if(!Array.isArray(rows)||!batch||!Number.isFinite(area)||area<=0||!Number.isFinite(target)||target<=0||typeof calc!=="function")return null;
- const b=rows.find(r=>r.kind==="batch"&&r.id===batch);if(!b)return null;
+ const b=rows.find(r=>r.kind==="batch"&&r.id===batch);if(!b||!rows.some(r=>r.kind==="zone"&&r.id===b.zone)||!Number.isFinite(target*1000)||new Set(rows.map(r=>r.id)).size!==rows.length)return null;
  const selected=rows.filter(r=>r.batch===b.id&&r.zone===b.zone&&r.detail);
  const actual=calc(selected),h=selected.filter(r=>r.detail.type==="harvest").length,w=selected.filter(r=>r.detail.type==="irrigation").length;
  if(!actual||![actual.gross,actual.accepted,actual.water,actual.invoice,actual.receipts,actual.cashOut,actual.wages,actual.wagePaid].every(non)||actual.accepted>actual.gross)return null;
  const legacy=rows.filter(r=>r.batch===b.id&&r.zone===b.zone&&!r.detail&&!["zone","batch"].includes(r.kind)).length;
- return {typed:selected.length,legacy,harvestRows:h,waterRows:w,gross:h?actual.gross:null,accepted:h?actual.accepted:null,packout:h&&actual.gross>0?100*actual.accepted/actual.gross:null,kgM2:h?actual.accepted/area:null,progress:h?100*actual.accepted/(target*1000):null,remaining:h?Math.max(0,target*1000-actual.accepted):null,waterLPerKg:h&&w&&actual.accepted>0?actual.water/actual.accepted:null,water:w?actual.water:null,invoice:actual.invoice,receipts:actual.receipts,cashOut:actual.cashOut,wages:actual.wages,wagePaid:actual.wagePaid,receivable:actual.receivable,cash:actual.cash};
+ const result={typed:selected.length,legacy,harvestRows:h,waterRows:w,gross:h?actual.gross:null,accepted:h?actual.accepted:null,packout:h&&actual.gross>0?100*actual.accepted/actual.gross:null,kgM2:h?actual.accepted/area:null,progress:h?100*actual.accepted/(target*1000):null,remaining:h?Math.max(0,target*1000-actual.accepted):null,waterLPerKg:h&&w&&actual.accepted>0?actual.water/actual.accepted:null,water:w?actual.water:null,invoice:actual.invoice,receipts:actual.receipts,cashOut:actual.cashOut,wages:actual.wages,wagePaid:actual.wagePaid,receivable:actual.receivable,cash:actual.cash};return Object.values(result).every(v=>v===null||Number.isFinite(v))?result:null;
 }
 function references(ids){return '<ul>'+ids.map(k=>{const s=sources[k];return '<li><a href="'+esc(s[1])+'" target="_blank" rel="noopener noreferrer">'+esc(s[0])+'</a> — '+esc(s[2])+'</li>'}).join("")+'</ul>'}
 function links(ids){return '<div class="v5links">'+ids.map(k=>'<button type="button" onclick="go(\''+esc(k)+'\')">'+esc(titles[k])+'</button>').join("")+'</div>'}
