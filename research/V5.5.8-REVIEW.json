@@ -1,0 +1,58 @@
+{
+  "total": 976,
+  "checked": 81,
+  "partial": 47,
+  "unreviewed": 848,
+  "unresolved": 895,
+  "previous": "research/V5.5.7.1-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.7:F01:section:3",
+      "status": "CHECKED",
+      "claim": "2 g × 0.03 = 0.06 g = 60 mg elemental N; dry-mass basis only.",
+      "location": "Independent dimensional arithmetic",
+      "url": "",
+      "limits": "No target"
+    },
+    {
+      "id": "5.4.7:F02:section:3",
+      "status": "CHECKED",
+      "claim": "120 + 30 = 150 mg/L elemental N; 30/150 = 20%.",
+      "location": "Independent arithmetic",
+      "url": "",
+      "limits": "Not prescription"
+    },
+    {
+      "id": "5.4.7:F03:section:3",
+      "status": "CHECKED",
+      "claim": "50000 × .08 × .02 = 80 kg fruit-export N; assumptions explicit.",
+      "location": "Independent arithmetic",
+      "url": "",
+      "limits": "Not total uptake or dose"
+    },
+    {
+      "id": "5.4.7:F08:section:3",
+      "status": "CHECKED",
+      "claim": "1000 × 100/1000 = 100 g; 200 × 150/1000 = 30 g; 100−30−10 = 60 g residual.",
+      "location": "Independent mass conservation",
+      "url": "",
+      "limits": "Residual not uptake"
+    },
+    {
+      "id": "5.4.7:F02:section:0",
+      "status": "PARTIAL",
+      "claim": "Movement and uptake review supports delivery mechanisms and regulated uptake; complete oxygen and Ca transport claim not independently reverified.",
+      "location": "Theoretical framework, lines 86–89",
+      "url": "https://academic.oup.com/plphys/article/182/4/1854/6116215",
+      "limits": "No pepper rates"
+    },
+    {
+      "id": "5.4.7:F07:section:1",
+      "status": "PARTIAL",
+      "claim": "Publisher abstract supports growth and Ca association and summer load effect; other mechanisms not fully verified.",
+      "location": "Publisher abstract lines 63–66",
+      "url": "https://academic.oup.com/jxb/article-abstract/50/332/357/540860",
+      "limits": "Full text inaccessible"
+    }
+  ]
+}
