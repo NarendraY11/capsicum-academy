@@ -13,6 +13,9 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
       - name: Execute public disease observations and independent statistics
         shell: bash
         run: |
@@ -20,7 +23,7 @@ jobs:
           P="$RUNNER_TEMP/pathology-reference"
           mkdir -p "$P"
           python3 -m venv "$P/venv"
-          "$P/venv/bin/pip" install --disable-pip-version-check 'scipy==1.15.3' 'statsmodels==0.14.5' 'pyreadr==0.5.3'
+          "$P/venv/bin/pip" install --only-binary=:all: --disable-pip-version-check 'scipy==1.15.3' 'statsmodels==0.14.5' 'pyreadr==0.5.3'
           "$P/venv/bin/pip" freeze > "$P/versions.txt"
           curl --fail --location --retry 2 --max-time 90 https://api.github.com/repos/cran/epifitter/tarball/bc6c02555f339de02cf8ec64064a6271c71bc173 -o "$P/epifitter.tar.gz"
           "$P/venv/bin/python" research/pathology/reference.py "$P"
