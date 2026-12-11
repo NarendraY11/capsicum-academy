@@ -1,0 +1,58 @@
+{
+  "total": 976,
+  "checked": 103,
+  "partial": 67,
+  "unreviewed": 806,
+  "unresolved": 873,
+  "previous": "research/V5.5.11-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.9:IP05:mcq:1",
+      "status": "CHECKED",
+      "claim": "Rotation host range matters for root-knot nematodes; Hindi key checked.",
+      "url": "https://ipm.ucanr.edu/agriculture/peppers/nematodes/",
+      "location": "UC IPM management section, extensive host range.",
+      "limits": "No rotation prescription"
+    },
+    {
+      "id": "5.4.9:IP08:mcq:0",
+      "status": "CHECKED",
+      "claim": "Vector control does not cure existing virus infection; Hindi key checked.",
+      "url": "https://extension.psu.edu/virus-diseases",
+      "location": "Penn State virus diseases, no chemical cure.",
+      "limits": "No vector treatment"
+    },
+    {
+      "id": "5.4.9:IP08:mcq:1",
+      "status": "CHECKED",
+      "claim": "Mosaic alone cannot establish a specific virus; target-specific testing may be needed.",
+      "url": "https://ipm.cahnr.uconn.edu/some-virus-diseases-of-greenhouse-crops/",
+      "location": "UConn symptom overlap and diagnostic test section.",
+      "limits": "No diagnosis"
+    },
+    {
+      "id": "5.4.9:IP05:section:2",
+      "status": "PARTIAL",
+      "claim": "Host range and nonspecific aboveground symptoms supported; full lifecycle and feeding-site details not independently audited.",
+      "url": "https://ipm.ucanr.edu/agriculture/peppers/nematodes/",
+      "location": "UC IPM symptoms and management.",
+      "limits": "No nematode threshold"
+    },
+    {
+      "id": "5.4.9:IP08:section:4",
+      "status": "PARTIAL",
+      "claim": "No cure supported; full vector-specific efficacy and disposal guidance not independently reviewed.",
+      "url": "https://ipm.cahnr.uconn.edu/some-virus-diseases-of-greenhouse-crops/",
+      "location": "UConn no cure and symptoms.",
+      "limits": "No operational intervention"
+    },
+    {
+      "id": "5.4.9:IP07:section:3",
+      "status": "PARTIAL",
+      "claim": "Observed wilt cluster is not a confirmed pathogen diagnosis; denominator and sample context needed; exact containment procedure not reviewed.",
+      "url": "https://plantclinic.cornell.edu/services/collection-tips/",
+      "location": "Cornell diagnostic clinic guidance.",
+      "limits": "No diagnosis or handling authorization"
+    }
+  ]
+}
