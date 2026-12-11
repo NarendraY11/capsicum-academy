@@ -31,12 +31,12 @@
       "limits": "Not total uptake or dose"
     },
     {
-      "id": "5.4.7:F08:section:3",
+      "id": "5.4.7:F09:section:3",
       "status": "CHECKED",
-      "claim": "1000 × 100/1000 = 100 g; 200 × 150/1000 = 30 g; 100−30−10 = 60 g residual.",
-      "location": "Independent mass conservation",
+      "claim": "Illustrative equal-area comparison: (950−900)×60−4000 = −1000 INR incremental contribution.",
+      "location": "Independent arithmetic",
       "url": "",
-      "limits": "Residual not uptake"
+      "limits": "Not farm profitability prediction"
     },
     {
       "id": "5.4.7:F02:section:0",
@@ -47,12 +47,12 @@
       "limits": "No pepper rates"
     },
     {
-      "id": "5.4.7:F07:section:1",
+      "id": "5.4.7:F02:section:1",
       "status": "PARTIAL",
-      "claim": "Publisher abstract supports growth and Ca association and summer load effect; other mechanisms not fully verified.",
-      "location": "Publisher abstract lines 63–66",
-      "url": "https://academic.oup.com/jxb/article-abstract/50/332/357/540860",
-      "limits": "Full text inaccessible"
+      "claim": "J Exp Bot supports N form effects on charge and pH and ammonium/K competition; full K/Mg/Ca and EC discussion not separately verified.",
+      "location": "HTML lines 136–149",
+      "url": "https://academic.oup.com/jxb/article/71/15/4380/5811180",
+      "limits": "No universal ratio"
     }
   ]
 }
