@@ -1,0 +1,58 @@
+{
+  "total": 976,
+  "checked": 94,
+  "partial": 58,
+  "unreviewed": 824,
+  "unresolved": 882,
+  "previous": "research/V5.5.9.1-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.5:S06:mcq:0",
+      "status": "CHECKED",
+      "claim": "Suppressive compost is material- and pathogen-specific; it does not prevent every disease.",
+      "url": "https://journals.asm.org/doi/full/10.1128/aem.01100-25",
+      "location": "Indexed original 37-compost study results",
+      "limits": "No local efficacy"
+    },
+    {
+      "id": "5.4.5:S07:section:3",
+      "status": "CHECKED",
+      "claim": "Trapezoidal area (.9+1.2)/2*.25=.2625 m²; 20*30*.2625=157.5 m³; geometry not import volume.",
+      "url": "",
+      "location": "Independent dimensional arithmetic",
+      "limits": "No sizing"
+    },
+    {
+      "id": "5.4.5:S09:section:3",
+      "status": "CHECKED",
+      "claim": "900/100=9,1100/100=11 kg/m²; 200*45=9000<12000.",
+      "url": "",
+      "location": "Independent arithmetic",
+      "limits": "Not actual economics"
+    },
+    {
+      "id": "5.4.5:S06:section:0",
+      "status": "PARTIAL",
+      "claim": "FAO soil functions and Wageningen conditional suppression support general concepts; exact environmental and crop-specific details not fully reviewed.",
+      "url": "https://www.fao.org/4/a0100e/a0100e0d.htm",
+      "location": "HTML lines 4–32; WUR abstract 66–69",
+      "limits": "No product approval"
+    },
+    {
+      "id": "5.4.5:S06:section:1",
+      "status": "PARTIAL",
+      "claim": "FAO supports organic matter functions and variable decomposition; compost maturity, contamination and all assay details not independently verified.",
+      "url": "https://www.fao.org/4/a0100e/a0100e0d.htm",
+      "location": "HTML lines 337–358",
+      "limits": "No compost rate"
+    },
+    {
+      "id": "5.4.5:S08:section:3",
+      "status": "PARTIAL",
+      "claim": "6/120=5% observed incidence; disease counts alone cannot demonstrate pathogen elimination. Solarization thermal protocol not independently reviewed.",
+      "url": "",
+      "location": "Independent arithmetic and inference boundary",
+      "limits": "No thermal treatment approval"
+    }
+  ]
+}
