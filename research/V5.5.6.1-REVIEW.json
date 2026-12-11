@@ -1,0 +1,42 @@
+{
+  "total": 976,
+  "checked": 73,
+  "partial": 38,
+  "unreviewed": 865,
+  "unresolved": 903,
+  "previous": "research/V5.5.6-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.2:P02:section:0",
+      "status": "PARTIAL",
+      "claim": "General root division/elongation, root hairs and laterals supported; plug-specific architecture not reverified.",
+      "url": "https://openstax.org/books/biology-2e/pages/30-3-roots",
+      "location": "Indexed root growth and anatomy",
+      "limits": "General root anatomy"
+    },
+    {
+      "id": "5.4.2:P05:section:0",
+      "status": "CHECKED",
+      "claim": "General dicot epidermis, mesophyll, vascular tissue and guard cells corroborated; pepper-specific density explicitly not asserted.",
+      "url": "https://openstax.org/books/biology-2e/pages/30-4-leaves",
+      "location": "Indexed leaf anatomy text",
+      "limits": "General dicot model"
+    },
+    {
+      "id": "5.4.2:P04:section:1",
+      "status": "PARTIAL",
+      "claim": "Water potential, transpiration and source/sink transport supported by indexed text; full phloem loading claims not rechecked.",
+      "url": "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants",
+      "location": "Indexed plant transport and guard-cell text",
+      "limits": "General physiology"
+    },
+    {
+      "id": "5.4.2:P03:section:0",
+      "status": "PARTIAL",
+      "claim": "General node, internode and shoot tissue concepts supported; pepper branching through harvest not independently checked.",
+      "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+      "location": "Indexed stem anatomy",
+      "limits": "General plant architecture"
+    }
+  ]
+}
