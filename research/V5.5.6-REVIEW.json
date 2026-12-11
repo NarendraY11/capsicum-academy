@@ -1,0 +1,74 @@
+{
+  "total": 976,
+  "checked": 72,
+  "partial": 35,
+  "unreviewed": 869,
+  "unresolved": 904,
+  "previous": "research/V5.5.5.1-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.2:P05:section:1",
+      "status": "CHECKED",
+      "claim": "Leaf-to-air vapour gradient, cooling by evaporation and condensation below dew point are supported by humidity physics and greenhouse measurement guidance; stomatal response depends on plant water supply.",
+      "url": "https://www.fao.org/4/x0490e/x0490e07.htm",
+      "location": "Chapter 3, humidity concepts and Eq. 11; HTML accessible; formula independently corroborated by UCAR",
+      "limits": "Liquid-water saturation approximation; daily ET reference method not greenhouse control"
+    },
+    {
+      "id": "5.4.2:P05:section:2",
+      "status": "CHECKED",
+      "claim": "Canopy-level shielded air/RH and representative surface temperature, continuous spatial measurements and condensation observations are consistent with greenhouse reporting guidance; no arbitrary VPD action.",
+      "url": "https://link.springer.com/article/10.1186/s13007-015-0083-5",
+      "location": "Full HTML, temperature and water vapour, lines 290–309; sensor placement",
+      "limits": "General greenhouse reporting guidelines, not crop-specific limits"
+    },
+    {
+      "id": "5.4.2:P05:section:4",
+      "status": "PARTIAL",
+      "claim": "Multiple influences on transpiration and temperature documented; individual visible symptom differential not independently reviewed.",
+      "url": "https://research.wur.nl/en/publications/learning-from-the-physics-around-crop-transpiration/",
+      "location": "Original authors' abstract, lines 79–84",
+      "limits": "Four crops, summer measurement; full paper not reviewed"
+    },
+    {
+      "id": "5.4.2:P07:section:1",
+      "status": "PARTIAL",
+      "claim": "Fresh mass is not carbon balance; temperature and duration affect physiology; specific night-temperature reproductive claims not independently rechecked.",
+      "url": "https://link.springer.com/article/10.1186/s13007-015-0083-5",
+      "location": "Full HTML, temperature and water vapour, lines 290–309; sensor placement",
+      "limits": "General greenhouse reporting guidelines, not crop-specific limits"
+    },
+    {
+      "id": "5.4.2:P07:section:2",
+      "status": "CHECKED",
+      "claim": "Continuous air temperature, RH, light and representative root-zone measurements supported by greenhouse reporting guidance; single-point equipment decisions not justified.",
+      "url": "https://link.springer.com/article/10.1186/s13007-015-0083-5",
+      "location": "Full HTML, temperature and water vapour, lines 290–309; sensor placement",
+      "limits": "General greenhouse reporting guidelines, not crop-specific limits"
+    },
+    {
+      "id": "5.4.2:P02:section:3",
+      "status": "CHECKED",
+      "claim": "20 affected of 100 plants = 20%; spatial association does not establish causal diagnosis.",
+      "url": "",
+      "location": "Independent arithmetic",
+      "limits": "Illustrative only"
+    },
+    {
+      "id": "5.4.2:P02:section:2",
+      "status": "PARTIAL",
+      "claim": "ICAR soil NVPH irrigation comparisons support context-sensitive root-zone monitoring; drainage and diagnostic protocol not independently checked.",
+      "url": "https://epubs.icar.org.in/index.php/IJAgS/article/view/114249",
+      "location": "Original abstract lines 50–53; California Wonder, three crop years",
+      "limits": "Mulch × irrigation interaction; no Narwal recipe"
+    },
+    {
+      "id": "5.4.2:P04:section:2",
+      "status": "PARTIAL",
+      "claim": "Root water and transpiration relation supported; fruit calcium diagnosis and interventions not independently reopened.",
+      "url": "https://research.wur.nl/en/publications/learning-from-the-physics-around-crop-transpiration/",
+      "location": "Original authors' abstract, lines 79–84",
+      "limits": "Four crops, summer measurement; full paper not reviewed"
+    }
+  ]
+}
