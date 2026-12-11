@@ -1,0 +1,58 @@
+{
+  "total": 976,
+  "checked": 97,
+  "partial": 61,
+  "unreviewed": 818,
+  "unresolved": 879,
+  "previous": "research/V5.5.10-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.5:S01:mcq:0",
+      "status": "CHECKED",
+      "claim": "Different depths and abnormal zones should not be pooled into a representative same-zone composite.",
+      "url": "https://extension.missouri.edu/publications/g9070",
+      "location": "Zone sampling and depth sections",
+      "limits": "No universal sample count"
+    },
+    {
+      "id": "5.4.5:S08:mcq:0",
+      "status": "CHECKED",
+      "claim": "Pepper-to-tomato does not always break a soil disease cycle; both host P. capsici.",
+      "url": "https://content.ces.ncsu.edu/phytophthora-blight-of-peppers",
+      "location": "Host range section",
+      "limits": "No rotation prescription"
+    },
+    {
+      "id": "5.4.5:S09:mcq:1",
+      "status": "CHECKED",
+      "claim": "Unproven drainage is a HOLD under existing project readiness rules.",
+      "url": "",
+      "location": "Internal readiness policy; not external agronomic certification",
+      "limits": "No engineering approval"
+    },
+    {
+      "id": "5.4.5:S01:section:1",
+      "status": "PARTIAL",
+      "claim": "Zone and depth sampling supported by extension; intact-core protocols and lab handling not fully reviewed.",
+      "url": "https://extension.missouri.edu/publications/g9070",
+      "location": "Zone sampling and depth guidance",
+      "limits": "Local lab instructions"
+    },
+    {
+      "id": "5.4.5:S06:section:4",
+      "status": "PARTIAL",
+      "claim": "Equivalent soil mass is needed for reliable stock-change comparison when density varies; inoculant and manure claims not fully reviewed.",
+      "url": "https://digitalcommons.usu.edu/aspen_bib/1968/",
+      "location": "Original bibliographic abstract",
+      "limits": "No amendment rate"
+    },
+    {
+      "id": "5.4.5:S08:section:1",
+      "status": "PARTIAL",
+      "claim": "Shared pepper and tomato host range supported; full integrated rotation and sanitation claims not independently verified.",
+      "url": "https://content.ces.ncsu.edu/phytophthora-blight-of-peppers",
+      "location": "Host range",
+      "limits": "No disease management approval"
+    }
+  ]
+}
