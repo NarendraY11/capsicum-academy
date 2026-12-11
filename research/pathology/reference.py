@@ -31,8 +31,11 @@ assert sum(len(c["rows"]) for c in curves)==len(df)
 # Three published epifitter vignette values (proportion-days).
 drip=[c for c in curves if c["id"][0]=="Drip" and c["id"][1]=="High moisture"]
 assert len(drip)==3
+published=[]
 for c,ref in zip(sorted(drip,key=lambda c:float(c["id"][2])),[13.153,13.804,13.370]):
-    assert abs(c["area"]/100-ref)<0.000051,(c["id"],c["area"],ref)
+    actual=c["area"]/100
+    published.append(dict(id=c["id"],actual=actual,reference=ref,absolute_tolerance=0.000051,passed=abs(actual-ref)<0.000051))
+print("Published vignette comparison:",json.dumps(published),flush=True)
 aps=dict(id=["APS teaching example"],rows=[dict(t=t,y=y) for t,y in zip([0,2,5,6],[1,2,7,7.5])],area=23.75,relative=23.75/600)
 assert abs(float(trapezoid([1,2,7,7.5],[0,2,5,6]))-aps["area"])<1e-12
 wilson=[]
@@ -40,6 +43,6 @@ for n,k in [(100,12),(10,0),(10,10),(20,18),(30,27),(1,1)]:
     lo,hi=proportion_confint(k,n,alpha=.05,method="wilson")
     wilson.append(dict(n=n,k=k,low=float(lo),high=float(hi)))
 sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
-r=dict(source="epifitter 1.0.0, Lage et al. 2019 organic tomato",upstream="bc6c02555f339de02cf8ec64064a6271c71bc173",archive_sha256=sha(archive),data_sha256=sha(d),packages={k:md.version(k) for k in ["scipy","statsmodels","pandas","numpy"]},observations=len(df),curves=curves,aps=aps,wilson=wilson,tolerance=1e-9,operational_approval="HOLD")
+r=dict(source="epifitter 1.0.0, Lage et al. 2019 organic tomato",upstream="bc6c02555f339de02cf8ec64064a6271c71bc173",archive_sha256=sha(archive),data_sha256=sha(d),packages={k:md.version(k) for k in ["scipy","statsmodels","pandas","numpy"]},observations=len(df),published_vignette=published,curves=curves,aps=aps,wilson=wilson,tolerance=1e-9,operational_approval="HOLD")
 (p/"fixtures.json").write_text(json.dumps(r,indent=2)+"\n")
-print("Published epifitter vignette three AUDPC values reproduced")
+print("Prepared pinned dataset reference; published vignette mismatch is a separate mandatory failure gate")
