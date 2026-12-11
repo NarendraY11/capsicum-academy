@@ -1,0 +1,166 @@
+# V5.5.11.2: version-specific reproduction, not a tolerance change.
+# Baseline 2d5cb3af1c81ecf1e14b6e6ff1fcc35bf5425ad9.
+# #244 (48717962059) core 149757065878 and browser 149757066092 PASS.
+# Reference 48717962125 job 149757066182 FAIL (published 1.0.0); artifact 16488004504.
+# Original archive SHA256 ab7b31db5ac7c1d12dcb085436104ba46f65a0820bf9779da86e843d381df0bc
+# Original data SHA256 ae73f58517db590988a6b3b9249d94e7e402ef6999d5d28de41bffc192a7c674
+# Original fixtures SHA256 ec8d31cc4cf2bee8706f5923abc31ce25fda3677932bbc6cace2f5f03ac3976d
+# Original artifact ZIP SHA256 3f39e08f243c0988c7e8fa5117c2e5aad390cd5204483000b51575609cb8f548
+# 62 direct checks PASS (24 public curves + APS example; 6 Wilson intervals), max error 2.2737367544323206e-13.
+# 976 register: 103 checked, 67 partial, 806 unreviewed, 873 unresolved; unchanged.
+# The upstream 1.0.0 code drops y[n-1] rather than y[n] from left endpoints.
+# 1.0.1 NEWS explicitly documents the fix; corrected vignette agrees with SciPy.
+# https://alvesks.r-universe.dev/epifitter/NEWS
+# https://cran.r-project.org/web/packages/epifitter/vignettes/powdery-mildew-data.html
+# https://alvesks.r-universe.dev/epifitter/doc/powdery-mildew-data.html
+# Both upstream datasets have 240 identical parsed rows; line endings differ.
+# Preserve failed historical comparison and require exact reproduction with old R,
+# exact corrected R agreement, unchanged tolerances and all 19 lab regression checks.
+# No production deploy, farm writes, operational approval, or cloud activation here.
+name: V5.5.11.2 version-pinned pathology validation
+on:
+  push:
+    branches: [v5.5.11.2-scientific-validation]
+permissions:
+  contents: read
+jobs:
+  scientific:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Preserve original reference failure and verify direct Academy calculations
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/pathology-reference"
+          mkdir -p "$P"
+          python3 -m venv "$P/venv"
+          "$P/venv/bin/pip" install --only-binary=:all: --disable-pip-version-check 'scipy==1.15.3' 'statsmodels==0.14.5' 'pandas==3.1.2' 'numpy==2.4.6'
+          "$P/venv/bin/pip" freeze > "$P/versions.txt"
+          curl --fail --location --retry 2 --max-time 90 https://api.github.com/repos/cran/epifitter/tarball/bc6c02555f339de02cf8ec64064a6271c71bc173 -o "$P/epifitter.tar.gz"
+          curl --fail --location --retry 2 --max-time 90 https://api.github.com/repos/AlvesKS/epifitter/tarball/597ca59e2cbce0c6ceccc9b31b8f57b586e11997 -o "$P/epifitter-fixed.tar.gz"
+          "$P/venv/bin/python" research/pathology/reference.py "$P"
+          echo 'ae73f58517db590988a6b3b9249d94e7e402ef6999d5d28de41bffc192a7c674  PowderyMildew.txt' | (cd "$P" && sha256sum -c -)
+          rc=0
+          node research/pathology/compare.cjs "$P" > "$P/legacy-comparison.log" 2>&1 || rc=$?
+          cat "$P/legacy-comparison.log"
+          test "$rc" -eq 1
+          grep -F 'Published vignette comparison remains FAIL at unchanged tolerances; scientific gate HOLD' "$P/legacy-comparison.log"
+          node - "$P" <<'JS'
+          const fs=require('node:fs'),assert=require('node:assert/strict'),p=process.argv[2];
+          const r=JSON.parse(fs.readFileSync(p+'/result.json'));
+          assert.equal(r.tolerance,1e-9);
+          assert.equal(r.observations,240);
+          assert.equal(r.public_curves,24);
+          assert.equal(r.checks,62);
+          assert.equal(r.direct_comparison_pass,true);
+          assert.equal(r.passed,false);
+          assert.equal(r.operational_approval,'HOLD');
+          const old=[13.153,13.804,13.370],correct=[12.9955,13.8845,13.2895];
+          assert.equal(r.published_vignette.length,3);
+          r.published_vignette.forEach((x,i)=>{
+            assert.equal(x.absolute_tolerance,0.000051);
+            assert.equal(x.reference,old[i]);
+            assert.equal(x.passed,false);
+            assert.ok(Math.abs(x.actual-correct[i])<=1e-9);
+          });
+          // Preserve independent references in a plain CSV for the R execution.
+          fs.writeFileSync(p+'/scipy-curves.csv','irrigation_type,moisture,block,absolute,relative\n'+r.curves.filter(x=>x.id.length===3).map(x=>[...x.id,x.expected.area/100,x.expected.relative].join(',')).join('\n')+'\n');
+          JS
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05
+        with:
+          r-version: 'release'
+          use-public-rspm: true
+      - name: Install and execute both unmodified upstream R packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/pathology-reference"
+          export P
+          mkdir -p "$P/legacy-lib" "$P/fixed-lib" "$P/legacy-src" "$P/fixed-src"
+          tar -xzf "$P/epifitter.tar.gz" --strip-components=1 -C "$P/legacy-src"
+          tar -xzf "$P/epifitter-fixed.tar.gz" --strip-components=1 -C "$P/fixed-src"
+          sha256sum "$P/"*.tar.gz "$P/"*-src/data/PowderyMildew.txt "$P/"*-src/R/AUDPC.R "$P/"*-src/DESCRIPTION > "$P/r-source-hashes.txt"
+          cat "$P/r-source-hashes.txt"
+          diff -u "$P/legacy-src/R/AUDPC.R" "$P/fixed-src/R/AUDPC.R" > "$P/upstream-audpc.diff" || test "$?" -eq 1
+          cat "$P/upstream-audpc.diff"
+          grep -F 'curve_data$y[-n]' "$P/legacy-src/R/AUDPC.R"
+          grep -F 'curve_data$y[-length(curve_data$y)]' "$P/fixed-src/R/AUDPC.R"
+          Rscript -e 'p<-Sys.getenv("P"); a<-read.table(file.path(p,"legacy-src/data/PowderyMildew.txt"),header=TRUE); b<-read.table(file.path(p,"fixed-src/data/PowderyMildew.txt"),header=TRUE); stopifnot(nrow(a)==240L,identical(a,b)); packages<-c("DescTools","cowplot","deSolve","dplyr","ggplot2","magrittr","minpack.lm","tibble","tidyr"); missing<-setdiff(packages,rownames(installed.packages())); if(length(missing)) install.packages(missing,Ncpus=2); stopifnot(all(packages %in% rownames(installed.packages())))'
+          R CMD INSTALL -l "$P/legacy-lib" "$P/legacy-src"
+          R CMD INSTALL -l "$P/fixed-lib" "$P/fixed-src"
+          for version in legacy fixed; do
+            export VERSION="$version"
+            Rscript --vanilla - <<'RS'
+          p <- Sys.getenv("P")
+          ver <- Sys.getenv("VERSION")
+          lib <- file.path(p,paste0(ver,"-lib"))
+          .libPaths(c(lib,.libPaths()))
+          library(epifitter,lib.loc=lib)
+          stopifnot(as.character(packageVersion("epifitter"))==if(ver=="legacy") "1.0.0" else "1.0.1")
+          data("PowderyMildew",package="epifitter")
+          d <- PowderyMildew
+          source_data <- read.table(file.path(p,"legacy-src/data/PowderyMildew.txt"),header=TRUE)
+          stopifnot(nrow(d)==240L,identical(names(d),names(source_data)))
+          for(k in names(d)) stopifnot(identical(as.character(d[[k]]),as.character(source_data[[k]])))
+          ref <- read.csv(file.path(p,"scipy-curves.csv"),stringsAsFactors=FALSE)
+          stopifnot(nrow(ref)==24L)
+          ans <- ref
+          ans$r_absolute <- NA_real_; ans$r_relative <- NA_real_
+          ans$legacy_index_reconstruction <- NA_real_
+          for(i in seq_len(nrow(ref))) {
+            g <- d[as.character(d$irrigation_type)==ref$irrigation_type[i] &
+                   as.character(d$moisture)==ref$moisture[i] &
+                   as.character(d$block)==as.character(ref$block[i]),]
+            g <- g[order(g$time),]; stopifnot(nrow(g)==10L,all(diff(g$time)>0))
+            ans$r_absolute[i] <- AUDPC(time=g$time,y=g$sev,aggregate="none")
+            ans$r_relative[i] <- AUDPC(time=g$time,y=g$sev,type="relative",aggregate="none")
+            ans$legacy_index_reconstruction[i] <- sum((g$sev[-(nrow(g)-1L)]+g$sev[-1L])/2*diff(g$time))
+          }
+          stopifnot(all(is.finite(ans$r_absolute)),all(is.finite(ans$r_relative)))
+          write.csv(ans,file.path(p,paste0("r-",ver,"-results.csv")),row.names=FALSE)
+          capture.output(sessionInfo(),file=file.path(p,paste0("r-",ver,"-session.txt")))
+          print(ans)
+          drip <- ans[ans$irrigation_type=="Drip" & ans$moisture=="High moisture",]
+          drip <- drip[order(drip$block),]; stopifnot(nrow(drip)==3)
+          if(ver=="legacy") {
+            stopifnot(all(abs(drip$r_absolute-c(13.153,13.804,13.370))<0.000051))
+            stopifnot(all(abs(drip$r_absolute-drip$absolute)>0.000051))
+            stopifnot(all(abs(ans$r_absolute-ans$legacy_index_reconstruction)<=1e-9))
+            stopifnot(all(abs(ans$r_relative-ans$r_absolute/63)<=1e-9))
+          } else {
+            stopifnot(all(abs(drip$r_absolute-c(12.9955,13.8845,13.2895))<0.000051))
+            stopifnot(all(abs(ans$r_absolute-ans$absolute)<=1e-9))
+            stopifnot(all(abs(ans$r_relative-ans$relative)<=1e-9))
+            # Independent irregular-time APS fixture, proportion vs percent.
+            stopifnot(abs(AUDPC(c(0,2,5,6),c(1,2,7,7.5),y_proportion=FALSE,aggregate="none")-23.75)<=1e-9)
+          }
+          RS
+          done
+          printf '%s\n' 'PASS: version-specific old vignette reproduced, corrected R matches SciPy, Academy direct comparison passed; operational HOLD' | tee "$P/r-gate.txt"
+          sha256sum "$P/"*.csv "$P/"*.json "$P/"*.log "$P/"*.diff "$P/"*.txt > "$P/evidence-sha256.tmp"
+          mv "$P/evidence-sha256.tmp" "$P/evidence-sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pathology-versioned-reproduction
+          path: |
+            ${{ runner.temp }}/pathology-reference/*.json
+            ${{ runner.temp }}/pathology-reference/*.csv
+            ${{ runner.temp }}/pathology-reference/*.txt
+            ${{ runner.temp }}/pathology-reference/*.log
+            ${{ runner.temp }}/pathology-reference/*.diff
+  all-core-laboratories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node v5/test-entrypoint.cjs
