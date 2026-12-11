@@ -1,0 +1,50 @@
+{
+  "total": 976,
+  "checked": 74,
+  "partial": 42,
+  "unreviewed": 860,
+  "unresolved": 902,
+  "previous": "research/V5.5.6.1-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.2:P02:section:1",
+      "status": "PARTIAL",
+      "claim": "Potential gradients, hypoxia and salinity supported; specific membrane ion mechanisms not fully checked.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10423978/",
+      "location": "Full HTML section 2 lines 130–135, section 3",
+      "limits": "General physiological model, not capsicum threshold"
+    },
+    {
+      "id": "5.4.2:P02:section:4",
+      "status": "PARTIAL",
+      "claim": "Hypoxia and wet-soil stress corroborated; substrate-specific protocols and diagnosis not independently reviewed.",
+      "url": "https://academic.oup.com/jxb/article/75/2/511/7249074",
+      "location": "Accessible article introduction lines 104–117",
+      "limits": "Mostly model species; no capsicum injury duration"
+    },
+    {
+      "id": "5.4.2:P02:mcq:0",
+      "status": "CHECKED",
+      "claim": "Saturation restricts root oxygen supply; original review introduction supports answer.",
+      "url": "https://academic.oup.com/jxb/article/75/2/511/7249074",
+      "location": "Accessible article introduction lines 104–117",
+      "limits": "Mostly model species; no capsicum injury duration"
+    },
+    {
+      "id": "5.4.2:P02:mcq:1",
+      "status": "PARTIAL",
+      "claim": "Wet-soil wilt requires differential assessment; exact flow/salinity/root protocol not independently validated.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10423978/",
+      "location": "Full HTML section 2 lines 130–135, section 3",
+      "limits": "General physiological model, not capsicum threshold"
+    },
+    {
+      "id": "5.4.2:P04:section:4",
+      "status": "PARTIAL",
+      "claim": "Xylem water transport is distinct from nutrient mobility; calcium spray and phloem demonstration cautions not fully reviewed.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10423978/",
+      "location": "Full HTML section 2 lines 130–135, section 3",
+      "limits": "General physiological model, not capsicum threshold"
+    }
+  ]
+}
