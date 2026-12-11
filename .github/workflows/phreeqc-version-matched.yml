@@ -1,0 +1,60 @@
+name: PHREEQC version-matched reproducibility
+on:
+  push:
+    branches: [v5.5.9.2-chemistry-validation]
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify immutable upstream inputs and run official release
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/phreeqc-matched"
+          mkdir -p "$P"
+          cd "$P"
+          curl --fail --location --retry 2 --max-time 120 https://water.usgs.gov/water-resources/software/PHREEQC/phreeqc-3.8.6-17100.tar.gz -o source.tar.gz
+          echo 'b5c4a6dfea1a6bb6a3436857a50346bb943904a49582714494b4f1b1e54e64e1  source.tar.gz' | sha256sum -c -
+          ROOT=https://raw.githubusercontent.com/phreeqc-dev/phreeqc3/74cdaf00f90b15b7a5bbc03f405eb2f8129aacf1
+          for f in ex1 ex2 ex1.out ex2.out; do curl --fail --location --retry 2 --max-time 60 "$ROOT/examples/$f" -o "upstream-$f"; done
+          curl --fail --location --retry 2 --max-time 60 "$ROOT/database/phreeqc.dat" -o upstream-phreeqc.dat
+          tar xzf source.tar.gz
+          cd phreeqc-3.8.6-17100
+          sha256sum database/phreeqc.dat examples/ex1 examples/ex2
+          cmp database/phreeqc.dat "$P/upstream-phreeqc.dat"
+          cmp examples/ex1 "$P/upstream-ex1"
+          cmp examples/ex2 "$P/upstream-ex2"
+          ./configure > configure.log 2>&1
+          make -j2 > build.log 2>&1
+          src/phreeqc examples/ex1 "$P/ex1.out" database/phreeqc.dat
+          src/phreeqc examples/ex2 "$P/ex2.out" database/phreeqc.dat
+          python3 "$GITHUB_WORKSPACE/research/phreeqc/compare_versions.py" "$P"
+      - name: Check original historical release availability
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/phreeqc-matched"
+          mkdir -p "$P"
+          # Discovery only: no arbitrary historical source is substituted.
+          for URL in https://water.usgs.gov/water-resources/software/PHREEQC/phreeqc-3.0.0-7430.tar.gz https://wwwbrr.cr.usgs.gov/projects/GWC_coupled/phreeqc/phreeqc-3.0.0-7430.tar.gz; do
+            code=$(curl -L --max-time 30 -sS -o /dev/null -w '%{http_code}' "$URL" || true)
+            printf '%s %s\n' "$code" "$URL" | tee -a "$P/historical-availability.txt"
+          done
+      - name: Retain validation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phreeqc-version-matched-output
+          path: |
+            ${{ runner.temp }}/phreeqc-matched/*.out
+            ${{ runner.temp }}/phreeqc-matched/upstream-*
+            ${{ runner.temp }}/phreeqc-matched/comparison.json
+            ${{ runner.temp }}/phreeqc-matched/historical-availability.txt
+            ${{ runner.temp }}/phreeqc-matched/phreeqc-3.8.6-17100/*.log
