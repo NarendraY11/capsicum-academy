@@ -1,0 +1,58 @@
+{
+  "total": 976,
+  "checked": 85,
+  "partial": 49,
+  "unreviewed": 842,
+  "unresolved": 891,
+  "previous": "research/V5.5.8-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.7:F03:mcq:0",
+      "status": "CHECKED",
+      "claim": "Harvest nutrient export is not fertilizer requirement; other organs, soil supply and losses matter.",
+      "url": "https://www.fao.org/4/a1595e/a1595e02.pdf",
+      "location": "Printed p27–28; difference and balance methods",
+      "limits": "No rate"
+    },
+    {
+      "id": "5.4.7:F03:mcq:1",
+      "status": "CHECKED",
+      "claim": "Yield and N-use-efficiency optima can differ in cited capsicum trial.",
+      "url": "https://epubs.icar.org.in/index.php/IJAgS/article/view/146860",
+      "location": "PDF printed p115 Table 3 rows FF1; screenshot unavailable",
+      "limits": "Narrative percentage inconsistent; no rate transfer"
+    },
+    {
+      "id": "5.4.7:F08:mcq:1",
+      "status": "CHECKED",
+      "claim": "EC is aggregate conductivity and cannot identify nitrate concentration alone.",
+      "url": "https://www.usbr.gov/mp/TFFIP/useful-unit-conversions.html",
+      "location": "HTML lines 238–245, sum of individual conductance contributions",
+      "limits": "No inferred ion values"
+    },
+    {
+      "id": "5.4.7:F09:mcq:1",
+      "status": "CHECKED",
+      "claim": "Additional yield does not guarantee additional profit; incremental revenue and costs matter.",
+      "url": "",
+      "location": "Independent accounting identity",
+      "limits": "No actual profit"
+    },
+    {
+      "id": "5.4.7:F05:section:0",
+      "status": "PARTIAL",
+      "claim": "mg/L basis and nitrate ion versus elemental-N conversion supported by stoichiometry; ppm approximation and all background terms not independently reverified.",
+      "url": "https://www.fao.org/4/t0234e/T0234E01.htm",
+      "location": "Table 2 units; independent 62/14.01 ratio",
+      "limits": "Not target"
+    },
+    {
+      "id": "5.4.7:F03:section:1",
+      "status": "PARTIAL",
+      "claim": "Hisar Table 3 supports differing yield and NUE maxima, but other Brazil/Wageningen/Navsari studies not independently rechecked.",
+      "url": "https://epubs.icar.org.in/index.php/IJAgS/article/view/146860",
+      "location": "Printed p115 Table 3, parsed PDF",
+      "limits": "Abstract discrepancy retained"
+    }
+  ]
+}
