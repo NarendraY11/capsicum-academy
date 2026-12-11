@@ -1,19 +1,24 @@
 """Public tomato disease observations, not capsicum or a disease forecast."""
 import pathlib,sys,tarfile,hashlib,json,importlib.metadata as md
 import numpy as np
-import pyreadr
+import pandas as pd
+import csv
 from scipy.integrate import trapezoid
 from statsmodels.stats.proportion import proportion_confint
 p=pathlib.Path(sys.argv[1])
 archive=p/"epifitter.tar.gz"
 with tarfile.open(archive) as z:
-    members=[m for m in z.getmembers() if m.isfile() and pathlib.PurePosixPath(m.name).stem.lower()=="powderymildew" and pathlib.PurePosixPath(m.name).suffix.lower() in (".rda",".rdata",".rds")]
-    if len(members)!=1: raise ValueError("Unexpected dataset archive: "+str([m.name for m in z.getmembers() if "/data/" in m.name]))
+    members=[m for m in z.getmembers() if m.isfile() and m.name.endswith("/data/PowderyMildew.txt")]
+    if len(members)!=1: raise ValueError("Unexpected dataset archive")
     print("Dataset member:",members[0].name,flush=True)
-    d=p/"PowderyMildew.rda"; d.write_bytes(z.extractfile(members[0]).read())
-objects=pyreadr.read_r(str(d))
-assert len(objects)==1 and next(iter(objects)) in ("PowderyMildew",None)
-df=next(iter(objects.values()))
+    d=p/"PowderyMildew.txt"; d.write_bytes(z.extractfile(members[0]).read())
+with d.open(newline="",encoding="utf-8") as stream:
+    rows=list(csv.reader(stream,delimiter=" ",skipinitialspace=True))
+assert rows[0]==["irrigation_type","moisture","block","time","sev"]
+assert len(rows)==241 and all(len(r)==6 for r in rows[1:])
+assert [int(r[0]) for r in rows[1:]]==list(range(1,241))
+df=pd.DataFrame([r[1:] for r in rows[1:]],columns=rows[0])
+for col in ["time","sev"]: df[col]=pd.to_numeric(df[col],errors="raise")
 assert set(["irrigation_type","moisture","block","time","sev"]).issubset(df.columns)
 curves=[]
 for key,g in df.groupby(["irrigation_type","moisture","block"],observed=True):
@@ -35,6 +40,6 @@ for n,k in [(100,12),(10,0),(10,10),(20,18),(30,27),(1,1)]:
     lo,hi=proportion_confint(k,n,alpha=.05,method="wilson")
     wilson.append(dict(n=n,k=k,low=float(lo),high=float(hi)))
 sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
-r=dict(source="epifitter 1.0.0, Lage et al. 2019 organic tomato",upstream="bc6c02555f339de02cf8ec64064a6271c71bc173",archive_sha256=sha(archive),data_sha256=sha(d),packages={k:md.version(k) for k in ["scipy","statsmodels","pyreadr","numpy"]},observations=len(df),curves=curves,aps=aps,wilson=wilson,tolerance=1e-9,operational_approval="HOLD")
+r=dict(source="epifitter 1.0.0, Lage et al. 2019 organic tomato",upstream="bc6c02555f339de02cf8ec64064a6271c71bc173",archive_sha256=sha(archive),data_sha256=sha(d),packages={k:md.version(k) for k in ["scipy","statsmodels","pandas","numpy"]},observations=len(df),curves=curves,aps=aps,wilson=wilson,tolerance=1e-9,operational_approval="HOLD")
 (p/"fixtures.json").write_text(json.dumps(r,indent=2)+"\n")
 print("Published epifitter vignette three AUDPC values reproduced")
