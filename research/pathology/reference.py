@@ -7,10 +7,13 @@ from statsmodels.stats.proportion import proportion_confint
 p=pathlib.Path(sys.argv[1])
 archive=p/"epifitter.tar.gz"
 with tarfile.open(archive) as z:
-    members=[m for m in z.getmembers() if m.name.lower().endswith("/data/powderymildew.rda")]
-    if len(members)!=1: raise ValueError("Unexpected dataset archive")
+    members=[m for m in z.getmembers() if m.isfile() and pathlib.PurePosixPath(m.name).stem.lower()=="powderymildew" and pathlib.PurePosixPath(m.name).suffix.lower() in (".rda",".rdata",".rds")]
+    if len(members)!=1: raise ValueError("Unexpected dataset archive: "+str([m.name for m in z.getmembers() if "/data/" in m.name]))
+    print("Dataset member:",members[0].name,flush=True)
     d=p/"PowderyMildew.rda"; d.write_bytes(z.extractfile(members[0]).read())
-df=pyreadr.read_r(str(d))["PowderyMildew"]
+objects=pyreadr.read_r(str(d))
+assert len(objects)==1 and next(iter(objects)) in ("PowderyMildew",None)
+df=next(iter(objects.values()))
 assert set(["irrigation_type","moisture","block","time","sev"]).issubset(df.columns)
 curves=[]
 for key,g in df.groupby(["irrigation_type","moisture","block"],observed=True):
