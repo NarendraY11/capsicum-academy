@@ -1,0 +1,32 @@
+name: Public microbiome metric reference
+on:
+  push:
+    branches: [v5.5.10.1-microbial-ecology]
+    paths: ['research/microbiome/**', '.github/workflows/microbiome-reference.yml']
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Execute public reference metrics
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/microbiome-reference"
+          mkdir -p "$P"
+          python3 -m venv "$P/venv"
+          "$P/venv/bin/pip" install --disable-pip-version-check 'scikit-bio==0.7.4' 'biom-format==2.1.18'
+          "$P/venv/bin/pip" freeze > "$P/versions.txt"
+          curl --fail --location --retry 2 --max-time 120 https://data.qiime2.org/2024.10/tutorials/filtering/table.qza -o "$P/table.qza"
+          "$P/venv/bin/python" research/microbiome/reference.py "$P"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: microbiome-metric-reference
+          path: |
+            ${{ runner.temp }}/microbiome-reference/result.json
+            ${{ runner.temp }}/microbiome-reference/versions.txt
