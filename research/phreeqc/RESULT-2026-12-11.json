@@ -1,0 +1,54 @@
+{
+  "engine": "USGS PHREEQC 3.8.6-17100",
+  "run_id": 48708454197,
+  "job_id": 149725457803,
+  "source_commit": "21ebc5f37a2b38518fac2771b7a50ac926692d95",
+  "executed": true,
+  "comparison": "FAIL",
+  "reference": "USGS TM 6-A43 (2013) examples 1 and 2",
+  "sha256": {
+    "source": "b5c4a6dfea1a6bb6a3436857a50346bb943904a49582714494b4f1b1e54e64e1",
+    "database": "59373961d648dfbf68a40744060c1d64f57ecbec98f4f5fb89f3a1b4213ccd10",
+    "ex1": "3906a796f6ae0d096743ba90f6ba67786194d9605bc2ad808b267ee723abec6e",
+    "ex2": "bff24cafb046ebcb0fd54263f6617fd3bddea1fe21da079d9e13af5ebecdbcc5"
+  },
+  "checks": [
+    {
+      "metric": "Ex1 calcite SI",
+      "actual": 0.79,
+      "reference": 0.68,
+      "absolute_tolerance": 0.15,
+      "passed": true
+    },
+    {
+      "metric": "Ex1 gypsum SI",
+      "actual": -0.8,
+      "reference": -0.64,
+      "absolute_tolerance": 0.15,
+      "passed": false
+    },
+    {
+      "metric": "Ex2 gypsum SI",
+      "actual": 0,
+      "reference": 0,
+      "absolute_tolerance": 0.02,
+      "passed": true
+    },
+    {
+      "metric": "Ex2 anhydrite SI",
+      "actual": -0.3,
+      "reference": -0.3,
+      "absolute_tolerance": 0.1,
+      "passed": true
+    },
+    {
+      "metric": "Ex2 Ca molality mol/kgw",
+      "actual": 0.01505,
+      "reference": 0.01508,
+      "absolute_tolerance": 0.001,
+      "passed": true
+    }
+  ],
+  "operational_approval": "HOLD",
+  "limitation": "Seawater gypsum discrepancy unresolved. Database/version changes are possible, not proven. No tolerance changed. No Narwal simulation."
+}
