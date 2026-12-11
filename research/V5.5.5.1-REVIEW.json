@@ -1,0 +1,90 @@
+{
+  "total": 976,
+  "checked": 68,
+  "partial": 31,
+  "unreviewed": 877,
+  "unresolved": 908,
+  "previous": "research/V5.5.5-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.2:P03:mcq:1",
+      "status": "CHECKED",
+      "claim": "Excess leaf removal can reduce assimilate supply; leaf pruning reduced source supply in original experiment. Fruit shade is general canopy geometry, not a prescription.",
+      "url": "https://academic.oup.com/jxb/article/55/406/2261/585850",
+      "location": "Full HTML, Results Fig 3 and Table 1, lines 157–205",
+      "limits": "Experimental shading/density; no local prescription"
+    },
+    {
+      "id": "5.4.2:P03:section:1",
+      "status": "PARTIAL",
+      "claim": "Original study supports source effects of density and pruning; full airflow, labour and training claims not checked.",
+      "url": "https://academic.oup.com/jxb/article/55/406/2261/585850",
+      "location": "Full HTML, Results Fig 3 and Table 1, lines 157–205",
+      "limits": "Experimental shading/density; no local prescription"
+    },
+    {
+      "id": "5.4.2:P09:section:4",
+      "status": "PARTIAL",
+      "claim": "USDA historical botanical text supports variable self/cross pollination; current legal pollinator safety not reviewed.",
+      "url": "https://www.ars.usda.gov/arsuserfiles/20220500/onlinepollinationhandbook.pdf#page=553",
+      "location": "Pepper Inflorescence, Fig 152 accessible text lines 11019–11031; screenshot failed",
+      "limits": "Historical botanical text only; no copied figure"
+    },
+    {
+      "id": "5.4.2:P10:section:2",
+      "status": "PARTIAL",
+      "claim": "Original source–sink experiment supports retention/load/light monitoring; local root and pest diagnostic protocol not independently validated.",
+      "url": "https://academic.oup.com/jxb/article/55/406/2261/585850",
+      "location": "Full HTML, Results Fig 3 and Table 1, lines 157–205",
+      "limits": "Experimental shading/density; no local prescription"
+    },
+    {
+      "id": "5.4.2:P11:section:1",
+      "status": "PARTIAL",
+      "claim": "BER and fruit growth/Ca relation supported by original abstract; sunscald and root transport details not independently reviewed.",
+      "url": "https://academic.oup.com/jxb/article-abstract/50/332/357/540860",
+      "location": "Original abstract lines 63–66; growth, fruit Ca, BER",
+      "limits": "No corrective dose or universal threshold"
+    },
+    {
+      "id": "5.4.2:P12:section:1",
+      "status": "CHECKED",
+      "claim": "Gross and accepted mass identities valid for consistently weighted harvest averages; biological variables not independent; original experiment shows density affects per-plant dry mass.",
+      "url": "https://academic.oup.com/jxb/article/55/406/2261/585850",
+      "location": "Full HTML, Results Fig 3 and Table 1, lines 157–205",
+      "limits": "Experimental shading/density; no local prescription"
+    },
+    {
+      "id": "5.4.2:P12:section:3",
+      "status": "CHECKED",
+      "claim": "12000×25×0.18=54000 kg; ×0.85=45900 kg; 50000/0.85=58823.5294 kg.",
+      "url": "",
+      "location": "Independent arithmetic",
+      "limits": "Illustrative scenario"
+    },
+    {
+      "id": "5.4.2:P12:mcq:0",
+      "status": "CHECKED",
+      "claim": "12000×25×0.18=54000 kg=54 t.",
+      "url": "",
+      "location": "Independent arithmetic",
+      "limits": "Illustrative scenario"
+    },
+    {
+      "id": "5.4.2:P12:mcq:1",
+      "status": "CHECKED",
+      "claim": "54×0.85=45.9 t.",
+      "url": "",
+      "location": "Independent arithmetic",
+      "limits": "Illustrative scenario"
+    },
+    {
+      "id": "5.4.2:P12:section:4",
+      "status": "PARTIAL",
+      "claim": "ICAR abstract confirms different durations/yields; area and grade basis not reconciled with Dutch benchmarks.",
+      "url": "https://epubs.icar.org.in/index.php/IJAgS/article/view/59814",
+      "location": "Original abstract lines 50–54; protected structure comparison",
+      "limits": "Historical study; full tables not reconciled"
+    }
+  ]
+}
