@@ -1,0 +1,92 @@
+{
+  "dataset": "QIIME 2 2024.10 filtering tutorial, Moving Pictures human microbiome",
+  "url": "https://data.qiime2.org/2024.10/tutorials/filtering/table.qza",
+  "sha256_qza": "0efe295afb8bb4b1d3ec836346ad09aebf51cbd6db51e2d7a3515625b966abbf",
+  "sha256_biom": "c13a9e06f6c5d1c8428c93ce0af51e6a3a4c472e4d88af803d2f12916c849c89",
+  "skbio": "0.7.4",
+  "features": 761,
+  "samples": 34,
+  "alpha_samples": 34,
+  "alpha_checks": 102,
+  "beta_checks": 28,
+  "alpha_pass": true,
+  "beta_pass": true,
+  "first_three": [
+    {
+      "sample": "L1S105",
+      "reads": 7865,
+      "expected": [
+        62,
+        2.6779418771593746,
+        0.8697556711334669
+      ],
+      "actual": [
+        62,
+        2.6779418771593746,
+        0.8697556711334669
+      ],
+      "passed": true
+    },
+    {
+      "sample": "L1S140",
+      "reads": 7245,
+      "expected": [
+        61,
+        2.652905859910147,
+        0.8522432595526483
+      ],
+      "actual": [
+        61,
+        2.652905859910147,
+        0.8522432595526483
+      ],
+      "passed": true
+    },
+    {
+      "sample": "L1S208",
+      "reads": 8270,
+      "expected": [
+        82,
+        3.109740344378581,
+        0.8990532935436281
+      ],
+      "actual": [
+        82,
+        3.1097403443785816,
+        0.8990532935436281
+      ],
+      "passed": true
+    }
+  ],
+  "first_three_pairs": [
+    {
+      "i": 0,
+      "j": 1,
+      "expected": 0.6806088682991397,
+      "actual": 0.6806088682991397,
+      "passed": true
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "expected": 0.6303687635574837,
+      "actual": 0.6303687635574837,
+      "passed": true
+    },
+    {
+      "i": 0,
+      "j": 3,
+      "expected": 0.701623580238311,
+      "actual": 0.701623580238311,
+      "passed": true
+    }
+  ],
+  "tolerance": 1e-10,
+  "operational_approval": "HOLD",
+  "run_id": 48713289576,
+  "job_id": 149741616191,
+  "source_commit": "9bbecc6698a2129fd281764d0aaad3f61489085d",
+  "artifact_id": 16487206417,
+  "artifact_sha256": "eaede3d7959f704fbde10c2605f1dd7150f02fc5884c0a497d66bcb42180901a",
+  "scope": "Independent Python formula comparison with scikit-bio on processed public human microbiome counts. Not a direct comparison with browser JS on all public rows, raw sequencing pipeline, taxonomic identification, soil or local field validation."
+}
