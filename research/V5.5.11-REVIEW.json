@@ -1,0 +1,58 @@
+{
+  "total": 976,
+  "checked": 100,
+  "partial": 64,
+  "unreviewed": 812,
+  "unresolved": 876,
+  "previous": "research/V5.5.10.1-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.9:IP05:mcq:0",
+      "status": "CHECKED",
+      "claim": "Phytophthora is an oomycete, not a true fungus; keyed answer and Hindi meaning checked.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37257056/",
+      "location": "Original review abstract identifies oomycete pathogen.",
+      "limits": "No treatment inference"
+    },
+    {
+      "id": "5.4.9:IP06:mcq:0",
+      "status": "CHECKED",
+      "claim": "White growth may be on lower pepper leaf surface in powdery mildew.",
+      "url": "https://www.nahep.ig.iari.res.in/files/Publication/Others/Disease_management_Bulletin-2024_English_19042024.pdf",
+      "location": "Printed p7 parsed lines 167–175; page image unavailable.",
+      "limits": "Not diagnostic alone"
+    },
+    {
+      "id": "5.4.9:IP06:mcq:1",
+      "status": "CHECKED",
+      "claim": "Anthracnose may remain latent in immature fruit until symptoms appear later.",
+      "url": "https://www.nahep.ig.iari.res.in/files/Publication/Others/Disease_management_Bulletin-2024_English_19042024.pdf",
+      "location": "Printed p8 parsed lines 192–212; page image unavailable.",
+      "limits": "Not confirmation of infection"
+    },
+    {
+      "id": "5.4.9:IP05:section:0",
+      "status": "PARTIAL",
+      "claim": "Damping-off can involve Rhizoctonia and Pythium-like organisms; Phytophthora is an oomycete. Complete spread and survival details not independently reviewed.",
+      "url": "https://www.nahep.ig.iari.res.in/files/Publication/Others/Disease_management_Bulletin-2024_English_19042024.pdf",
+      "location": "Printed p6 and p9; review source 7.",
+      "limits": "No treatment approval"
+    },
+    {
+      "id": "5.4.9:IP07:section:0",
+      "status": "PARTIAL",
+      "claim": "Multiple Xanthomonas species and seed/transplant association supported; all symptom and spread details not independently reviewed.",
+      "url": "https://ask.ifas.ufl.edu/publication/PP362",
+      "location": "Indexed UF IFAS bacterial spot text.",
+      "limits": "No diagnosis"
+    },
+    {
+      "id": "5.4.9:IP08:section:0",
+      "status": "PARTIAL",
+      "claim": "Virus groups and distinct vector associations supported in part; full vector and phytoplasma mapping requires pathogen-specific review. IARI generalized vector wording not used as definitive mapping.",
+      "url": "https://research.wur.nl/en/publications/resistance-to-tospoviruses-in-vegetable-crops-epidemiological-and/",
+      "location": "WUR review abstract; APS disease list and PMMoV report; IARI printed p10–11.",
+      "limits": "No vector intervention"
+    }
+  ]
+}
