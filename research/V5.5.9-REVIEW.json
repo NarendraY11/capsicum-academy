@@ -1,0 +1,58 @@
+{
+  "total": 976,
+  "checked": 89,
+  "partial": 51,
+  "unreviewed": 836,
+  "unresolved": 887,
+  "previous": "research/V5.5.8.1-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.7:F02:mcq:0",
+      "status": "CHECKED",
+      "claim": "Equal EC cannot identify equal ionic composition; a scalar aggregate is not a species analysis.",
+      "url": "https://water.usgs.gov/water-resources/software/PHREEQC/documentation/phreeqc3-html/phreeqc3-63.htm",
+      "location": "Example 1 separately requires element/valence concentrations; independent non-uniqueness reasoning",
+      "limits": "No ionic inference"
+    },
+    {
+      "id": "5.4.7:F04:mcq:1",
+      "status": "CHECKED",
+      "claim": "Fertilizer grade does not establish all ingredients or solubility; a declared nutrient fraction is not a full formulation.",
+      "url": "https://extension.colostate.edu/resource/understanding-fertilizers/",
+      "location": "Indexed grade definition; independent stoichiometric reasoning",
+      "limits": "Not Indian label approval"
+    },
+    {
+      "id": "5.4.7:F05:mcq:1",
+      "status": "CHECKED",
+      "claim": "For multi-nutrient input accounting, all contributions must be counted; otherwise mass accounting is incomplete.",
+      "url": "",
+      "location": "Independent conservation and mass accounting",
+      "limits": "No formulation"
+    },
+    {
+      "id": "5.4.7:F09:mcq:0",
+      "status": "CHECKED",
+      "claim": "Hold when critical evidence is missing, consistent with Academy's existing fail-closed rule.",
+      "url": "",
+      "location": "Internal decision policy, not external agronomic certification",
+      "limits": "No operational approval"
+    },
+    {
+      "id": "5.4.7:F06:section:1",
+      "status": "PARTIAL",
+      "claim": "Sambo review supports mixed-solution precipitation, pH, temperature, complexation; exact supplier compatibility and jar test statements not independently validated.",
+      "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00923/full",
+      "location": "HTML lines 387–400",
+      "limits": "Soilless context; no mixing"
+    },
+    {
+      "id": "5.4.7:F08:section:1",
+      "status": "PARTIAL",
+      "claim": "Mass conservation supports residual accounting and distinction from uptake, but specific recycled-solution and sampling conditions not independently verified.",
+      "url": "",
+      "location": "Independent conservation identity",
+      "limits": "No uptake inference"
+    }
+  ]
+}
