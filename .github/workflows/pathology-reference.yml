@@ -1,0 +1,35 @@
+name: Public pathology statistical reference
+on:
+  push:
+    branches: [v5.5.11.1-molecular-pathology]
+    paths: ['research/pathology/**', '.github/workflows/pathology-reference.yml']
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Execute public disease observations and independent statistics
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/pathology-reference"
+          mkdir -p "$P"
+          python3 -m venv "$P/venv"
+          "$P/venv/bin/pip" install --disable-pip-version-check 'scipy==1.15.3' 'statsmodels==0.14.5' 'pyreadr==0.5.3'
+          "$P/venv/bin/pip" freeze > "$P/versions.txt"
+          curl --fail --location --retry 2 --max-time 90 https://api.github.com/repos/cran/epifitter/tarball/bc6c02555f339de02cf8ec64064a6271c71bc173 -o "$P/epifitter.tar.gz"
+          "$P/venv/bin/python" research/pathology/reference.py "$P"
+          node research/pathology/compare.cjs "$P"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pathology-statistical-reference
+          path: |
+            ${{ runner.temp }}/pathology-reference/fixtures.json
+            ${{ runner.temp }}/pathology-reference/result.json
+            ${{ runner.temp }}/pathology-reference/versions.txt
