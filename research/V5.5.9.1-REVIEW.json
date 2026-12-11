@@ -1,0 +1,58 @@
+{
+  "total": 976,
+  "checked": 91,
+  "partial": 55,
+  "unreviewed": 830,
+  "unresolved": 885,
+  "previous": "research/V5.5.9-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.7:F01:mcq:0",
+      "status": "CHECKED",
+      "claim": "Macro- and micronutrients are distinguished by required quantity, not relative essentiality.",
+      "url": "https://openstax.org/books/biology/pages/31-1-nutritional-requirements-of-plants",
+      "location": "31.1 nutritional requirements, macronutrient definition",
+      "limits": "No nutrient thresholds"
+    },
+    {
+      "id": "5.4.7:F01:mcq:1",
+      "status": "CHECKED",
+      "claim": "Ni is a component required for urease activity in plants.",
+      "url": "https://academic.oup.com/jxb/article/69/5/909/4855954",
+      "location": "Nickel subsection; original Brown et al. abstract confirms essentiality",
+      "limits": "No Ni application advice"
+    },
+    {
+      "id": "5.4.7:F04:section:1",
+      "status": "PARTIAL",
+      "claim": "Hydration and chemical identity affect formula mass; commercial assay and product-specific solubility remain unverified.",
+      "url": "https://www.frontiersin.org/journals/nuclear-engineering/articles/10.3389/fnuen.2023.1208582/full",
+      "location": "lines 335–352 on calcium sulfate phases; dimensional reasoning",
+      "limits": "No product approval"
+    },
+    {
+      "id": "5.4.7:F05:section:1",
+      "status": "PARTIAL",
+      "claim": "Single-element arithmetic follows conservation under specified final-volume basis; actual targets, mixed-system feasibility and app linkage not independently reverified.",
+      "url": "",
+      "location": "Independent dimensional arithmetic",
+      "limits": "No future recipe"
+    },
+    {
+      "id": "5.4.7:F08:section:0",
+      "status": "PARTIAL",
+      "claim": "FAO distinguishes chemical, physical and biological plugging; complete commissioning and extraction protocol not independently reverified.",
+      "url": "https://www.fao.org/4/t0234e/t0234e06.htm",
+      "location": "Previously reviewed Table 22",
+      "limits": "No commissioning authorization"
+    },
+    {
+      "id": "5.4.7:F02:mcq:1",
+      "status": "PARTIAL",
+      "claim": "Root physiology affects uptake; root inspection as a diagnostic decision needs crop-specific professional evidence.",
+      "url": "https://academic.oup.com/plphys/article/182/4/1854/6116215",
+      "location": "Prior theoretical framework",
+      "limits": "No diagnosis"
+    }
+  ]
+}
