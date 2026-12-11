@@ -1,0 +1,36 @@
+name: Academy JavaScript public microbiome validation
+on:
+  push:
+    branches: [v5.5.10.2-microbiome-validation]
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Download public tables and execute actual Academy calculators
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/microbiome-js"
+          mkdir -p "$P"
+          python3 -m venv "$P/venv"
+          "$P/venv/bin/pip" install --disable-pip-version-check 'scikit-bio==0.7.4' 'biom-format==2.1.18'
+          "$P/venv/bin/pip" freeze > "$P/versions.txt"
+          curl --fail --location --retry 2 --max-time 120 https://data.qiime2.org/2024.10/tutorials/filtering/table.qza -o "$P/human.qza"
+          curl --fail --location --retry 2 --max-time 120 https://data.qiime2.org/2024.10/tutorials/chimera/atacama-table.qza -o "$P/soil.qza"
+          echo '0efe295afb8bb4b1d3ec836346ad09aebf51cbd6db51e2d7a3515625b966abbf  human.qza' | (cd "$P" && sha256sum -c -)
+          "$P/venv/bin/python" research/microbiome/public_vectors.py "$P"
+          node research/microbiome/compare_academy.cjs "$P"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: academy-public-microbiome-comparison
+          path: |
+            ${{ runner.temp }}/microbiome-js/fixtures.json
+            ${{ runner.temp }}/microbiome-js/comparison.json
+            ${{ runner.temp }}/microbiome-js/versions.txt
