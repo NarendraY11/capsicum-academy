@@ -1,0 +1,58 @@
+{
+  "total": 976,
+  "checked": 77,
+  "partial": 45,
+  "unreviewed": 854,
+  "unresolved": 899,
+  "previous": "research/V5.5.7-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.5:S03:section:0",
+      "status": "PARTIAL",
+      "claim": "NRCS and van Genuchten support salinity effects and water-content-dependent conductivity; total potential and infiltration definitions not separately reverified.",
+      "url": "https://www.nrcs.usda.gov/sites/default/files/2022-10/nrcs142p2_051590.pdf",
+      "location": "Page 1 image inspected; definitions, Fig 1, texture and layers",
+      "limits": "No Narwal soil values"
+    },
+    {
+      "id": "5.4.5:S03:section:2",
+      "status": "PARTIAL",
+      "claim": "Original calibration and retention research supports distinct soil-specific measurements; exact infiltration protocol and emitter positions unverified.",
+      "url": "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2025.1590662/full",
+      "location": "Full HTML lines 583–613, Fig 9 and Table 3 bias/RMSE",
+      "limits": "Device and soils specific; no coefficients copied"
+    },
+    {
+      "id": "5.4.5:S03:section:4",
+      "status": "PARTIAL",
+      "claim": "FAO field assumptions and NRCS storage limitations support avoiding direct transfer; specific earlier 18 mm example and oxygen protocol not separately reviewed.",
+      "url": "https://www.fao.org/4/X0490E/x0490e0e.htm",
+      "location": "Eq 82,85,87; HTML lines 313–351; net irrigation vs runoff",
+      "limits": "Field daily model, not NVPH schedule"
+    },
+    {
+      "id": "5.4.5:S01:section:3",
+      "status": "CHECKED",
+      "claim": "Exact legacy arithmetic 4 zones × 2 depths = 8 composites; × 8 increments = 64; illustrative only, not sampling standard.",
+      "url": "",
+      "location": "Independent arithmetic / conservation",
+      "limits": "Illustrative only"
+    },
+    {
+      "id": "5.4.4:N05:section:3",
+      "status": "CHECKED",
+      "claim": "Exact legacy arithmetic 1.20−1.02=.18 kg ≈180 mL at 1 kg/L and negligible nonwater change; mean 95 mL; 80/95×100=84.21%, conditional arithmetic.",
+      "url": "https://ucanr.edu/site/maintenance-microirrigation-systems/surface-drip-tubing-distribution-uniformity-measures",
+      "location": "HTML lines 35–41, low-quarter formula",
+      "limits": "Measured sample metric, no design standard imported"
+    },
+    {
+      "id": "5.4.4:N05:mcq:0",
+      "status": "CHECKED",
+      "claim": "Exact legacy question explicitly conditions short-term mass loss on negligible other mass changes; mass conservation, not automatic irrigation dose.",
+      "url": "",
+      "location": "Independent arithmetic / conservation",
+      "limits": "Illustrative only"
+    }
+  ]
+}
