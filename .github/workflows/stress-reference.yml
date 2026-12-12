@@ -1,0 +1,27 @@
+name: Abiotic stress independent arithmetic validation
+on:
+  push:
+    paths:
+      - 'v5/stress5513.js'
+      - 'research/stress/reference.py'
+      - '.github/workflows/stress-reference.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare actual JavaScript to exact Python fractions and published examples
+        run: |
+          set -o pipefail
+          python3 research/stress/reference.py | tee "$RUNNER_TEMP/stress-reference.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stress-reference
+          path: ${{ runner.temp }}/stress-reference.json

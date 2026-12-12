@@ -1,0 +1,26 @@
+{
+  "total": 976,
+  "checked": 112,
+  "partial": 67,
+  "unreviewed": 797,
+  "unresolved": 864,
+  "previous": "research/V5.5.12.1-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.8:C02:mcq:0",
+      "status": "CHECKED",
+      "claim": "Daylight does not stop plant respiration. English/Hindi key and explanation checked.",
+      "url": "https://extension.oregonstate.edu/catalog/em-9901-plant-growth-development",
+      "location": "Respiration section, indexed text explicitly states day and night.",
+      "limits": "No respiration rate or temperature prescription."
+    },
+    {
+      "id": "5.4.8:C02:mcq:1",
+      "status": "CHECKED",
+      "claim": "Daily mean alone cannot capture all heat injury: exposure duration and flower stage matter; English/Hindi key and explanation checked.",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1046/j.0016-8025.2001.00807.x",
+      "location": "Abstract and indexed Figure 1a results; full article not retrieved.",
+      "limits": "No universal heat injury threshold."
+    }
+  ]
+}

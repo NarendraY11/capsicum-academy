@@ -393,3 +393,18 @@ assert.deepEqual(e55121.audit,JSON.parse(fs.readFileSync("research/V5.5.12.1-REV
 assert.equal(new Set([...a551.reviewed,...a552.reviewed,...z553.audit.reviewed,...z5531.audit.reviewed,...z554.audit.reviewed,...z5541.audit.reviewed,...z555.audit.reviewed,...z5551.audit.reviewed,...z556.audit.reviewed,...z5561.audit.reviewed,...z557.audit.reviewed,...z5571.audit.reviewed,...z558.audit.reviewed,...z5581.audit.reviewed,...z559.audit.reviewed,...z5591.audit.reviewed,...z5510.audit.reviewed,...z55101.audit.reviewed,...z5511.audit.reviewed,...z55111.audit.reviewed,...e5512.audit.reviewed,...e55121.audit.reviewed].map(r=>r.id)).size,177);
 for(const k of ["pesticide","pgr","release","threshold","forecast","diagnosis","compatibility","efficacy"])assert.equal(e55121[k],"HOLD");assert.match(fs.readFileSync("sw.js","utf8"),/entomology55121\.js/);
 console.log("V5.5.12.1 twelve extended notes, five labs, four diagrams and three scoped reviews passed");
+
+/* V5.5.13/13.1 initial and extended stress research; all prior assertions retained */
+const e5513=require("./stress5513.js"),q5513=e5513.calc;
+assert.equal(e5513.chapters.length,12);assert.equal(e5513.labs.length,9);assert.equal(e5513.diagrams.length,4);
+for(const c of e5513.chapters){assert.equal(c[5].length,4);assert.ok(c[6]>=0&&c[6]<4&&c[8].every(i=>e5513.sources[i]))}
+near5512(q5513.rwc(8,10,2),75);assert.equal(q5513.rwc(11,10,2),null);assert.equal(q5513.rwc(2,2,2),null);
+near5512(q5513.leakage(30,100,0),30);near5512(q5513.leakage(35,105,5),30);assert.equal(q5513.leakage(5,100,6),null);
+near5512(q5513.fvfm(200,1000),.8);assert.equal(q5513.fvfm(1001,1000),null);near5512(q5513.psii(400,1000),.6);assert.equal(q5513.psii(0,0),null);
+near5512(q5513.retention(100,57),57);assert.equal(q5513.retention(100,101),null);assert.equal(q5513.retention(0,0),null);
+near5512(q5513.change(57,14),-4300/57);assert.equal(q5513.change(0,1),null);near5512(q5513.recovery(80,40,70),.75);near5512(q5513.recovery(80,40,90),1.25);assert.equal(q5513.recovery(40,40,70),null);
+near5512(q5513.heat(35,30,6),30);assert.equal(q5513.heat(35,30,25),null);near5512(q5513.interaction(100,80,90,60),-10);assert.equal(q5513.interaction(1,2,3,Infinity),null);
+assert.deepEqual(e5513.audit,JSON.parse(fs.readFileSync("research/V5.5.13-REVIEW.json","utf8")));assert.equal(e5513.audit.checked+e5513.audit.partial+e5513.audit.unreviewed,976);assert.equal(e5513.audit.unresolved,864);assert.ok(e5513.audit.reviewed.every(r=>register550.units.some(u=>u.id===r.id)));
+assert.equal(new Set([...a551.reviewed,...a552.reviewed,...z553.audit.reviewed,...z5531.audit.reviewed,...z554.audit.reviewed,...z5541.audit.reviewed,...z555.audit.reviewed,...z5551.audit.reviewed,...z556.audit.reviewed,...z5561.audit.reviewed,...z557.audit.reviewed,...z5571.audit.reviewed,...z558.audit.reviewed,...z5581.audit.reviewed,...z559.audit.reviewed,...z5591.audit.reviewed,...z5510.audit.reviewed,...z55101.audit.reviewed,...z5511.audit.reviewed,...z55111.audit.reviewed,...e5512.audit.reviewed,...e55121.audit.reviewed,...e5513.audit.reviewed].map(r=>r.id)).size,179);
+for(const k of ["pesticide","pgr","irrigation","fertilizer","threshold","forecast","diagnosis","equipment","efficacy","release"])assert.equal(e5513[k],"HOLD");assert.match(fs.readFileSync("sw.js","utf8"),/stress5513\.js/);
+console.log("V5.5.13/13.1 stress candidate: 12 bilingual notes, 9 labs, 4 diagrams, 2 scoped reviews passed");
