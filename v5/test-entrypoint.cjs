@@ -379,3 +379,17 @@ assert.equal(new Set([...a551.reviewed,...a552.reviewed,...z553.audit.reviewed,.
 for(const k of ["pesticide","pgr","release","threshold","forecast","diagnosis","compatibility"])assert.equal(e5512[k],"HOLD");
 assert.ok(e5512.panel().includes("Review entomology catchRate"));assert.match(fs.readFileSync("sw.js","utf8"),/entomology5512\.js/);
 console.log("V5.5.12 initial eight bilingual chapters, six labs and four scoped review units passed");
+
+/* V5.5.12.1 expanded entomology, retain previous tests */
+const e55121=require("./entomology55121.js"),q55121=e55121.calc;
+assert.equal(e55121.chapters.length,12);assert.equal(e55121.diagrams.length,4);assert.equal(e55121.labs.length,5);
+for(const c of e55121.chapters){assert.equal(c[5].length,4);assert.ok(c[6]>=0&&c[6]<4&&c[2]&&c[3]&&c[8].every(i=>e55121.sources[i]))}
+let pooled55121=[{id:"A",count:12,effort:4},{id:"B",count:8,effort:2}];near5512(q55121.pooledRate(pooled55121).rate,20/6);assert.equal(q55121.pooledRate([...pooled55121,pooled55121[0]]),null);assert.equal(q55121.pooledRate([{id:"A",count:0,effort:0}]),null);
+near5512(q55121.wilson90(200,26).low,0.09577274821084575);assert.equal(q55121.wilson90(0,0),null);assert.equal(q55121.wilson90(5,6),null);
+assert.deepEqual(q55121.cohortBounds(100,10,5),{low:.1,high:.15});assert.equal(q55121.cohortBounds(10,9,2),null);
+assert.deepEqual(q55121.thermal([{id:"A",temp:25,hours:12},{id:"B",temp:15,hours:12}],10),{hours:24,dd:10});assert.equal(q55121.thermal([{id:"A",temp:25,hours:25}],10),null);
+let pairs55121=[{id:"A",a:2,b:3},{id:"B",a:4,b:6},{id:"C",a:5,b:5}];near5512(q55121.paired(pairs55121).mean,1);near5512(q55121.paired(pairs55121).sd,1);assert.equal(q55121.paired([pairs55121[0]]),null);
+assert.deepEqual(e55121.audit,JSON.parse(fs.readFileSync("research/V5.5.12.1-REVIEW.json","utf8")));assert.equal(e55121.audit.checked+e55121.audit.partial+e55121.audit.unreviewed,976);assert.equal(e55121.audit.unresolved,866);assert.ok(e55121.audit.reviewed.every(r=>register550.units.some(u=>u.id===r.id)));
+assert.equal(new Set([...a551.reviewed,...a552.reviewed,...z553.audit.reviewed,...z5531.audit.reviewed,...z554.audit.reviewed,...z5541.audit.reviewed,...z555.audit.reviewed,...z5551.audit.reviewed,...z556.audit.reviewed,...z5561.audit.reviewed,...z557.audit.reviewed,...z5571.audit.reviewed,...z558.audit.reviewed,...z5581.audit.reviewed,...z559.audit.reviewed,...z5591.audit.reviewed,...z5510.audit.reviewed,...z55101.audit.reviewed,...z5511.audit.reviewed,...z55111.audit.reviewed,...e5512.audit.reviewed,...e55121.audit.reviewed].map(r=>r.id)).size,177);
+for(const k of ["pesticide","pgr","release","threshold","forecast","diagnosis","compatibility","efficacy"])assert.equal(e55121[k],"HOLD");assert.match(fs.readFileSync("sw.js","utf8"),/entomology55121\.js/);
+console.log("V5.5.12.1 twelve extended notes, five labs, four diagrams and three scoped reviews passed");

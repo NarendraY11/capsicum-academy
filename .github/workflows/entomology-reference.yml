@@ -1,0 +1,28 @@
+name: Entomology independent arithmetic validation
+on:
+  push:
+    paths:
+      - 'v5/entomology5512.js'
+      - 'v5/entomology55121.js'
+      - 'research/entomology/reference.py'
+      - '.github/workflows/entomology-reference.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare actual JavaScript against independent Python and published numerical definitions
+        run: |
+          set -o pipefail
+          python3 research/entomology/reference.py | tee "$RUNNER_TEMP/entomology-reference.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: entomology-reference
+          path: ${{ runner.temp }}/entomology-reference.json

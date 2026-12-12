@@ -1,0 +1,34 @@
+{
+  "total": 976,
+  "checked": 110,
+  "partial": 67,
+  "unreviewed": 799,
+  "unresolved": 866,
+  "previous": "research/V5.5.12-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.9:IP02:mcq:0",
+      "status": "CHECKED",
+      "claim": "Suppressing thrips cannot cure an existing plant virus infection; keyed No and bilingual explanation checked, not a guarantee of reduced spread.",
+      "url": "https://extension.usu.edu/vegetableguide/tomato-pepper-eggplant/TSWV",
+      "location": "Disease Cycle and Management, HTML lines 48–53",
+      "limits": "No treatment or vector efficacy claim"
+    },
+    {
+      "id": "5.4.9:IP02:mcq:1",
+      "status": "CHECKED",
+      "claim": "Thrips photographs do not establish Scirtothrips dorsalis identity; species confirmation and different biology supported; key and Hindi checked.",
+      "url": "https://ipm.ucanr.edu/home-and-landscape/thrips/",
+      "location": "Identification, HTML lines 98–106, Table 1",
+      "limits": "No image diagnosis"
+    },
+    {
+      "id": "5.4.9:IP04:mcq:0",
+      "status": "CHECKED",
+      "claim": "Absence of visible webbing does not exclude spider mites; key and Hindi checked.",
+      "url": "https://ipm.ucanr.edu/agriculture/floriculture-and-ornamental-nurseries/twospotted-spider-mite/",
+      "location": "Description and Damage, HTML lines 48–53",
+      "limits": "No diagnosis or threshold"
+    }
+  ]
+}
