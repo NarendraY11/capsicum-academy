@@ -408,3 +408,20 @@ assert.deepEqual(e5513.audit,JSON.parse(fs.readFileSync("research/V5.5.13-REVIEW
 assert.equal(new Set([...a551.reviewed,...a552.reviewed,...z553.audit.reviewed,...z5531.audit.reviewed,...z554.audit.reviewed,...z5541.audit.reviewed,...z555.audit.reviewed,...z5551.audit.reviewed,...z556.audit.reviewed,...z5561.audit.reviewed,...z557.audit.reviewed,...z5571.audit.reviewed,...z558.audit.reviewed,...z5581.audit.reviewed,...z559.audit.reviewed,...z5591.audit.reviewed,...z5510.audit.reviewed,...z55101.audit.reviewed,...z5511.audit.reviewed,...z55111.audit.reviewed,...e5512.audit.reviewed,...e55121.audit.reviewed,...e5513.audit.reviewed].map(r=>r.id)).size,179);
 for(const k of ["pesticide","pgr","irrigation","fertilizer","threshold","forecast","diagnosis","equipment","efficacy","release"])assert.equal(e5513[k],"HOLD");assert.match(fs.readFileSync("sw.js","utf8"),/stress5513\.js/);
 console.log("V5.5.13/13.1 stress candidate: 12 bilingual notes, 9 labs, 4 diagrams, 2 scoped reviews passed");
+
+/* V5.5.14/14.1 genetics research, all earlier assertions retained */
+const e5514=require("./genetics5514.js"),q5514=e5514.calc;
+assert.equal(e5514.chapters.length,15);assert.equal(e5514.labs.length,9);assert.equal(e5514.diagrams.length,4);for(const c of e5514.chapters){assert.equal(c[5].length,4);assert.ok(c[6]>=0&&c[6]<4&&c[2]&&c[3]&&c[8].every(i=>e5514.sources[i]))}
+assert.deepEqual(q5514.cross("Aa","Aa"),{AA:.25,Aa:.5,aa:.25});assert.deepEqual(q5514.cross("AA","aa"),{AA:0,Aa:1,aa:0});assert.equal(q5514.cross("AB","aa"),null);
+assert.deepEqual(q5514.dihybrid(160),{A_B_:90,A_bb:30,aaB_:30,aabb:10});assert.equal(q5514.dihybrid(0),null);
+near5512(q5514.alleles(20,50,30).p,.45);near5512(q5514.alleles(20,50,30).q,.55);assert.equal(q5514.alleles(0,0,0),null);
+near5512(q5514.recomb(50,1000).observedFraction,.05);assert.equal(q5514.recomb(11,10),null);
+near5512(q5514.heterosis(3,4,5).midPercent,300/7);near5512(q5514.heterosis(3,4,5).betterPercent,25);assert.equal(q5514.heterosis(0,0,5),null);
+near5512(q5514.germination(100,90).normalPercent,90);assert.equal(q5514.germination(1,2),null);
+assert.deepEqual(q5514.acceptance(100,90,72),{conditionalPercent:80,overallPercent:72});assert.equal(q5514.acceptance(100,0,0),null);assert.equal(q5514.acceptance(100,90,91),null);
+assert.ok(Math.abs(q5514.chi([315,108,101,32],[9,3,3,1]).statistic-.470024)<.000001);assert.equal(q5514.chi([1,1],[1,1]),null);assert.equal(q5514.chi([20,20],[1,0]),null);assert.equal(q5514.chi([20,20],[1]),null);
+assert.deepEqual(q5514.gxe(3,4,5,3),{env1BminusA:1,env2BminusA:-2,interaction:-3});assert.equal(q5514.gxe(1,2,3,Infinity),null);
+assert.deepEqual(e5514.audit,JSON.parse(fs.readFileSync("research/V5.5.14-REVIEW.json","utf8")));assert.equal(e5514.audit.checked+e5514.audit.partial+e5514.audit.unreviewed,976);assert.equal(e5514.audit.unresolved,859);assert.ok(e5514.audit.reviewed.every(r=>register550.units.some(u=>u.id===r.id)));
+assert.equal(new Set([...a551.reviewed,...a552.reviewed,...z553.audit.reviewed,...z5531.audit.reviewed,...z554.audit.reviewed,...z5541.audit.reviewed,...z555.audit.reviewed,...z5551.audit.reviewed,...z556.audit.reviewed,...z5561.audit.reviewed,...z557.audit.reviewed,...z5571.audit.reviewed,...z558.audit.reviewed,...z5581.audit.reviewed,...z559.audit.reviewed,...z5591.audit.reviewed,...z5510.audit.reviewed,...z55101.audit.reviewed,...z5511.audit.reviewed,...z55111.audit.reviewed,...e5512.audit.reviewed,...e55121.audit.reviewed,...e5513.audit.reviewed,...e5514.audit.reviewed].map(r=>r.id)).size,184);
+for(const k of ["pesticide","pgr","irrigation","fertilizer","threshold","forecast","diagnosis","equipment","efficacy","release","cultivar","biotechnology","seedApproval","resistance"])assert.equal(e5514[k],"HOLD");assert.match(fs.readFileSync("sw.js","utf8"),/genetics5514\.js/);
+console.log("V5.5.14/14.1 genetics: 15 bilingual notes, 9 labs, 4 diagrams, 5 scoped reviews passed");

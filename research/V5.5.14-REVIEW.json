@@ -1,0 +1,50 @@
+{
+  "total": 976,
+  "checked": 117,
+  "partial": 67,
+  "unreviewed": 792,
+  "unresolved": 859,
+  "previous": "research/V5.5.13-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.3:G01:mcq:0",
+      "status": "CHECKED",
+      "claim": "F2 segregation can change combinations and uniformity; English/Hindi key correct; not all seeds sterile.",
+      "url": "https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance",
+      "location": "§12.3 F1/F2 segregation, lines 44–54, UMN indexed seed-saving corroboration.",
+      "limits": "Scoped assessment only; no cultivar, resistance, seed-lot, or field approval."
+    },
+    {
+      "id": "5.4.3:G01:mcq:1",
+      "status": "CHECKED",
+      "claim": "F1 denotes first filial generation, not guaranteed yield; English/Hindi key correct.",
+      "url": "https://link.springer.com/article/10.1007/s00425-026-05012-z",
+      "location": "Abstract and introduction: reproduction and cultivar/environment effects.",
+      "limits": "Scoped assessment only; no cultivar, resistance, seed-lot, or field approval."
+    },
+    {
+      "id": "5.4.3:G02:mcq:1",
+      "status": "CHECKED",
+      "claim": "Specified organism and applicable race/pathotype are required for interpreting resistance; bilingual key correct.",
+      "url": "https://worldseed.org/our-work/disease-resistance/pest-codes/",
+      "location": "Indexed ISF pest-code guidance and overview; direct HTML unavailable.",
+      "limits": "Scoped assessment only; no cultivar, resistance, seed-lot, or field approval."
+    },
+    {
+      "id": "5.4.3:G03:mcq:1",
+      "status": "CHECKED",
+      "claim": "90 × 0.8 = 72 accepted seedlings in the explicit conditional arithmetic example.",
+      "url": "",
+      "location": "Independent exact arithmetic; no seed-lot standard or guarantee.",
+      "limits": "Scoped assessment only; no cultivar, resistance, seed-lot, or field approval."
+    },
+    {
+      "id": "5.4.3:G07:mcq:1",
+      "status": "CHECKED",
+      "claim": "Six candidates once per complete block × four blocks = 24 plots; bilingual key correct.",
+      "url": "",
+      "location": "Independent combinatorial arithmetic; not a validated trial design.",
+      "limits": "Scoped assessment only; no cultivar, resistance, seed-lot, or field approval."
+    }
+  ]
+}
