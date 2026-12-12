@@ -425,3 +425,22 @@ assert.deepEqual(e5514.audit,JSON.parse(fs.readFileSync("research/V5.5.14-REVIEW
 assert.equal(new Set([...a551.reviewed,...a552.reviewed,...z553.audit.reviewed,...z5531.audit.reviewed,...z554.audit.reviewed,...z5541.audit.reviewed,...z555.audit.reviewed,...z5551.audit.reviewed,...z556.audit.reviewed,...z5561.audit.reviewed,...z557.audit.reviewed,...z5571.audit.reviewed,...z558.audit.reviewed,...z5581.audit.reviewed,...z559.audit.reviewed,...z5591.audit.reviewed,...z5510.audit.reviewed,...z55101.audit.reviewed,...z5511.audit.reviewed,...z55111.audit.reviewed,...e5512.audit.reviewed,...e55121.audit.reviewed,...e5513.audit.reviewed,...e5514.audit.reviewed].map(r=>r.id)).size,184);
 for(const k of ["pesticide","pgr","irrigation","fertilizer","threshold","forecast","diagnosis","equipment","efficacy","release","cultivar","biotechnology","seedApproval","resistance"])assert.equal(e5514[k],"HOLD");assert.match(fs.readFileSync("sw.js","utf8"),/genetics5514\.js/);
 console.log("V5.5.14/14.1 genetics: 15 bilingual notes, 9 labs, 4 diagrams, 5 scoped reviews passed");
+
+/* V5.5.15/15.1 quality candidate; prior gates unchanged */
+const e5515=require("./quality5515.js"),q5515=e5515.calc;
+assert.equal(e5515.chapters.length,15);assert.equal(e5515.labs.length,10);assert.equal(e5515.diagrams.length,4);
+for(const c of e5515.chapters){assert.equal(c[5].length,4);assert.ok(c[6]>=0&&c[6]<4&&c[2]&&c[3]&&c[8].every(i=>e5515.sources[i]))}
+near5512(q5515.chroma(3,4).chroma,5);near5512(q5515.chroma(-3,-4).hue,233.13010235415598);assert.deepEqual(q5515.chroma(0,0),{chroma:0,hue:null});assert.equal(q5515.chroma(Infinity,0),null);
+near5512(q5515.deltaE(50,3,4,53,7,4),5);assert.equal(q5515.deltaE(101,0,0,50,0,0),null);
+near5512(q5515.dry(100,8),8);assert.equal(q5515.dry(1,2),null);
+near5512(q5515.fresh(100,8),8);assert.equal(q5515.fresh(100,101),null);
+near5512(q5515.amount(100,150),150);assert.equal(q5515.amount(-1,100),null);
+near5512(q5515.retention(100,100,110,80),88);assert.equal(q5515.retention(0,100,10,90),null);
+near5512(q5515.ratio(6,.5),12);assert.equal(q5515.ratio(6,0),null);
+near5512(q5515.pressure(20,10),2);assert.equal(q5515.pressure(20,0),null);
+near5512(q5515.loss(100,90),10);assert.equal(q5515.loss(100,101),null);
+assert.deepEqual(q5515.packout(100,60,25,10),{acceptedPercent:85,unclassifiedKg:5});assert.equal(q5515.packout(100,60,40,1),null);
+assert.deepEqual(e5515.audit,JSON.parse(fs.readFileSync("research/V5.5.15-REVIEW.json","utf8")));assert.equal(e5515.audit.checked+e5515.audit.partial+e5515.audit.unreviewed,976);assert.equal(e5515.audit.unresolved,859);assert.ok(e5515.audit.reviewed.every(r=>register550.units.some(u=>u.id===r.id)));
+assert.equal(new Set([...a551.reviewed,...a552.reviewed,...z553.audit.reviewed,...z5531.audit.reviewed,...z554.audit.reviewed,...z5541.audit.reviewed,...z555.audit.reviewed,...z5551.audit.reviewed,...z556.audit.reviewed,...z5561.audit.reviewed,...z557.audit.reviewed,...z5571.audit.reviewed,...z558.audit.reviewed,...z5581.audit.reviewed,...z559.audit.reviewed,...z5591.audit.reviewed,...z5510.audit.reviewed,...z55101.audit.reviewed,...z5511.audit.reviewed,...z55111.audit.reviewed,...e5512.audit.reviewed,...e55121.audit.reviewed,...e5513.audit.reviewed,...e5514.audit.reviewed,...e5515.audit.reviewed].map(r=>r.id)).size,187);
+for(const k of ["pesticide","pgr","irrigation","fertilizer","threshold","forecast","diagnosis","equipment","efficacy","release","cultivar","biotechnology","seedApproval","resistance","grade","foodSafety","nutritionClaim","ripeningTreatment"])assert.equal(e5515[k],"HOLD");assert.match(fs.readFileSync("sw.js","utf8"),/quality5515\.js/);
+console.log("V5.5.15/15.1 quality: 15 bilingual notes, 10 labs, 4 diagrams, 3 partial reviews passed");

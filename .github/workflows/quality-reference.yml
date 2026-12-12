@@ -1,0 +1,27 @@
+name: Fruit quality independent reference validation
+on:
+  push:
+    paths:
+      - 'v5/quality5515.js'
+      - 'research/quality/reference.py'
+      - '.github/workflows/quality-reference.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare actual JavaScript with independent arithmetic and geometry
+        run: |
+          set -o pipefail
+          python3 research/quality/reference.py | tee "$RUNNER_TEMP/quality-reference.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: quality-reference
+          path: ${{ runner.temp }}/quality-reference.json
