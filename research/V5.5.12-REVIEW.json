@@ -1,0 +1,42 @@
+{
+  "total": 976,
+  "checked": 107,
+  "partial": 67,
+  "unreviewed": 802,
+  "unresolved": 869,
+  "previous": "research/V5.5.11.1-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.9:IP01:mcq:0",
+      "status": "CHECKED",
+      "claim": "Sticky card catch is not pests per plant; the key and Hindi explanation distinguish sampling denominators.",
+      "url": "https://ask.ifas.ufl.edu/publication/IN994",
+      "location": "Scouting and Monitoring, adult catches and plant examination, HTML lines 55,118–119",
+      "limits": "No trap threshold"
+    },
+    {
+      "id": "5.4.9:IP01:mcq:1",
+      "status": "CHECKED",
+      "claim": "A rise in card catch merits investigation of the crop and identification rather than an automatic spray; English and Hindi key checked.",
+      "url": "https://ask.ifas.ufl.edu/publication/IN994",
+      "location": "Scouting and Monitoring, plant examination and sticky-card limitations, HTML lines 55,102–128",
+      "limits": "No pesticide authorization"
+    },
+    {
+      "id": "5.4.9:IP03:mcq:0",
+      "status": "CHECKED",
+      "claim": "Flying adult catches cannot measure immature whitefly colonies; leaf inspection required. Key and Hindi checked.",
+      "url": "https://ask.ifas.ufl.edu/publication/IN994",
+      "location": "Figures 16A/B and sticky card section, HTML lines 104–105,118",
+      "limits": "No local threshold"
+    },
+    {
+      "id": "5.4.9:IP04:mcq:1",
+      "status": "CHECKED",
+      "claim": "Mites are arachnids rather than insects; key and Hindi checked.",
+      "url": "https://ipm.ucanr.edu/home-and-landscape/spider-mites/",
+      "location": "Identification and introduction; UC IPM Pest Notes HTML search excerpt",
+      "limits": "Taxonomy only; no diagnosis"
+    }
+  ]
+}
