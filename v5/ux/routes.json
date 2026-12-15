@@ -1,0 +1,918 @@
+[
+  {
+    "id": "R01",
+    "kind": "Destination",
+    "path": "/home",
+    "legacy": {
+      "view": "home"
+    },
+    "handler": null,
+    "owner": "V5.6.2",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R02",
+    "kind": "Destination",
+    "path": "/learn/university",
+    "legacy": {
+      "view": "education5"
+    },
+    "handler": null,
+    "owner": "V5.6.3",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R03",
+    "kind": "Destination",
+    "path": "/learn/pathway",
+    "legacy": {
+      "view": "learn"
+    },
+    "handler": null,
+    "owner": "V5.6.3",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R04",
+    "kind": "Destination",
+    "path": "/learn/practice",
+    "legacy": {
+      "view": "mastery"
+    },
+    "handler": null,
+    "owner": "V5.6.3",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R05",
+    "kind": "Destination",
+    "path": "/learn/schedule",
+    "legacy": {
+      "view": "plan"
+    },
+    "handler": null,
+    "owner": "V5.6.3",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R06",
+    "kind": "Destination",
+    "path": "/learn/field-handbook",
+    "legacy": {
+      "view": "playbook"
+    },
+    "handler": null,
+    "owner": "V5.6.3",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R07",
+    "kind": "Destination",
+    "path": "/learn/videos",
+    "legacy": {
+      "view": "videos"
+    },
+    "handler": null,
+    "owner": "V5.6.3",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R08",
+    "kind": "Destination",
+    "path": "/learn/library",
+    "legacy": {
+      "view": "library"
+    },
+    "handler": null,
+    "owner": "V5.6.3",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R09",
+    "kind": "Destination",
+    "path": "/learn/research/global",
+    "legacy": {
+      "view": "globalgrow"
+    },
+    "handler": null,
+    "owner": "V5.6.7",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R10",
+    "kind": "Destination",
+    "path": "/farm/production",
+    "legacy": {
+      "view": "production50"
+    },
+    "handler": null,
+    "owner": "V5.6.4",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R11",
+    "kind": "Destination",
+    "path": "/farm",
+    "legacy": {
+      "view": "farm5"
+    },
+    "handler": null,
+    "owner": "V5.6.4",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R12",
+    "kind": "Destination",
+    "path": "/farm/calendar",
+    "legacy": {
+      "view": "calendar"
+    },
+    "handler": null,
+    "owner": "V5.6.4",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R13",
+    "kind": "Destination",
+    "path": "/farm/journal",
+    "legacy": {
+      "view": "journal"
+    },
+    "handler": null,
+    "owner": "V5.6.4",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R14",
+    "kind": "Destination",
+    "path": "/farm/hybrids",
+    "legacy": {
+      "view": "hybrid"
+    },
+    "handler": null,
+    "owner": "V5.6.4",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R15",
+    "kind": "Destination",
+    "path": "/farm/rotation",
+    "legacy": {
+      "view": "rotation"
+    },
+    "handler": null,
+    "owner": "V5.6.4",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R16",
+    "kind": "Destination",
+    "path": "/farm/calculators",
+    "legacy": {
+      "view": "tools"
+    },
+    "handler": null,
+    "owner": "V5.6.7",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R17",
+    "kind": "Destination",
+    "path": "/business/readiness",
+    "legacy": {
+      "view": "launch"
+    },
+    "handler": null,
+    "owner": "V5.6.6",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R18",
+    "kind": "Destination",
+    "path": "/clinic",
+    "legacy": {
+      "view": "atlas"
+    },
+    "handler": null,
+    "owner": "V5.6.5",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R19",
+    "kind": "Destination",
+    "path": "/clinic/photo",
+    "legacy": {
+      "view": "photos"
+    },
+    "handler": null,
+    "owner": "V5.6.5",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R20",
+    "kind": "Destination",
+    "path": "/clinic/protection",
+    "legacy": {
+      "view": "pesticides"
+    },
+    "handler": null,
+    "owner": "V5.6.5",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R21",
+    "kind": "Destination",
+    "path": "/business/finance",
+    "legacy": {
+      "view": "dpr"
+    },
+    "handler": null,
+    "owner": "V5.6.6",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R22",
+    "kind": "Destination",
+    "path": "/business/procurement",
+    "legacy": {
+      "view": "equipment"
+    },
+    "handler": null,
+    "owner": "V5.6.6",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R23",
+    "kind": "Destination",
+    "path": "/business/markets",
+    "legacy": {
+      "view": "market"
+    },
+    "handler": null,
+    "owner": "V5.6.6",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R24",
+    "kind": "Destination",
+    "path": "/business/subsidy",
+    "legacy": {
+      "view": "subsidy"
+    },
+    "handler": null,
+    "owner": "V5.6.6",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R25",
+    "kind": "Destination",
+    "path": "/learn/training",
+    "legacy": {
+      "view": "training"
+    },
+    "handler": null,
+    "owner": "V5.6.3",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R26",
+    "kind": "Destination",
+    "path": "/settings",
+    "legacy": {
+      "view": "settings"
+    },
+    "handler": null,
+    "owner": "V5.6.9",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "R27",
+    "kind": "Destination",
+    "path": "/settings/data",
+    "legacy": {
+      "view": "cloud"
+    },
+    "handler": null,
+    "owner": "V5.6.10",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "M01",
+    "kind": "Mission",
+    "path": "/farm/production/start",
+    "legacy": {
+      "view": "production50",
+      "section": "start"
+    },
+    "handler": null,
+    "owner": "V5.6.4",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "M02",
+    "kind": "Mission",
+    "path": "/farm/operations",
+    "legacy": {
+      "view": "production50",
+      "section": "operate"
+    },
+    "handler": null,
+    "owner": "V5.6.4",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "M03",
+    "kind": "Mission",
+    "path": "/farm/production/strategy",
+    "legacy": {
+      "view": "production50",
+      "section": "strategy"
+    },
+    "handler": null,
+    "owner": "V5.6.4",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "M04",
+    "kind": "Mission",
+    "path": "/learn/research/international",
+    "legacy": {
+      "view": "production50",
+      "section": "research"
+    },
+    "handler": null,
+    "owner": "V5.6.7",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "M05",
+    "kind": "Mission",
+    "path": "/farm/production/planning",
+    "legacy": {
+      "view": "production50",
+      "section": "plan"
+    },
+    "handler": null,
+    "owner": "V5.6.4",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "M06",
+    "kind": "Mission",
+    "path": "/farm/labs/soil-water",
+    "legacy": {
+      "view": "production50",
+      "section": "lab"
+    },
+    "handler": null,
+    "owner": "V5.6.7",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "M07",
+    "kind": "Mission",
+    "path": "/learn/field-handbook",
+    "legacy": {
+      "view": "production50",
+      "section": "handbook"
+    },
+    "handler": null,
+    "owner": "V5.6.3",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "M08",
+    "kind": "Mission",
+    "path": "/clinic/encyclopedia",
+    "legacy": {
+      "view": "production50",
+      "section": "clinic"
+    },
+    "handler": null,
+    "owner": "V5.6.5",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "M09",
+    "kind": "Mission",
+    "path": "/clinic/protection",
+    "legacy": {
+      "view": "production50",
+      "section": "ipm"
+    },
+    "handler": null,
+    "owner": "V5.6.5",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "M10",
+    "kind": "Mission",
+    "path": "/farm/production/media",
+    "legacy": {
+      "view": "production50",
+      "section": "media"
+    },
+    "handler": null,
+    "owner": "V5.6.4",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "M11",
+    "kind": "Mission",
+    "path": "/farm/production/review",
+    "legacy": {
+      "view": "production50",
+      "section": "review"
+    },
+    "handler": null,
+    "owner": "V5.6.4",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "M12",
+    "kind": "Mission",
+    "path": "/learn/field-handbook/complete",
+    "legacy": {
+      "view": "production50",
+      "section": "all"
+    },
+    "handler": null,
+    "owner": "V5.6.3",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N01",
+    "kind": "Nested workspace",
+    "path": "/learn/pathway/foundation",
+    "legacy": {},
+    "handler": [
+      "cap35Go",
+      "foundation"
+    ],
+    "owner": "V5.6.3",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N02",
+    "kind": "Nested workspace",
+    "path": "/learn/training/resources",
+    "legacy": {},
+    "handler": [
+      "cap35Go",
+      "courses"
+    ],
+    "owner": "V5.6.3",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N03",
+    "kind": "Nested workspace",
+    "path": "/clinic/encyclopedia",
+    "legacy": {},
+    "handler": [
+      "cap35Go",
+      "atlas"
+    ],
+    "owner": "V5.6.5",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N04",
+    "kind": "Nested workspace",
+    "path": "/learn/library/glossary",
+    "legacy": {},
+    "handler": [
+      "cap35Go",
+      "terms"
+    ],
+    "owner": "V5.6.3",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N05",
+    "kind": "Nested workspace",
+    "path": "/farm/climate/weather",
+    "legacy": {},
+    "handler": [
+      "cap35Go",
+      "weather"
+    ],
+    "owner": "V5.6.4",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N06",
+    "kind": "Nested workspace",
+    "path": "/business/markets/observations",
+    "legacy": {},
+    "handler": [
+      "cap35Go",
+      "market"
+    ],
+    "owner": "V5.6.6",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N07",
+    "kind": "Nested workspace",
+    "path": "/farm/records",
+    "legacy": {},
+    "handler": [
+      "cap35Go",
+      "records"
+    ],
+    "owner": "V5.6.4",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N08",
+    "kind": "Nested workspace",
+    "path": "/learn/library/sources",
+    "legacy": {},
+    "handler": [
+      "cap35Go",
+      "sources"
+    ],
+    "owner": "V5.6.3",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N09",
+    "kind": "Nested workspace",
+    "path": "/learn/library/original",
+    "legacy": {},
+    "handler": [
+      "cap35Go",
+      "original"
+    ],
+    "owner": "V5.6.3",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N10",
+    "kind": "Nested workspace",
+    "path": "/business/procurement/layout",
+    "legacy": {},
+    "handler": [
+      "s37Go",
+      "layout"
+    ],
+    "owner": "V5.6.6",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N11",
+    "kind": "Nested workspace",
+    "path": "/business/procurement/beds-irrigation",
+    "legacy": {},
+    "handler": [
+      "s37Go",
+      "beds"
+    ],
+    "owner": "V5.6.6",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N12",
+    "kind": "Nested workspace",
+    "path": "/business/procurement/boq",
+    "legacy": {},
+    "handler": [
+      "s37Go",
+      "procure"
+    ],
+    "owner": "V5.6.6",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N13",
+    "kind": "Nested workspace",
+    "path": "/business/finance/studio",
+    "legacy": {},
+    "handler": [
+      "s37Go",
+      "finance"
+    ],
+    "owner": "V5.6.6",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N14",
+    "kind": "Nested workspace",
+    "path": "/farm/labs/water",
+    "legacy": {},
+    "handler": [
+      "s37Go",
+      "water"
+    ],
+    "owner": "V5.6.7",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N15",
+    "kind": "Nested workspace",
+    "path": "/farm/labs/climate",
+    "legacy": {},
+    "handler": [
+      "s37Go",
+      "climate"
+    ],
+    "owner": "V5.6.7",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N16",
+    "kind": "Nested workspace",
+    "path": "/farm/labs/nutrients",
+    "legacy": {},
+    "handler": [
+      "s37Go",
+      "nutrient"
+    ],
+    "owner": "V5.6.7",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N17",
+    "kind": "Nested workspace",
+    "path": "/learn/research/trials",
+    "legacy": {},
+    "handler": [
+      "s37Go",
+      "trial"
+    ],
+    "owner": "V5.6.7",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N18",
+    "kind": "Nested workspace",
+    "path": "/learn/research/image-analysis",
+    "legacy": {},
+    "handler": [
+      "s37Go",
+      "image"
+    ],
+    "owner": "V5.6.7",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N19",
+    "kind": "Nested workspace",
+    "path": "/learn/research/models",
+    "legacy": {},
+    "handler": [
+      "s37Go",
+      "models"
+    ],
+    "owner": "V5.6.7",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N20",
+    "kind": "Nested workspace",
+    "path": "/farm/operations/readiness",
+    "legacy": {},
+    "handler": [
+      "o38Go",
+      "overview"
+    ],
+    "owner": "V5.6.4",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N21",
+    "kind": "Nested workspace",
+    "path": "/farm/climate/observations",
+    "legacy": {},
+    "handler": [
+      "o38Go",
+      "telemetry"
+    ],
+    "owner": "V5.6.4",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N22",
+    "kind": "Nested workspace",
+    "path": "/business/procurement/vendors",
+    "legacy": {},
+    "handler": [
+      "o38Go",
+      "vendors"
+    ],
+    "owner": "V5.6.6",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N23",
+    "kind": "Nested workspace",
+    "path": "/clinic/protection/evidence",
+    "legacy": {},
+    "handler": [
+      "o38Go",
+      "evidence"
+    ],
+    "owner": "V5.6.5",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N24",
+    "kind": "Nested workspace",
+    "path": "/learn/library/operations-chapters",
+    "legacy": {},
+    "handler": [
+      "o38Go",
+      "chapters"
+    ],
+    "owner": "V5.6.3",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N25",
+    "kind": "Nested workspace",
+    "path": "/settings/diagnostics",
+    "legacy": {},
+    "handler": [
+      "o38Go",
+      "device"
+    ],
+    "owner": "V5.6.9",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "N26",
+    "kind": "Nested workspace",
+    "path": "/settings/data",
+    "legacy": {},
+    "handler": [
+      "o38Go",
+      "cloud"
+    ],
+    "owner": "V5.6.10",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": false
+  },
+  {
+    "id": "AUX01",
+    "kind": "Lesson detail",
+    "path": "/learn/lesson",
+    "legacy": {},
+    "handler": null,
+    "owner": "V5.6.3",
+    "aliasPhase": "V5.6.1",
+    "item": true,
+    "transient": false
+  },
+  {
+    "id": "AUX02",
+    "kind": "Search dialog",
+    "path": "Global search dialog",
+    "legacy": {},
+    "handler": null,
+    "owner": "V5.6.8",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": true
+  },
+  {
+    "id": "AUX03",
+    "kind": "Directory dialog",
+    "path": "Global directory dialog",
+    "legacy": {},
+    "handler": null,
+    "owner": "V5.6.1",
+    "aliasPhase": "V5.6.1",
+    "item": false,
+    "transient": true
+  }
+]
