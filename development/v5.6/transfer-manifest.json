@@ -25,7 +25,7 @@
     "v5/shell.js": "087662e2eebccbe85009aa44b00556e85b3b41c0",
     "v5/ux/curriculum-index.js": "747842a723f1086ddada76e7cbb2522a9d8b2074",
     "v5/ux/curriculum.json": "89360d7b810ddb2f03752e5cdf544a0f33dce8bb",
-    "v5/ux/integration.js": "042e478a2a083d8eaed62d46920ab65d349e3d23",
+    "v5/ux/integration.js": "6d9aeecca724e57b823ab35271a0e6b3e60ce8ad",
     "v5/ux/route-resolver.js": "e03f217405cf8084528c6346bd1e30c4a7026088",
     "v5/ux/routes.json": "55a52019c4994ab7202d6510cff419e68b7a1405",
     "v5/ux/tests/test-integration.cjs": "acf87d4f6b2367174b6f50b37ab2eea6ee9bcfe1",
@@ -101,6 +101,18 @@
           "old": "c4e6315d6e7b5e67ad86d411016f3ff8c1d6945d",
           "new": "e0659f7ffe40a9689d4e21fa7bfd70dbf0de798c",
           "reason": "Fix insufficient dark-theme contrast on R2 recovery action; no safety logic changes"
+        }
+      ]
+    },
+    {
+      "base_commit": "9da6b059c9dc3e56d7ec6edea2837fe4d7ecc383",
+      "source": "Operations regression run 49488449323",
+      "changes": [
+        {
+          "path": "v5/ux/integration.js",
+          "old": "042e478a2a083d8eaed62d46920ab65d349e3d23",
+          "new": "6d9aeecca724e57b823ab35271a0e6b3e60ce8ad",
+          "reason": "Make existing onboarding and workspace shortcut disclosure visible by default while retaining nested collapsible controls. No writer changes."
         }
       ]
     }
