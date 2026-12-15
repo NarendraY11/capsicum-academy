@@ -47,9 +47,10 @@ jobs:
       - name: Install pinned Playwright on standard free runner
         run: |
           python3 -m venv "$RUNNER_TEMP/capsicum-playwright"
-          "$RUNNER_TEMP/capsicum-playwright/bin/python" -m pip install playwright==1.51.1
+          "$RUNNER_TEMP/capsicum-playwright/bin/python" -m pip install playwright==1.51.0
           "$RUNNER_TEMP/capsicum-playwright/bin/python" -m playwright install --with-deps chromium
       - name: Prepare synthetic-only isolated runner directories
+        id: prepare
         run: |
           set -eu
           stage="$RUNNER_TEMP/capsicum-v56"
@@ -61,5 +62,5 @@ jobs:
       - name: Actual Build 04 UI browser acceptance (synthetic loopback)
         run: '"$RUNNER_TEMP/capsicum-playwright/bin/python" "$RUNNER_TEMP/capsicum-v56/tests/test_ui_build04_browser.py"'
       - name: Actual R5 browser acceptance (separate generated origins)
-        if: always() && !cancelled()
+        if: always() && !cancelled() && steps.prepare.outcome == 'success'
         run: '"$RUNNER_TEMP/capsicum-playwright/bin/python" "$RUNNER_TEMP/capsicum-v56/evidence/test_browser_r5.py"'
