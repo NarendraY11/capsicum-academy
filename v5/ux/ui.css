@@ -31,3 +31,8 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--
 #view :is(.card,.section) :is(output,[role=status]){white-space:pre-wrap;overflow-wrap:anywhere}
 #view :is(.card,.section) figure{max-width:100%;overflow-x:auto}
 #view :is(.card,.section) figure svg{max-width:100%;height:auto}
+
+/* CI-confirmed accessibility fix: preserve the warning and its recovery action in both themes. */
+section[aria-label="Phase A R2 safety hold"] > button[type="button"]{background:#216344!important;color:#fff!important;border:1px solid #216344!important;min-height:44px}
+section[aria-label="Phase A R2 safety hold"] > button[type="button"]:focus-visible{outline:3px solid #704000;outline-offset:3px}
+#nav .ux56-subitem{display:flex;align-items:center;gap:10px}#nav .ux56-subicon{display:inline-flex;flex:0 0 auto}#nav .ux56-subicon svg{width:18px;height:18px}
