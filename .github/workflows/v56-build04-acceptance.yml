@@ -1,0 +1,65 @@
+name: V5.6 Build 04 synthetic acceptance
+on:
+  push:
+    branches: [v5.6-ui-build04]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact transferred application objects and backlog
+        run: |
+          python3 - <<'PY'
+          import pathlib, json, subprocess, csv
+          m=json.loads(pathlib.Path('development/v5.6/transfer-manifest.json').read_text())
+          for p,sha in m['candidate_delta_git_blobs'].items():
+              actual=subprocess.check_output(['git','hash-object',p],text=True).strip()
+              assert actual==sha,(p,actual,sha)
+          with open('development/v5.6/consolidated_backlog.csv',encoding='utf-8-sig',newline='') as f:
+              assert len(list(csv.DictReader(f)))==393
+          print('All exact candidate deltas and 393 backlog records verified.')
+          PY
+      - name: Existing entrypoint and mocked cloud regressions
+        run: |
+          node v5/test-entrypoint.cjs
+          node cloud/test530.cjs
+      - name: Retained Build 01–04 regression tests
+        run: |
+          node v5/test-ux-foundation.cjs
+          node v5/ux/tests/test-ui-model.cjs
+          node v5/ux/tests/test-workspaces.cjs
+          node v5/ux/tests/test-workbenches.cjs
+          node v5/ux/tests/test-integration.cjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install pinned Playwright on standard free runner
+        run: |
+          python3 -m venv "$RUNNER_TEMP/capsicum-playwright"
+          "$RUNNER_TEMP/capsicum-playwright/bin/python" -m pip install playwright==1.51.1
+          "$RUNNER_TEMP/capsicum-playwright/bin/python" -m playwright install --with-deps chromium
+      - name: Prepare synthetic-only isolated runner directories
+        run: |
+          set -eu
+          stage="$RUNNER_TEMP/capsicum-v56"
+          mkdir -p "$stage/candidate" "$stage/tests" "$stage/evidence" "$stage/inputs"
+          git archive --format=tar "$GITHUB_SHA" | tar -xf - -C "$stage/candidate"
+          cp development/v5.6/tests/test_ui_build04_browser.py "$stage/tests/"
+          cp development/v5.6/tests/test_browser_r5.py "$stage/evidence/"
+          git archive --format=zip --prefix=capsicum-academy-baseline/ 3340c75f498ce5ea60452a9bf662ac1ddef314d1 > "$stage/inputs/pinned_original_source.zip"
+      - name: Actual Build 04 UI browser acceptance (synthetic loopback)
+        run: '"$RUNNER_TEMP/capsicum-playwright/bin/python" "$RUNNER_TEMP/capsicum-v56/tests/test_ui_build04_browser.py"'
+      - name: Actual R5 browser acceptance (separate generated origins)
+        if: always() && !cancelled()
+        run: '"$RUNNER_TEMP/capsicum-playwright/bin/python" "$RUNNER_TEMP/capsicum-v56/evidence/test_browser_r5.py"'

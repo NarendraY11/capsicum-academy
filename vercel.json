@@ -1,0 +1,7 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "v5.6-ui-build04": false
+    }
+  }
+}
