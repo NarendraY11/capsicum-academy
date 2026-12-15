@@ -34,7 +34,7 @@
     "v5/ux/tests/test-workspaces.cjs": "9b93abf7864a5e4281b1f59bbc62b8a7af595e26",
     "v5/ux/ui-data.js": "9ce78345be2240faaec39108c77c27e4785b85cc",
     "v5/ux/ui.css": "36c8ecdc82180f48cbb7bb66b7d274ac659abf59",
-    "v5/ux/ui.js": "bef2648c1b8434bf748fe4aab66eb9612adbe82e",
+    "v5/ux/ui.js": "e661e93d39cced2b6c2db2852b6a0a8a66a5281e",
     "v5/ux/workbenches.js": "361d94ecdb1cf214c647d869205bf94c53c0d6a1",
     "v5/ux/workspaces.js": "476aeb9447e26a761db8583c12f32c6ce4eb3ff6",
     "v5/yield5412.js": "3d036d5435d418cc09f80e75fcfc41deb14708bb"
@@ -155,6 +155,18 @@
           "old": "e1539af08b4fa0c2bdfadb3b2b5eac12ff78f3a9",
           "new": "2cb1551f98d7b09648daa7fff94e2f984a79eedc",
           "reason": "Compact status presentation, prioritize learning and workflow content, preserve controls; add browser assertions without removing prior checks"
+        }
+      ]
+    },
+    {
+      "base_commit": "12b16bccca933689f2eac6b4b10a4a2ed8ad51f0",
+      "source": "Preserve existing DOM-model contract",
+      "changes": [
+        {
+          "path": "v5/ux/ui.js",
+          "old": "bef2648c1b8434bf748fe4aab66eb9612adbe82e",
+          "new": "e661e93d39cced2b6c2db2852b6a0a8a66a5281e",
+          "reason": "Use standard setAttribute for workspace marker, matching existing DOM model API; no tests changed"
         }
       ]
     }
