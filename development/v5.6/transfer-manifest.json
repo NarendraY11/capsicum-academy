@@ -25,7 +25,7 @@
     "v5/shell.js": "087662e2eebccbe85009aa44b00556e85b3b41c0",
     "v5/ux/curriculum-index.js": "747842a723f1086ddada76e7cbb2522a9d8b2074",
     "v5/ux/curriculum.json": "89360d7b810ddb2f03752e5cdf544a0f33dce8bb",
-    "v5/ux/integration.js": "6d9aeecca724e57b823ab35271a0e6b3e60ce8ad",
+    "v5/ux/integration.js": "ce951412af2c201e0119ce295dc9b1586b198f7c",
     "v5/ux/route-resolver.js": "e03f217405cf8084528c6346bd1e30c4a7026088",
     "v5/ux/routes.json": "55a52019c4994ab7202d6510cff419e68b7a1405",
     "v5/ux/tests/test-integration.cjs": "acf87d4f6b2367174b6f50b37ab2eea6ee9bcfe1",
@@ -33,17 +33,17 @@
     "v5/ux/tests/test-workbenches.cjs": "b4316aa04427e2e29e2f5c3459e8b5a6c132fd23",
     "v5/ux/tests/test-workspaces.cjs": "9b93abf7864a5e4281b1f59bbc62b8a7af595e26",
     "v5/ux/ui-data.js": "9ce78345be2240faaec39108c77c27e4785b85cc",
-    "v5/ux/ui.css": "e0659f7ffe40a9689d4e21fa7bfd70dbf0de798c",
-    "v5/ux/ui.js": "c63cd07fae096c7affb09638caa90c5cdc1efe03",
-    "v5/ux/workbenches.js": "4f3fa20bf838cb6316d5085c7e4ed698016ed6b1",
-    "v5/ux/workspaces.js": "c5577d387c6aefaf0a9a0b5aad7005ac60e3f343",
+    "v5/ux/ui.css": "36c8ecdc82180f48cbb7bb66b7d274ac659abf59",
+    "v5/ux/ui.js": "bef2648c1b8434bf748fe4aab66eb9612adbe82e",
+    "v5/ux/workbenches.js": "361d94ecdb1cf214c647d869205bf94c53c0d6a1",
+    "v5/ux/workspaces.js": "476aeb9447e26a761db8583c12f32c6ce4eb3ff6",
     "v5/yield5412.js": "3d036d5435d418cc09f80e75fcfc41deb14708bb"
   },
   "transferred_evidence_git_blobs": {
     "development/v5.6/consolidated_backlog.csv": "a3f6981ef917cbf3764070e775b5bde399547369",
     "development/v5.6/IMPLEMENTATION_PLAN.md": "591ed0017fddf3e2f4385a220e31cc793f24edc4",
     "development/v5.6/tests/test_browser_r5.py": "6798f8ae253288e3e91c6804e582af2624ab449f",
-    "development/v5.6/tests/test_ui_build04_browser.py": "e1539af08b4fa0c2bdfadb3b2b5eac12ff78f3a9",
+    "development/v5.6/tests/test_ui_build04_browser.py": "2cb1551f98d7b09648daa7fff94e2f984a79eedc",
     "v5/test-ux-foundation.cjs": "c580043ebd0538b3f7c37956c18303f6b3b570f2"
   },
   "release_authorization": "HOLD",
@@ -113,6 +113,48 @@
           "old": "042e478a2a083d8eaed62d46920ab65d349e3d23",
           "new": "6d9aeecca724e57b823ab35271a0e6b3e60ce8ad",
           "reason": "Make existing onboarding and workspace shortcut disclosure visible by default while retaining nested collapsible controls. No writer changes."
+        }
+      ]
+    },
+    {
+      "base_commit": "abf684fb9e0d84a456eb5476c742670e6691181d",
+      "source": "Actual Chromium screenshot review, exact deployed Build 04 commit",
+      "changes": [
+        {
+          "path": "v5/ux/ui.js",
+          "old": "c63cd07fae096c7affb09638caa90c5cdc1efe03",
+          "new": "bef2648c1b8434bf748fe4aab66eb9612adbe82e",
+          "reason": "Compact status presentation, prioritize learning and workflow content, preserve controls; add browser assertions without removing prior checks"
+        },
+        {
+          "path": "v5/ux/ui.css",
+          "old": "e0659f7ffe40a9689d4e21fa7bfd70dbf0de798c",
+          "new": "36c8ecdc82180f48cbb7bb66b7d274ac659abf59",
+          "reason": "Compact status presentation, prioritize learning and workflow content, preserve controls; add browser assertions without removing prior checks"
+        },
+        {
+          "path": "v5/ux/integration.js",
+          "old": "6d9aeecca724e57b823ab35271a0e6b3e60ce8ad",
+          "new": "ce951412af2c201e0119ce295dc9b1586b198f7c",
+          "reason": "Compact status presentation, prioritize learning and workflow content, preserve controls; add browser assertions without removing prior checks"
+        },
+        {
+          "path": "v5/ux/workspaces.js",
+          "old": "c5577d387c6aefaf0a9a0b5aad7005ac60e3f343",
+          "new": "476aeb9447e26a761db8583c12f32c6ce4eb3ff6",
+          "reason": "Compact status presentation, prioritize learning and workflow content, preserve controls; add browser assertions without removing prior checks"
+        },
+        {
+          "path": "v5/ux/workbenches.js",
+          "old": "4f3fa20bf838cb6316d5085c7e4ed698016ed6b1",
+          "new": "361d94ecdb1cf214c647d869205bf94c53c0d6a1",
+          "reason": "Compact status presentation, prioritize learning and workflow content, preserve controls; add browser assertions without removing prior checks"
+        },
+        {
+          "path": "development/v5.6/tests/test_ui_build04_browser.py",
+          "old": "e1539af08b4fa0c2bdfadb3b2b5eac12ff78f3a9",
+          "new": "2cb1551f98d7b09648daa7fff94e2f984a79eedc",
+          "reason": "Compact status presentation, prioritize learning and workflow content, preserve controls; add browser assertions without removing prior checks"
         }
       ]
     }

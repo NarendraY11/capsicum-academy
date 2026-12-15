@@ -12,7 +12,7 @@
  function simplify(doc,host,page){if(!host||host.querySelector('.ux58-page-tools'))return false;const intro=host.querySelector('.ux56-intro');if(!intro)return false;const tools=doc.createElement('details');tools.className='ux58-page-tools';tools.open=true;const summary=doc.createElement('summary');summary.textContent='More page shortcuts / अन्य पृष्ठ लिंक';tools.append(summary);
  // Keep all original controls mounted and keyboard-reachable; move, do not copy or delete.
  const duplicates=[...intro.querySelectorAll(':scope > .ux56-homegrid')];const legacy=host.querySelector(':scope > .capUX-intro');if(legacy)duplicates.push(legacy);if(page==='home'){const onboarding=host.querySelector('.capUX-onboard');if(onboarding)duplicates.push(onboarding)}
- if(duplicates.length){for(const n of duplicates)tools.append(n);intro.append(tools)}
+ if(duplicates.length){for(const n of duplicates)tools.append(n);const after=page==='home'?host.querySelector('.cap540-next'):page==='education5'?host.querySelector('#cap517-university'):null;if(after?.after)after.after(tools);else intro.append(tools)}
  return true}
  return Object.freeze({drafts,publicTargets,anchorRegistry,simplify});
 });
