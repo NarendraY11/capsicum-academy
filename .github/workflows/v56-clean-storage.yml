@@ -1,0 +1,47 @@
+name: Build 04 clean storage synthetic acceptance
+on:
+  push:
+    branches: [v5.6-ui-build04]
+    paths:
+      - 'r4-lab/clean_storage*'
+      - 'development/v5.6/tests/test_clean_storage.py'
+      - '.github/workflows/v56-clean-storage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  clean-storage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify only additive lab files and original content unchanged
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import subprocess,json,pathlib
+          parent='15b5ddf68f06f8119fdb8b0a7880292827794efb'
+          expected={'r4-lab/clean_storage.py','r4-lab/clean_storage.html','r4-lab/clean_storage.js','development/v5.6/tests/test_clean_storage.py','development/v5.6/CLEAN-STORAGE.md','.github/workflows/v56-clean-storage.yml'}
+          lines=subprocess.check_output(['git','diff','--name-status',parent,'HEAD'],text=True).splitlines()
+          assert {l.split('\t')[1] for l in lines}==expected,lines
+          assert all(l.startswith('A\t') for l in lines),lines
+          assert json.loads(pathlib.Path('vercel.json').read_text())['git']['deploymentEnabled'] is False
+          print('Six additive lab files only. All previous source, curricula, tests, R2 and deployment block preserved.')
+          PY
+          python3 -m py_compile r4-lab/clean_storage.py development/v5.6/tests/test_clean_storage.py
+          node --check r4-lab/clean_storage.js
+      - name: Install pinned browser tooling
+        run: |
+          python3 -m venv "$RUNNER_TEMP/clean-storage-venv"
+          "$RUNNER_TEMP/clean-storage-venv/bin/python" -m pip install playwright==1.51.0
+          for attempt in 1 2 3; do
+            if "$RUNNER_TEMP/clean-storage-venv/bin/python" -m playwright install --with-deps chromium; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 5
+          done
+      - name: Run transaction, recovery and real browser acceptance in loopback-only namespace
+        run: |
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; test -z "$(ip route show default)"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/clean-storage-venv/bin/python" "$GITHUB_WORKSPACE/development/v5.6/tests/test_clean_storage.py"
