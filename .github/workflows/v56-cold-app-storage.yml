@@ -1,0 +1,52 @@
+name: Build 04 cold launch and remaining writer acceptance
+on:
+  push:
+    branches: [v5.6-ui-build04]
+    paths:
+      - 'r4-lab/cold_*'
+      - 'development/v5.6/tests/test_cold_application_storage.py'
+      - '.github/workflows/v56-cold-app-storage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cold-launch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify unchanged original application and prior acceptance
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import subprocess,json,pathlib
+          parent='7f42b373c5f5ba833fdb4773a4e478bb95cd02ab'
+          expected={'r4-lab/cold_application_storage.py','r4-lab/cold_assets_worker.js','r4-lab/cold_bridge_transform.py','development/v5.6/tests/test_cold_application_storage.py','development/v5.6/COLD-APPLICATION-STORAGE.md','.github/workflows/v56-cold-app-storage.yml'}
+          lines=subprocess.check_output(['git','diff','--name-status',parent,'HEAD'],text=True).splitlines()
+          assert {l.split('\t')[1] for l in lines}==expected and all(l.startswith('A\t') for l in lines),lines
+          assert json.loads(pathlib.Path('vercel.json').read_text())['git']['deploymentEnabled'] is False
+          assert "connect-src 'none'; worker-src 'none';" in pathlib.Path('index.html').read_text()
+          print('Existing source, curricula, scientific restrictions, R2 and prior tests byte-identical.')
+          PY
+          python3 -m py_compile r4-lab/cold_application_storage.py r4-lab/cold_bridge_transform.py development/v5.6/tests/test_cold_application_storage.py
+          node --check r4-lab/cold_assets_worker.js
+      - name: Install pinned free tools
+        run: |
+          set -eu
+          npm install --prefix "$RUNNER_TEMP/cold-tooling" --no-save --ignore-scripts --no-audit --no-fund acorn@8.14.1
+          python3 -m venv "$RUNNER_TEMP/cold-app-venv"
+          "$RUNNER_TEMP/cold-app-venv/bin/python" -m pip install playwright==1.51.0
+          for attempt in 1 2 3; do
+            if "$RUNNER_TEMP/cold-app-venv/bin/python" -m playwright install --with-deps chromium; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 5
+          done
+      - name: Run prior offline capacity acceptance unchanged
+        run: |
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; test -z "$(ip route show default)"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5" "$6"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cold-app-venv/bin/python" "$GITHUB_WORKSPACE/development/v5.6/tests/test_offline_application_storage.py" "$RUNNER_TEMP/cold-tooling/node_modules/acorn"
+      - name: Cold launch actual application and test additional writers and legacy isolation
+        run: |
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip link add capfixture0 type veth peer name capfixture1; ip addr add 192.0.2.1/30 dev capfixture0; ip addr add 192.0.2.2/30 dev capfixture1; ip link set capfixture0 up; ip link set capfixture1 up; test -z "$(ip route show default)"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5" "$6"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cold-app-venv/bin/python" "$GITHUB_WORKSPACE/development/v5.6/tests/test_cold_application_storage.py" "$RUNNER_TEMP/cold-tooling/node_modules/acorn"
