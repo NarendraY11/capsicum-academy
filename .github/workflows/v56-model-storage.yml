@@ -1,0 +1,57 @@
+name: Build 04 combined application model synthetic acceptance
+on:
+  push:
+    branches: [v5.6-ui-build04]
+    paths:
+      - 'r4-lab/model_storage.py'
+      - 'development/v5.6/tests/capture_model_fixtures.py'
+      - 'development/v5.6/tests/test_model_storage.py'
+      - '.github/workflows/v56-model-storage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  model-storage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify additive model extension and unchanged source
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import subprocess,json,pathlib
+          parent='8a12dfda062c8324f9c84e44ebab985268d1cd40'
+          expected={'r4-lab/model_storage.py','development/v5.6/tests/capture_model_fixtures.py','development/v5.6/tests/test_model_storage.py','development/v5.6/COMBINED-MODEL-STORAGE.md','.github/workflows/v56-model-storage.yml'}
+          lines=subprocess.check_output(['git','diff','--name-status',parent,'HEAD'],text=True).splitlines()
+          assert {l.split('\t')[1] for l in lines}==expected,lines
+          assert all(l.startswith('A\t') for l in lines),lines
+          assert json.loads(pathlib.Path('vercel.json').read_text())['git']['deploymentEnabled'] is False
+          print('Five additive model files only. Original engine, clean storage, app, R2, tests and curriculum preserved.')
+          PY
+          python3 -m py_compile r4-lab/model_storage.py development/v5.6/tests/capture_model_fixtures.py development/v5.6/tests/test_model_storage.py
+      - name: Prepare exact historical source and pinned free tools
+        run: |
+          set -eu
+          git worktree add --detach "$RUNNER_TEMP/model-historical" 3340c75f498ce5ea60452a9bf662ac1ddef314d1
+          cd "$RUNNER_TEMP/model-historical"
+          npm install --no-save --ignore-scripts playwright@1.51.1 axe-core@4.10.3
+          for attempt in 1 2 3; do
+            if npx playwright install --with-deps chromium; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 5
+          done
+          python3 -m venv "$RUNNER_TEMP/model-venv"
+          "$RUNNER_TEMP/model-venv/bin/python" -m pip install playwright==1.51.0
+          for attempt in 1 2 3; do
+            if "$RUNNER_TEMP/model-venv/bin/python" -m playwright install --with-deps chromium; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 5
+          done
+      - name: Capture historical synthetic test fixtures and validate/store complete documents
+        run: |
+          # Synthetic Ethernet pair is fully internal; no host interface or default route.
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip link add capfixture0 type veth peer name capfixture1; ip addr add 192.0.2.1/30 dev capfixture0; ip addr add 192.0.2.2/30 dev capfixture1; ip link set capfixture0 up; ip link set capfixture1 up; test -z "$(ip route show default)"; ip -br addr; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5" "$6"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/model-venv/bin/python" "$GITHUB_WORKSPACE/development/v5.6/tests/test_model_storage.py" "$RUNNER_TEMP/model-historical"
