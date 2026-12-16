@@ -49,6 +49,9 @@ def run():
         extract(head, root/'candidate', root/'candidate.tar')
         extract(LEGACY, root/'legacy', root/'legacy.tar')
         shutil.copyfile(REPO/'cloud/sync530.js', root/'candidate/cloud/sync530.js')
+        # Independent synthetic probe, not a modified copy of the application.
+        # Its only purpose is to exercise the unchanged worker implementation.
+        (root/'candidate/__synthetic-worker-probe.html').write_text('<!doctype html><title>Synthetic worker lifecycle probe</title>',encoding='utf-8')
         server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Handler, directory=str(root)))
         threading.Thread(target=server.serve_forever, daemon=True).start()
         origin = f'http://127.0.0.1:{server.server_port}'
@@ -112,23 +115,33 @@ def run():
                     new.evaluate('CAP530.start()')
                     check('no cloud network or API attempted',not api_attempts)
                     c.close()
-                    # Separate fresh context: offline installation must remain blocked.
+                    # Layer 1: actual application CSP must forbid both operations.
                     w = browser.new_context(service_workers='allow')
                     w.route('**/*', routes)
                     page = w.new_page()
-                    # Chromium can clear reg.installing before register() resolves.
-                    # Capture lifecycle events before registration, not a transient object.
+                    page.goto(origin+'/candidate/index.html',wait_until='domcontentloaded')
+                    url = origin+'/candidate/sw.js'
+                    policy = page.evaluate("""async u=>{const violations=[];document.addEventListener('securitypolicyviolation',e=>violations.push({directive:e.effectiveDirective,blocked:e.blockedURI,disposition:e.disposition}));let fetchRejected=false,workerRejected=false;try{await fetch(u,{cache:'no-store'})}catch{fetchRejected=true}try{await navigator.serviceWorker.register(u)}catch{workerRejected=true}await new Promise(r=>setTimeout(r,500));return {fetchRejected,workerRejected,violations,registrations:(await navigator.serviceWorker.getRegistrations()).length,controller:!!navigator.serviceWorker.controller,cache:await caches.keys()}}""",url)
+                    print('Actual application CSP diagnostic:',json.dumps(policy),flush=True)
+                    check('actual application fetch denied by enforced connect-src',policy['fetchRejected'] and any(v['directive']=='connect-src' and v['disposition']=='enforce' for v in policy['violations']))
+                    check('actual application worker denied by enforced worker-src',policy['workerRejected'] and any(v['directive']=='worker-src' and v['disposition']=='enforce' for v in policy['violations']))
+                    check('actual application no worker registration or cache',not policy['registrations'] and not policy['controller'] and not any(k.startswith('capsicum-') for k in policy['cache']))
+                    w.close()
+                    # Layer 2: separate fresh context and independent synthetic document.
+                    # Never remove, bypass or alter the application's CSP.
+                    w = browser.new_context(service_workers='allow')
+                    w.route('**/*', routes)
+                    page = w.new_page()
                     cdp = w.new_cdp_session(page)
                     versions = []
                     worker_errors = []
                     cdp.on('ServiceWorker.workerVersionUpdated', lambda e: versions.extend(e['versions']))
                     cdp.on('ServiceWorker.workerErrorReported', lambda e: worker_errors.append(e['errorMessage']))
                     cdp.send('ServiceWorker.enable')
-                    page.goto(origin+'/candidate/index.html',wait_until='domcontentloaded')
-                    url = origin+'/candidate/sw.js'
+                    page.goto(origin+'/candidate/__synthetic-worker-probe.html',wait_until='domcontentloaded')
                     expected = (root/'candidate/sw.js').read_text(encoding='utf-8')
                     check('actual pinned R2 worker script served unchanged',page.evaluate("async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error('worker HTTP '+r.status);return r.text()}",url)==expected)
-                    page.evaluate("""()=>{window.__holdControllerChanges=0;navigator.serviceWorker.addEventListener('controllerchange',()=>window.__holdControllerChanges++);window.__holdRegistration='pending';navigator.serviceWorker.register('./sw.js').then(()=>window.__holdRegistration='resolved',e=>window.__holdRegistration='rejected: '+String(e));}""")
+                    page.evaluate("""u=>{window.__holdControllerChanges=0;navigator.serviceWorker.addEventListener('controllerchange',()=>window.__holdControllerChanges++);window.__holdRegistration='pending';navigator.serviceWorker.register(u).then(()=>window.__holdRegistration='resolved',e=>window.__holdRegistration='rejected: '+String(e));}""",url)
                     # Require positive evidence of attempted installation and terminal rejection.
                     # A generic network error or absence of a controller cannot pass.
                     for _ in range(150):
