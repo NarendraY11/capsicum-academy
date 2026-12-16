@@ -1,0 +1,53 @@
+name: Build 04 asynchronous application storage acceptance
+on:
+  push:
+    branches: [v5.6-ui-build04]
+    paths:
+      - 'r4-lab/async_*'
+      - 'development/v5.6/tests/test_async_application_storage.py'
+      - '.github/workflows/v56-async-app-storage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  async-storage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify original application, prior tests and educational content unchanged
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import subprocess,json,pathlib
+          parent='d31f5ac9baf1454564dfb28687da9752bc1e3fe8'
+          expected={'r4-lab/async_application_storage.py','r4-lab/async_writer_transform.cjs','r4-lab/async_storage_bridge.js','development/v5.6/tests/test_async_application_storage.py','development/v5.6/ASYNC-APPLICATION-STORAGE.md','.github/workflows/v56-async-app-storage.yml'}
+          lines=subprocess.check_output(['git','diff','--name-status',parent,'HEAD'],text=True).splitlines()
+          assert {l.split('\t')[1] for l in lines}==expected and all(l.startswith('A\t') for l in lines),lines
+          assert json.loads(pathlib.Path('vercel.json').read_text())['git']['deploymentEnabled'] is False
+          assert "connect-src 'none'; worker-src 'none';" in pathlib.Path('index.html').read_text()
+          print('All original application, R2, educational files, storage engine and previous tests unchanged.')
+          PY
+          python3 -m py_compile r4-lab/async_application_storage.py development/v5.6/tests/test_async_application_storage.py
+          node --check r4-lab/async_writer_transform.cjs
+          node --check r4-lab/async_storage_bridge.js
+      - name: Install pinned free tools
+        run: |
+          set -eu
+          npm install --prefix "$RUNNER_TEMP/async-tooling" --no-save --ignore-scripts --no-audit --no-fund acorn@8.14.1
+          python3 -m venv "$RUNNER_TEMP/async-app-venv"
+          "$RUNNER_TEMP/async-app-venv/bin/python" -m pip install playwright==1.51.0
+          for attempt in 1 2 3; do
+            if "$RUNNER_TEMP/async-app-venv/bin/python" -m playwright install --with-deps chromium; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 5
+          done
+      - name: Retain prior actual application acceptance unchanged
+        run: |
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; test -z "$(ip route show default)"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/async-app-venv/bin/python" "$GITHUB_WORKSPACE/development/v5.6/tests/test_application_storage.py"
+      - name: Real asynchronous application acceptance and independent validation
+        run: |
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; test -z "$(ip route show default)"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5" "$6"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/async-app-venv/bin/python" "$GITHUB_WORKSPACE/development/v5.6/tests/test_async_application_storage.py" "$RUNNER_TEMP/async-tooling/node_modules/acorn"
