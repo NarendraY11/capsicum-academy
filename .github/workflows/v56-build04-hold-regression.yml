@@ -37,6 +37,12 @@ jobs:
             sleep 1
           done
           curl --fail --silent http://127.0.0.1:8080/ >/dev/null || exit 1
+          # Fail closed if Chromium still considers the fixture offline.
+          node - <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{const b=await chromium.launch({headless:true,args:['--no-sandbox']});try{const p=await b.newPage();await p.goto('http://127.0.0.1:8080/');const online=await p.evaluate(()=>navigator.onLine);console.log('Isolated Chromium navigator.onLine:',online);if(!online)throw Error('Synthetic online link unavailable');}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          if [ "$?" -ne 0 ]; then exit 1; fi
           failed=0
           run() {
             printf '\nHISTORICAL TEST %s\n' "$*"
@@ -50,8 +56,10 @@ jobs:
           run timeout 180s node cloud/test530-auto-browser.cjs
           exit "$failed"
           SH
-          # Fresh network namespace: loopback only, no cloud or external egress.
-          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; exec runuser -u "$1" -- env HOME="$2" PATH="$3" bash "$4" "$5"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-historical-tests.sh" "$RUNNER_TEMP/cap-historical"
+          # Both veth endpoints exist ONLY inside this new namespace.
+          # Chromium sees an up Ethernet link, but no interface connects to the host.
+          # No default route and no external egress; retain all mocked network tests.
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip link add capfixture0 type veth peer name capfixture1; ip addr add 192.0.2.1/30 dev capfixture0; ip addr add 192.0.2.2/30 dev capfixture1; ip link set capfixture0 up; ip link set capfixture1 up; test -z "$(ip route show default)"; ip -br addr; exec runuser -u "$1" -- env HOME="$2" PATH="$3" bash "$4" "$5"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-historical-tests.sh" "$RUNNER_TEMP/cap-historical"
   candidate-hold:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -67,7 +75,7 @@ jobs:
           for f in v5/test-pages.cjs ops38/test-browser.cjs cloud/test530-browser.cjs cloud/test530-auto-browser.cjs development/v5.6/tests/test_ui_build04_browser.py development/v5.6/tests/test_browser_r5.py v5/r2-safety.js sw.js cloud/config530.js; do
             test "$(git hash-object "$f")" = "$(git rev-parse dda07fe3a2275c9cd3cfcfb69a8dce9712eb3866:"$f")"
           done
-          test "$(git hash-object development/v5.6/tests/test_same_origin_hold.py)" = 42ec3d842295360d15729134abffc92276085ab9
+          test "$(git hash-object development/v5.6/tests/test_same_origin_hold.py)" = daf3b853ede8102cfeb2f76bda128d9b4fcd7e48
           test "$(git hash-object cloud/sync530.js)" = e734a48e7013495e49b8cc8ddf1af9f3a114eea5
           python3 - <<'PY'
           import json, pathlib, subprocess, csv
@@ -81,7 +89,12 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/cap-hold-venv"
           "$RUNNER_TEMP/cap-hold-venv/bin/python" -m pip install playwright==1.51.0
-          "$RUNNER_TEMP/cap-hold-venv/bin/python" -m playwright install --with-deps chromium
+          for attempt in 1 2 3; do
+            if "$RUNNER_TEMP/cap-hold-venv/bin/python" -m playwright install --with-deps chromium; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            echo "Transient browser dependency installation failure: attempt $attempt; retrying unchanged pinned setup"
+            sleep 5
+          done
       - name: Same-origin HOLD acceptance from the existing package
         run: |
           sudo unshare --net -- bash -c 'set -eu; ip link set lo up; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-hold-venv/bin/python" "$GITHUB_WORKSPACE/development/v5.6/tests/test_same_origin_hold.py"

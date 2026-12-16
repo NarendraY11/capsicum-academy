@@ -48,7 +48,12 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/capsicum-playwright"
           "$RUNNER_TEMP/capsicum-playwright/bin/python" -m pip install playwright==1.51.0
-          "$RUNNER_TEMP/capsicum-playwright/bin/python" -m playwright install --with-deps chromium
+          for attempt in 1 2 3; do
+            if "$RUNNER_TEMP/capsicum-playwright/bin/python" -m playwright install --with-deps chromium; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            echo "Transient browser dependency installation failure: attempt $attempt; retrying unchanged pinned setup"
+            sleep 5
+          done
       - name: Prepare synthetic-only isolated runner directories
         id: prepare
         run: |

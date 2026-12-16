@@ -115,10 +115,36 @@ def run():
                     # Separate fresh context: offline installation must remain blocked.
                     w = browser.new_context(service_workers='allow')
                     w.route('**/*', routes)
-                    page = w.new_page();page.goto(origin+'/candidate/index.html',wait_until='domcontentloaded')
-                    worker = page.evaluate("""async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js');const w=reg.installing||reg.waiting||reg.active;if(w&&w.state!=='redundant'&&w.state!=='activated')await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Worker state unresolved')),10000);w.addEventListener('statechange',()=>{if(['redundant','activated'].includes(w.state)){clearTimeout(t);resolve()}});if(['redundant','activated'].includes(w.state)){clearTimeout(t);resolve()}});return {active:!!reg.active,controller:!!navigator.serviceWorker.controller,cache:await caches.keys(),state:w?.state||null}}catch(e){return {error:String(e),active:false,controller:!!navigator.serviceWorker.controller,cache:await caches.keys()}}}""")
-                    check('R2 worker not activated',not worker['active'] and not worker['controller'] and worker.get('state')=='redundant')
+                    page = w.new_page()
+                    # Chromium can clear reg.installing before register() resolves.
+                    # Capture lifecycle events before registration, not a transient object.
+                    cdp = w.new_cdp_session(page)
+                    versions = []
+                    worker_errors = []
+                    cdp.on('ServiceWorker.workerVersionUpdated', lambda e: versions.extend(e['versions']))
+                    cdp.on('ServiceWorker.workerErrorReported', lambda e: worker_errors.append(e['errorMessage']))
+                    cdp.send('ServiceWorker.enable')
+                    page.goto(origin+'/candidate/index.html',wait_until='domcontentloaded')
+                    url = origin+'/candidate/sw.js'
+                    expected = (root/'candidate/sw.js').read_text(encoding='utf-8')
+                    check('actual pinned R2 worker script served unchanged',page.evaluate("async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error('worker HTTP '+r.status);return r.text()}",url)==expected)
+                    page.evaluate("""()=>{window.__holdControllerChanges=0;navigator.serviceWorker.addEventListener('controllerchange',()=>window.__holdControllerChanges++);window.__holdRegistration='pending';navigator.serviceWorker.register('./sw.js').then(()=>window.__holdRegistration='resolved',e=>window.__holdRegistration='rejected: '+String(e));}""")
+                    # Require positive evidence of attempted installation and terminal rejection.
+                    # A generic network error or absence of a controller cannot pass.
+                    for _ in range(150):
+                        states = [v.get('status') for v in versions if v.get('scriptURL')==url]
+                        if 'redundant' in states and ('installing' in states or any('R2 HOLD' in str(e) for e in worker_errors)):
+                            break
+                        page.wait_for_timeout(100)
+                    worker = page.evaluate("""async()=>{const regs=await navigator.serviceWorker.getRegistrations();return {registration:window.__holdRegistration,active:regs.some(r=>!!r.active),waiting:regs.some(r=>!!r.waiting),controller:!!navigator.serviceWorker.controller,controllerChanges:window.__holdControllerChanges,cache:await caches.keys()}}""")
+                    states = [v.get('status') for v in versions if v.get('scriptURL')==url]
+                    print('R2 worker lifecycle diagnostic:',json.dumps({'states':states,'errors':worker_errors,'observation':worker}),flush=True)
+                    check('R2 worker actually attempted installation','installing' in states or any('R2 HOLD' in str(e) for e in worker_errors))
+                    check('R2 worker became redundant','redundant' in states)
+                    check('R2 worker never activated',not worker['active'] and not worker['waiting'] and not worker['controller'] and worker['controllerChanges']==0 and not any(s in ('installed','activating','activated') for s in states))
                     check('no release cache created',not any(k.startswith('capsicum-') for k in worker['cache']))
+                    check('no cloud network or API attempted including worker phase',not api_attempts)
+                    cdp.detach()
                     w.close()
                 finally:
                     browser.close()
