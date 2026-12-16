@@ -20,6 +20,8 @@ async function publicSmoke(){
  console.log(JSON.stringify({hostedProviderFlags:{email:s.data.external?.email===true,google:s.data.external?.google===true,disableSignup:s.data.disable_signup===true}}));
  const anon=await req(head+'?select=revision&limit=0');
  check('actual hosted REST denies anonymous access',[401,403].includes(anon.status));
+ const deletion=await req('/rest/v1/cap_public_deletion_requests?select=requested_at&limit=0');
+ check('actual hosted REST denies anonymous deletion-request access',[401,403].includes(deletion.status));
  const bad=await req('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:'synthetic-invalid-token-not-a-session'}});
  check('actual hosted Auth refuses invalid refresh token',[400,401,403].includes(bad.status));
 }

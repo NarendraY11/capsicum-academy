@@ -37,6 +37,7 @@ const config=fs.readFileSync(path.join(root,'cloud/config530.js'),'utf8');
 const key=config.match(/publishableKey:"(sb_publishable_[A-Za-z0-9_-]+)"/)?.[1];assert.ok(key,'Dedicated public key missing');
 fs.writeFileSync(path.join(out,'online/config.js'),'window.CAP_PUBLIC_CONFIG=Object.freeze('+JSON.stringify({url:'https://ybvahrmdkyhofytiwtvn.supabase.co',key})+');window.CAP530_CONFIG=Object.freeze({enabled:false,automatic:false});window.CAP530=Object.freeze({changed:()=>{},mount:el=>{const p=document.createElement("p");p.textContent="Use the online account controls above. Legacy restore and offline synchronization are disabled.";el.prepend(p)}});');
 fs.copyFileSync(path.join(root,'launch/online-storage.js'),path.join(out,'online/storage.js'));
+fs.copyFileSync(path.join(root,'launch/privacy.html'),path.join(out,'online/privacy.html'));
 assert.ok(!fs.existsSync(path.join(out,'sw.js'))&&!fs.existsSync(path.join(out,'cloud'))&&!fs.existsSync(path.join(out,'archive')));
 for(const p of ['v5/validation550.js','v5/genetics5514.js','textbook/part-1.js','textbook/part-2.js','textbook/part-3.js'])assert.deepEqual(fs.readFileSync(path.join(out,p)),fs.readFileSync(path.join(root,p)));
 const acorn=require('acorn');for(const m of fs.readFileSync(path.join(out,'index.html'),'utf8').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!m[1].includes('src='))acorn.parse(m[2],{ecmaVersion:'latest'});

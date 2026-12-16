@@ -25,6 +25,28 @@ async function data(method='GET',body=null,baseRevision=null){
  const row=rows[0];if(row.user_id!==id||!Number.isSafeInteger(row.revision)||row.revision<1||typeof row.request_id!=='string')throw Error('Unexpected record identity');
  CAP5_VALIDATE_BACKUP(row.payload);return {row};
 }
+async function deletionRequest(create=false){
+ if(!navigator.onLine)throw Error('Connect to check or submit a deletion request');
+ if(!account)throw Error('Sign in first');
+ const id=account.id,t=await token();if(account?.id!==id)throw Error('Account changed');
+ const url=new URL(cfg.url+'/rest/v1/cap_public_deletion_requests');
+ url.searchParams.set('select','user_id,requested_at');
+ if(!create)url.searchParams.set('user_id','eq.'+id);
+ const r=await fetch(url,{method:create?'POST':'GET',headers:{apikey:cfg.key,Authorization:'Bearer '+t,'Content-Type':'application/json',Prefer:'return=representation'},...(create?{body:JSON.stringify({user_id:id})}:{}),cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)});
+ if(create&&r.status===409)return deletionRequest(false);
+ if(!r.ok)throw Error('Deletion request not confirmed; retry or check status');
+ const rows=await r.json();if(!Array.isArray(rows)||rows.length>1||rows.some(x=>x.user_id!==id||!Number.isFinite(Date.parse(x.requested_at))))throw Error('Unexpected deletion request response');
+ return rows[0]||null;
+}
+async function showDeletion(create=false){
+ const existing=await deletionRequest(false);
+ if(existing){say('Account deletion requested · '+new Date(existing.requested_at).toLocaleString()+'. Pending administrator review; account not deleted.');return true}
+ if(!create){say('No account deletion request on record.');return true}
+ if(!confirm('Request deletion of your account and its saved online data? Export your records first. This submits a request for administrator review; it does not delete the account immediately.'))return false;
+ await deletionRequest(true);const verified=await deletionRequest(false);
+ if(!verified)throw Error('Request not confirmed. Check status or retry.');
+ say('Account deletion requested · pending administrator review; account not deleted.');return true
+}
 async function readHead(){const {row}=await data();return row||{user_id:account.id,revision:0,request_id:null,payload:fresh()}}
 function adopt(h){current=h;state=clone(h.payload.legacyState);dirty=false;legacyUnsaved=false;review=false;go('home')}
 function payload(rows=current.payload.structuredRecords.records){const p={format:'capsicum-backup-v5',legacyState:clone(state),structuredRecords:{version:1,records:clone(rows)}};CAP5_VALIDATE_BACKUP(p);if(bytes(p)>900000)throw Error('Record exceeds 900 KB; export a private copy');return p}
@@ -73,6 +95,9 @@ async function start(){
  button(box,'Retry unconfirmed save',retry,true);
  button(box,'Reload online record',async()=>{if((dirty||pending||review)&&!confirm('Discard local unsaved changes?'))return false;const h=await readHead();pending=null;adopt(h);say('Online record loaded.')},true);
  button(box,'Export private draft',()=>{download('capsicum-private-draft.json',JSON.stringify({format:'capsicum-online-draft',restorable:false,document:pending?.payload||payload()},null,2),'application/json');say('Private draft export requested; not an online commit.')},true);
+ button(box,'Request account deletion',()=>showDeletion(true),true);
+ button(box,'Check deletion request status',()=>showDeletion(false),true);
+ const privacy=document.createElement('a');privacy.href='./online/privacy.html';privacy.textContent='Privacy and account data';privacy.target='_blank';privacy.rel='noopener noreferrer';box.append(privacy);
  button(box,'Sign out',signout,true);
  document.body.prepend(box);window.CAP5_ROWS=async()=>adapter.rows();window.CAP5_ADD_ROW=async r=>structured('add',r);window.CAP5_SNAPSHOT=async()=>adapter.snapshot();
  window.cap5Export=async()=>exclusive(async()=>{if(!account)throw Error('Sign in first');const h=await readHead();download('capsicum-online-backup.json',JSON.stringify(h.payload,null,2),'application/json');say('Online backup export requested.')});

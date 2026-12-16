@@ -5,7 +5,7 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUT=ROOT/'dist-online'
 A='11111111-1111-4111-8111-111111111111'
 B='22222222-2222-4222-8222-222222222222'
-heads={}; checks=[]
+heads={}; deletion_requests={}; checks=[]
 def check(name,value):
     assert value,name
     checks.append(name);print('PASS '+name,flush=True)
@@ -27,6 +27,17 @@ def ctx(browser,owner):
             elif p['action']=='signup':send(200,{'ok':True})
             elif p['action']=='logout':r.fulfill(status=204)
             else:send(400,{'error':'Unsupported fixture'})
+        elif url.startswith('https://ybvahrmdkyhofytiwtvn.supabase.co/rest/v1/cap_public_deletion_requests'):
+            if req.method=='OPTIONS':
+                r.fulfill(status=204,headers={'access-control-allow-origin':origin,'access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'authorization,apikey,content-type,prefer'});return
+            if req.headers.get('authorization')!='Bearer synthetic-'+owner:send(403,{'error':'wrong token'});return
+            if req.method=='GET':send(200,[deletion_requests[owner]] if owner in deletion_requests else [])
+            elif req.method=='POST':
+                if req.post_data_json!={'user_id':owner}:send(403,{})
+                elif owner in deletion_requests:send(409,{})
+                else:
+                    deletion_requests[owner]={'user_id':owner,'requested_at':'2026-12-16T12:00:00Z'};send(201,[deletion_requests[owner]])
+            else:send(405,{})
         elif url.startswith('https://ybvahrmdkyhofytiwtvn.supabase.co/rest/v1/cap_public_head'):
             if req.method=='OPTIONS':
                 r.fulfill(status=204,headers={'access-control-allow-origin':origin,'access-control-allow-methods':'GET,POST,PATCH,OPTIONS','access-control-allow-headers':'authorization,apikey,content-type,prefer'});return
@@ -95,6 +106,23 @@ try:
       check('transport failure while online does not mutate server',heads[A]['revision']==3)
       p.get_by_role('button',name='Retry unconfirmed save',exact=True).click();p.locator('#onlineStatus').filter(has_text='Saved online · revision 4').wait_for()
       check('transport retry commits exactly once',heads[A]['revision']==4)
+      p.get_by_role('button',name='Check deletion request status',exact=True).click()
+      p.locator('#onlineStatus').filter(has_text='No account deletion request').wait_for()
+      p.get_by_role('button',name='Request account deletion',exact=True).click()
+      p.locator('#onlineStatus').filter(has_text='pending administrator review').wait_for()
+      check('account deletion request submitted, no immediate deletion',A in deletion_requests and heads[A]['revision']==4)
+      p.get_by_role('button',name='Request account deletion',exact=True).click()
+      p.locator('#onlineStatus').filter(has_text='Pending administrator review').wait_for()
+      check('duplicate deletion request remains single row',len(deletion_requests)==1)
+      q.get_by_role('button',name='Check deletion request status',exact=True).click()
+      q.locator('#onlineStatus').filter(has_text='No account deletion request').wait_for()
+      check('second account cannot see first request',B not in deletion_requests)
+      with p.expect_download() as dl:
+          p.evaluate('cap5Export()')
+      exported=json.loads(pathlib.Path(dl.value.path()).read_text())
+      check('private account export contains committed own records',exported==heads[A]['payload'])
+      privacy=p.get_by_role('link',name='Privacy and account data',exact=True)
+      check('privacy notice accessible from account UI',privacy.count()==1 and p.request.get(origin+'/online/privacy.html').ok)
       check('science restrictions unchanged',p.evaluate("CAP5494_LABELS.rows.filter(r=>r.operational.approved).length===0&&CAP5495_MATRIX.every(r=>r.intervalDays===null)&&CAP5514.cultivar==='HOLD'"))
     finally:c.close();d.close();b.close()
 finally:server.shutdown();server.server_close();t.join()
