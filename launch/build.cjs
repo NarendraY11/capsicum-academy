@@ -14,6 +14,8 @@ function one(s,a,b){assert.equal(s.split(a).length,2,'Pinned launch anchor chang
 cp.execFileSync(process.execPath,[path.join(root,'r4-lab/async_writer_transform.cjs'),out,require.resolve('acorn')],{stdio:'inherit'});
 edit('index.html',s=>{
  s=one(s,'<link rel="manifest" href="manifest.webmanifest">','');
+ s=one(s,'Self-paced · Local-first','Self-paced · Online');
+ s=one(s,'id="saveStatus">R2 safety hold — drafts only','id="saveStatus">Sign in to save online');
  s=one(s,"connect-src 'none'; worker-src 'none';","connect-src 'self' https://ybvahrmdkyhofytiwtvn.supabase.co; worker-src 'none';");
  const a=s.indexOf("let state,legacyStoredRaw,legacyReadOK=false,legacyUnsaved=false;"),b=s.indexOf("let page='home'",a);
  assert.ok(a>=0&&b>a);

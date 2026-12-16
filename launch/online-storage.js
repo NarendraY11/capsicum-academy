@@ -3,7 +3,7 @@
 'use strict';
 const cfg=window.CAP_PUBLIC_CONFIG, baseState=JSON.parse(JSON.stringify(base));
 if(!cfg||cfg.url!=='https://ybvahrmdkyhofytiwtvn.supabase.co')throw Error('Dedicated project required');
-let account=null,current=null,pending=null,busy=false,review=false,dirty=false,notice,box,fields,initializing=true;
+let account=null,current=null,pending=null,busy=false,review=false,dirty=false,notice,box,fields,accountIcon,initializing=true;
 const clone=x=>JSON.parse(JSON.stringify(x)),stable=x=>JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
 const fresh=()=>({format:'capsicum-backup-v5',legacyState:clone(baseState),structuredRecords:{version:1,records:[]}});
 const bytes=x=>new TextEncoder().encode(JSON.stringify(x)).length;
@@ -50,7 +50,7 @@ async function showDeletion(create=false){
 async function readHead(){const {row}=await data();return row||{user_id:account.id,revision:0,request_id:null,payload:fresh()}}
 function adopt(h){current=h;state=clone(h.payload.legacyState);dirty=false;legacyUnsaved=false;review=false;go('home')}
 function payload(rows=current.payload.structuredRecords.records){const p={format:'capsicum-backup-v5',legacyState:clone(state),structuredRecords:{version:1,records:clone(rows)}};CAP5_VALIDATE_BACKUP(p);if(bytes(p)>900000)throw Error('Record exceeds 900 KB; export a private copy');return p}
-function paint(){if(!box)return;fields.hidden=!!account;for(const b of box.querySelectorAll('[data-account]'))b.hidden=!account;for(const b of box.querySelectorAll('button'))b.disabled=busy||initializing}
+function paint(){if(!box)return;fields.hidden=!!account;for(const b of box.querySelectorAll('[data-account]'))b.hidden=!account;for(const b of box.querySelectorAll('button'))b.disabled=busy||initializing;accountIcon.disabled=busy||initializing;accountIcon.dataset.signedIn=String(!!account);accountIcon.setAttribute('aria-label',account?'Account settings':'Sign in or sign up');accountIcon.title=account?'Account settings':'Sign in or sign up'}
 async function exclusive(fn){if(busy||initializing)return false;busy=true;paint();const sh=document.querySelector('.shell');if(sh)sh.inert=true;try{return await fn()}catch(e){say(e.message||'Request failed');return false}finally{busy=false;if(sh)sh.inert=false;paint()}}
 async function retry(){
  if(!pending||!account)return false;const q=pending;if(q.user_id!==account.id)throw Error('Pending request belongs to another account');
@@ -81,15 +81,21 @@ async function signed(j){setSession(j);try{adopt(await readHead());say('Signed i
 async function signout(){if((dirty||pending||review)&&!confirm('Discard unsaved changes in this tab? Export first if needed.'))return false;try{await auth('logout',{access_token:account?.token})}catch(e){say('Sign-out not confirmed. Reconnect and retry. '+e.message);return false}clear();say('Signed out.')}
 async function start(){
  await window.CAP521_READY;
- box=document.createElement('section');box.setAttribute('aria-label','Academy online account');box.style.cssText='padding:12px;margin:8px;border:1px solid #829589;border-radius:8px';
- const title=document.createElement('h2');title.textContent='Capsicum Academy account';box.append(title);
+ box=document.createElement('dialog');box.id='academyAccountDialog';box.setAttribute('aria-labelledby','academyAccountTitle');
+ const style=document.createElement('style');style.textContent='.top #saveStatus{white-space:normal;overflow-wrap:anywhere}#academyAccountButton{display:inline-grid;place-items:center;width:42px;height:42px;padding:0;flex:0 0 42px;border-radius:50%;border:1px solid var(--line,#dce5dc);background:var(--surface,#fff);color:var(--text,#17352c)}#academyAccountButton[data-signed-in="true"]{color:var(--accent,#216348);border-color:var(--accent,#216348)}#academyAccountDialog{width:min(420px,calc(100% - 24px));max-height:85dvh;overflow:auto;border:1px solid var(--line,#dce5dc);border-radius:18px;background:var(--surface,#fff);color:var(--text,#17352c);padding:20px;margin:auto;box-shadow:0 20px 70px #0003}#academyAccountDialog::backdrop{background:#0006}#academyAccountDialog .account-head{display:flex;align-items:center;justify-content:space-between;gap:8px}#academyAccountDialog .account-head h2{font-size:20px;margin:0}#academyAccountDialog .account-close{padding:7px 12px;background:transparent;color:inherit;border:1px solid var(--line,#dce5dc)}#academyAccountDialog label{display:block;margin:12px 0}#academyAccountDialog input{display:block;width:100%;padding:10px;margin-top:4px;border:1px solid var(--line,#dce5dc);border-radius:9px;color:inherit;background:var(--bg,#f4f6f1)}#academyAccountDialog button:not(.account-close){display:block;width:100%;margin:7px 0}#academyAccountDialog a{display:block;margin:12px 0}#academyAccountDialog [hidden]{display:none!important}#academyAccountDialog #onlineStatus{font-size:13px;margin:12px 0;overflow-wrap:anywhere}';document.head.append(style);
+ accountIcon=document.createElement('button');accountIcon.id='academyAccountButton';accountIcon.type='button';accountIcon.setAttribute('aria-haspopup','dialog');accountIcon.setAttribute('aria-controls',box.id);accountIcon.setAttribute('aria-expanded','false');accountIcon.innerHTML='<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20v-1.5a7.5 7.5 0 0 1 15 0V20"/></svg>';
+ accountIcon.onclick=()=>{if(!box.open&&!busy&&!initializing){box.showModal();accountIcon.setAttribute('aria-expanded','true')}};
+ const top=document.querySelector('.top');if(!top)throw Error('Account header unavailable');top.append(accountIcon);
+ const head=document.createElement('div');head.className='account-head';const title=document.createElement('h2');title.id='academyAccountTitle';title.textContent='Your account';head.append(title);
+ const close=document.createElement('button');close.type='button';close.className='account-close';close.setAttribute('aria-label','Close account');close.textContent='×';close.onclick=()=>{if(!busy)box.close()};head.append(close);box.append(head);
+ box.addEventListener('cancel',e=>{if(busy||initializing)e.preventDefault()});box.addEventListener('close',()=>{accountIcon.setAttribute('aria-expanded','false');if(!accountIcon.disabled)accountIcon.focus()});
  notice=document.createElement('p');notice.id='onlineStatus';notice.setAttribute('role','status');box.append(notice);fields=document.createElement('div');box.append(fields);
- const email=input(fields,'Email','email','email'),password=input(fields,'Password','password','current-password');
+ const email=input(fields,'Email','email','email'),password=input(fields,'Password','password','current-password');email.maxLength=254;password.maxLength=1024;
+ const hint=document.createElement('p');hint.className='muted';hint.textContent='New here? Create an account with at least 12 password characters, then confirm your email.';fields.append(hint);
  button(fields,'Sign in',async()=>{const p=password.value;password.value='';await signed(await auth('login',{email:email.value.trim(),password:p}))});
  button(fields,'Create account',async()=>{const p=password.value;password.value='';await auth('signup',{email:email.value.trim(),password:p});say('Check your email to confirm your registration.')});
  button(fields,'Forgot password',async()=>{await auth('recovery',{email:email.value.trim()});say('If the account exists, check your email for recovery.')});
  const url=new URL(location.href),code=url.searchParams.get('code'),recovery=url.searchParams.get('recovery')==='1',oauth=url.searchParams.get('oauth')==='google';
- button(fields,'Continue with Google',async()=>{const j=await auth('google');const u=new URL(j.url);if(u.origin!==cfg.url||u.pathname!=='/auth/v1/authorize'||u.searchParams.get('provider')!=='google')throw Error('Unexpected sign-in destination');location.assign(u.href)});
  if(code&&recovery)button(fields,'Set new password',async()=>{const p=password.value;password.value='';await auth('reset',{code,password:p});url.searchParams.delete('code');url.searchParams.delete('recovery');history.replaceState(null,'',url);say('Password updated. Sign in.')});
  button(box,'Save changes online',()=>saveInside(payload()),true);
  button(box,'Retry unconfirmed save',retry,true);
@@ -99,12 +105,12 @@ async function start(){
  button(box,'Check deletion request status',()=>showDeletion(false),true);
  const privacy=document.createElement('a');privacy.href='./online/privacy.html';privacy.textContent='Privacy and account data';privacy.target='_blank';privacy.rel='noopener noreferrer';box.append(privacy);
  button(box,'Sign out',signout,true);
- document.body.prepend(box);window.CAP5_ROWS=async()=>adapter.rows();window.CAP5_ADD_ROW=async r=>structured('add',r);window.CAP5_SNAPSHOT=async()=>adapter.snapshot();
+ document.body.append(box);window.CAP5_ROWS=async()=>adapter.rows();window.CAP5_ADD_ROW=async r=>structured('add',r);window.CAP5_SNAPSHOT=async()=>adapter.snapshot();
  window.cap5Export=async()=>exclusive(async()=>{if(!account)throw Error('Sign in first');const h=await readHead();download('capsicum-online-backup.json',JSON.stringify(h.payload,null,2),'application/json');say('Online backup export requested.')});
  window.addEventListener('offline',()=>{if(account)say('No internet connection. Changes are not saved online. Keep this tab open.')});
  window.addEventListener('beforeunload',e=>{if(dirty||pending||busy||legacyUnsaved){e.preventDefault();e.returnValue=''}});
- try{if(code&&!recovery){await signed(await auth(oauth?'google-confirm':'confirm',{code}));url.searchParams.delete('code');url.searchParams.delete('oauth');history.replaceState(null,'',url)}else if(!recovery){await signed(await auth('refresh'))}}catch(e){say(e.status===401?'Browse learning content or sign in to save.':e.message)}
- finally{initializing=false;paint()}
+ try{if(oauth){say('Google sign-in is not available. Please use email and password.')}else if(code&&!recovery){await signed(await auth('confirm',{code}));url.searchParams.delete('code');history.replaceState(null,'',url)}else if(!recovery){await signed(await auth('refresh'))}}catch(e){say(e.status===401?'Browse learning content or sign in to save.':e.message)}
+ finally{initializing=false;paint();if(code||oauth){box.showModal();accountIcon.setAttribute('aria-expanded','true')}}
 }
 start().catch(e=>{initializing=false;clear();say('Online initialization failed: '+e.message)});
 })();

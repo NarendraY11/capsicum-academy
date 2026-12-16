@@ -15,7 +15,7 @@ server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Static,
 t=threading.Thread(target=server.serve_forever,daemon=True);t.start()
 origin='http://127.0.0.1:'+str(server.server_port)
 def ctx(browser,owner):
-    c=browser.new_context(service_workers='block')
+    c=browser.new_context(service_workers='block',viewport={'width':390,'height':844})
     def route(r):
         req=r.request;url=req.url
         def send(status,data):
@@ -24,7 +24,7 @@ def ctx(browser,owner):
             p=req.post_data_json
             if p['action']=='refresh':send(401,{'error':'Sign in required'})
             elif p['action']=='login':send(200,{'user':{'id':owner,'is_anonymous':False},'access_token':'synthetic-'+owner,'expires_in':3600})
-            elif p['action']=='signup':send(200,{'ok':True})
+            elif p['action'] in ('signup','recovery','reset'):send(200,{'ok':True})
             elif p['action']=='logout':r.fulfill(status=204)
             else:send(400,{'error':'Unsupported fixture'})
         elif url.startswith('https://ybvahrmdkyhofytiwtvn.supabase.co/rest/v1/cap_public_deletion_requests'):
@@ -60,16 +60,23 @@ def ctx(browser,owner):
     c.route('**/*',route);return c
 def open_page(c):
     p=c.new_page();p.on('dialog',lambda d:d.accept());p.goto(origin+'/?view=farm5',wait_until='domcontentloaded')
-    p.locator('#onlineStatus').wait_for()
+    p.locator('#onlineStatus').wait_for(state='attached')
     assert p.evaluate('navigator.onLine'), 'Synthetic network namespace must expose an online interface before disconnect test'
-    p.locator('#onlineStatus').filter(has_text='Browse learning content or sign in').wait_for()
+    p.locator('#onlineStatus').filter(has_text='Browse learning content or sign in').wait_for(state='attached')
+    p.get_by_role('button',name='Sign in or sign up',exact=True).wait_for()
     return p
+def account_panel(p):
+    if not p.locator('#academyAccountDialog').is_visible():
+        p.locator('#academyAccountButton').click()
+    p.locator('#academyAccountDialog').wait_for()
 def login(p):
+    account_panel(p)
     p.get_by_label('Email',exact=True).fill('synthetic@example.invalid');p.get_by_label('Password',exact=True).fill('synthetic-test-password')
     p.get_by_role('button',name='Sign in',exact=True).click()
     p.locator('#onlineStatus').filter(has_text='online storage ready').wait_for()
     assert p.evaluate('CAP_SYNTH_STORAGE.ready')
 def note(p,value):
+    account_panel(p)
     p.evaluate("v=>{state.notes['synthetic-online']=v}",value)
     p.get_by_role('button',name='Save changes online',exact=True).click()
 try:
@@ -80,7 +87,19 @@ try:
       # A planted old browser record must never become part of the new online state.
       c.add_init_script("localStorage.setItem('capsicum-academy-v1',JSON.stringify({notes:{legacy:'OLD TEST'}}))")
       p=open_page(c);q=open_page(d);check('guest does not read old record',p.evaluate("!state.notes.legacy&&!CAP_SYNTH_STORAGE.ready"))
+      check('guest account panel hidden and compact icon accessible',not p.locator('#academyAccountDialog').is_visible() and p.locator('#academyAccountButton').bounding_box()['width']<=48)
+      account_panel(p)
+      check('email-only account panel exposes registration and login, no Google',p.get_by_role('button',name='Sign in',exact=True).is_visible() and p.get_by_role('button',name='Create account',exact=True).is_visible() and p.get_by_role('button',name='Continue with Google',exact=True).count()==0)
+      p.get_by_label('Email',exact=True).fill('synthetic@example.invalid');p.get_by_label('Password',exact=True).fill('synthetic-test-password')
+      p.get_by_role('button',name='Create account',exact=True).click();p.locator('#onlineStatus').filter(has_text='Check your email to confirm').wait_for()
+      check('registration UI reports verification required, not signed in',not p.evaluate('CAP_SYNTH_STORAGE.ready'))
+      p.get_by_role('button',name='Forgot password',exact=True).click();p.locator('#onlineStatus').filter(has_text='check your email for recovery').wait_for()
+      check('email recovery request reports email instructions',not p.evaluate('CAP_SYNTH_STORAGE.ready'))
+      p.keyboard.press('Escape');p.locator('#academyAccountDialog').wait_for(state='hidden')
+      p.wait_for_function("document.activeElement.id==='academyAccountButton'")
+      check('account dialog keyboard dismissal restores header focus',p.evaluate("document.activeElement.id==='academyAccountButton'"))
       login(p);login(q)
+      check('signed-in header icon opens account settings',p.locator('#academyAccountButton').get_attribute('aria-label')=='Account settings')
       check('fresh authenticated accounts have empty records',p.evaluate("!state.notes.legacy") and q.evaluate("!state.notes.legacy") and not heads)
       stale=open_page(c);login(stale)
       note(p,'SYNTHETIC A हिन्दी');p.locator('#onlineStatus').filter(has_text='Saved online · revision 1').wait_for()
@@ -92,8 +111,10 @@ try:
       p.get_by_role('button',name='Sign out',exact=True).click();p.locator('#onlineStatus').filter(has_text='Signed out').wait_for()
       check('logout clears user data from application memory',p.evaluate("!state.notes['synthetic-online']&&!CAP_SYNTH_STORAGE.ready"))
       login(p);check('same account restores online data on sign-in',p.evaluate("state.notes['synthetic-online']")=='SYNTHETIC A हिन्दी')
+      p.get_by_role('button',name='Close account',exact=True).click();p.locator('#academyAccountDialog').wait_for(state='hidden')
       p.evaluate("go('farm5')");p.locator('#v5area').fill('4000');p.locator('#v5target').fill('40');p.locator('#v5recovery').fill('90');p.locator('#v5marketable').check()
-      p.get_by_role('button',name='Save profile and apply to DPR').click();p.locator('#onlineStatus').filter(has_text='Saved online · revision 2').wait_for()
+      p.get_by_role('button',name='Save profile and apply to DPR').click();p.locator('#onlineStatus').filter(has_text='Saved online · revision 2').wait_for(state='attached')
+      account_panel(p)
       check('actual farm profile writer uses online authority',heads[A]['payload']['legacyState']['v3']['dpr']['area']==4000)
       c.set_offline(True);p.wait_for_function('!navigator.onLine');note(p,'SYNTHETIC disconnected');p.locator('#onlineStatus').filter(has_text='not confirmed').wait_for()
       check('disconnected save does not claim success',heads[A]['revision']==2)
