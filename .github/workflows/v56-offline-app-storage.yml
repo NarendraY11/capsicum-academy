@@ -1,0 +1,52 @@
+name: Build 04 bounded capacity and offline application acceptance
+on:
+  push:
+    branches: [v5.6-ui-build04]
+    paths:
+      - 'r4-lab/offline_*'
+      - 'development/v5.6/tests/test_offline_application_storage.py'
+      - '.github/workflows/v56-offline-app-storage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-storage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify unchanged original application and all prior tests
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import subprocess,json,pathlib
+          parent='2aa8624081bab32ff0013615d5ecfe023cf55aca'
+          expected={'r4-lab/offline_application_storage.py','r4-lab/offline_storage_bridge.js','development/v5.6/tests/test_offline_application_storage.py','development/v5.6/OFFLINE-APPLICATION-STORAGE.md','.github/workflows/v56-offline-app-storage.yml'}
+          lines=subprocess.check_output(['git','diff','--name-status',parent,'HEAD'],text=True).splitlines()
+          assert {l.split('\t')[1] for l in lines}==expected and all(l.startswith('A\t') for l in lines),lines
+          assert json.loads(pathlib.Path('vercel.json').read_text())['git']['deploymentEnabled'] is False
+          assert "connect-src 'none'; worker-src 'none';" in pathlib.Path('index.html').read_text()
+          print('Original curriculum, R2, storage engine, app and prior tests byte-identical.')
+          PY
+          python3 -m py_compile r4-lab/offline_application_storage.py development/v5.6/tests/test_offline_application_storage.py
+          node --check r4-lab/offline_storage_bridge.js
+      - name: Install pinned free tools
+        run: |
+          set -eu
+          npm install --prefix "$RUNNER_TEMP/offline-tooling" --no-save --ignore-scripts --no-audit --no-fund acorn@8.14.1
+          python3 -m venv "$RUNNER_TEMP/offline-app-venv"
+          "$RUNNER_TEMP/offline-app-venv/bin/python" -m pip install playwright==1.51.0
+          for attempt in 1 2 3; do
+            if "$RUNNER_TEMP/offline-app-venv/bin/python" -m playwright install --with-deps chromium; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 5
+          done
+      - name: Run prior asynchronous application acceptance unchanged
+        run: |
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; test -z "$(ip route show default)"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5" "$6"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/offline-app-venv/bin/python" "$GITHUB_WORKSPACE/development/v5.6/tests/test_async_application_storage.py" "$RUNNER_TEMP/offline-tooling/node_modules/acorn"
+      - name: Actual app offline restart, stale replay, capacity and recovery acceptance
+        run: |
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; test -z "$(ip route show default)"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5" "$6"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/offline-app-venv/bin/python" "$GITHUB_WORKSPACE/development/v5.6/tests/test_offline_application_storage.py" "$RUNNER_TEMP/offline-tooling/node_modules/acorn"
