@@ -1,0 +1,42 @@
+/* Generate the real online launch website from unchanged Academy source.
+   No synthetic authority, offline worker, or legacy user data is included. */
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),out=path.join(root,'dist-online');
+if(fs.existsSync(out))throw Error('Use clean output directory');
+fs.mkdirSync(out);
+const dirs=['v5','ops38','textbook','study32','study33','integration35','studio37','research','design'];
+const roots=['index.html','v3.js','v3.css','textbook.css','study32.css','study33.css','icon.svg','Study_Notes.pdf','Farm_Workbook.xlsx'];
+for(const p of [...dirs,...roots])fs.cpSync(path.join(root,p),path.join(out,p),{recursive:true,filter:src=>!/(^|[/\\])tests([/\\]|$)|\.cjs$|\.py$/.test(src)});
+function edit(file,fn){const p=path.join(out,file);fs.writeFileSync(p,fn(fs.readFileSync(p,'utf8')))}
+function one(s,a,b){assert.equal(s.split(a).length,2,'Pinned launch anchor changed: '+a.slice(0,100));return s.replace(a,b)}
+// Reuse the independently tested writer transform, without any lab persistence.
+cp.execFileSync(process.execPath,[path.join(root,'r4-lab/async_writer_transform.cjs'),out,require.resolve('acorn')],{stdio:'inherit'});
+edit('index.html',s=>{
+ s=one(s,"connect-src 'none'; worker-src 'none';","connect-src 'self' https://ybvahrmdkyhofytiwtvn.supabase.co; worker-src 'none';");
+ const a=s.indexOf("let state,legacyStoredRaw,legacyReadOK=false,legacyUnsaved=false;"),b=s.indexOf("let page='home'",a);
+ assert.ok(a>=0&&b>a);
+ s=s.slice(0,a)+"let state=JSON.parse(JSON.stringify(base)),legacyStoredRaw=null,legacyReadOK=true,legacyUnsaved=false;window.CAP530_FRESH_START=true;"+s.slice(b);
+ s=one(s,"function legacyCurrent(){try{return legacyReadOK&&localStorage.getItem('capsicum-academy-v1')===legacyStoredRaw}catch{return false}}","function legacyCurrent(){return true}");
+ s=one(s,'<script src="./cloud/config530.js"></script><script src="./cloud/sync530.js"></script>','<script src="./online/config.js"></script>');
+ s=one(s,'<script src="./v5/shell.js"></script></body></html>','<script src="./v5/shell.js"></script><script src="./online/storage.js"></script></body></html>');
+ const pattern=/(\bon(?:input|change)="[^"]*?);save\(\)(?=;|")/g;let n=0;
+ s=s.replace(pattern,(_,prefix)=>{n++;return prefix+';CAP_SYNTH_STORAGE?.stage()'});assert.equal(n,7);
+ s=one(s,'state.hyscores=scores;save();','state.hyscores=scores;');
+ s=one(s,'onchange="hyCalc()"','onchange="hyCalc();CAP_SYNTH_STORAGE?.stage()"');
+ return s;
+});
+edit('v3.js',s=>one(one(s,'S().dpr=v;save();','S().dpr=v;'),'oninput="v3calc()"','oninput="v3calc();CAP_SYNTH_STORAGE?.stage()"'));
+edit('v5/shell.js',s=>one(s,'async function rows(){return CAP_R2.rows()}','async function rows(){return window.CAP_SYNTH_STORAGE?.ready?CAP_SYNTH_STORAGE.rows():[]}'));
+edit('integration35/reader.js',s=>one(s,'async function operation(type,arg){if(type==="getAll")return CAP_R2.rows();CAP_R2.block("legacy structured "+type,arg)}','async function operation(type,arg){if(window.CAP_SYNTH_STORAGE?.ready&&["getAll","put","delete"].includes(type))return CAP_SYNTH_STORAGE.structured(type,arg);if(type==="getAll")return [];CAP_R2.block("Online sign-in required or operation disabled",arg)}'));
+// Fresh online guard deliberately cannot read legacy browser databases.
+fs.writeFileSync(path.join(out,'v5/r2-safety.js'),"'use strict';Object.defineProperty(window,'CAP_R2',{value:Object.freeze({message:'Not saved online. Sign in and use Save changes online.',captureLegacy:()=>false,block:(a)=>{throw Error('Online operation unavailable: '+a)},rows:async()=>[],observeJournal:async()=>({status:'ABSENT',value:null}),observeRows:async()=>({status:'ABSENT',value:[]}),readExisting:async()=>({status:'ABSENT',value:null}),installUI:()=>{},draftFile:v=>JSON.stringify({format:'capsicum-online-draft',restorable:false,draft:v}),recovery:async()=>{throw Error('Use online account export instead')}}),writable:false,configurable:false});");
+fs.mkdirSync(path.join(out,'online'));
+const config=fs.readFileSync(path.join(root,'cloud/config530.js'),'utf8');
+const key=config.match(/publishableKey:"(sb_publishable_[A-Za-z0-9_-]+)"/)?.[1];assert.ok(key,'Dedicated public key missing');
+fs.writeFileSync(path.join(out,'online/config.js'),'window.CAP_PUBLIC_CONFIG=Object.freeze('+JSON.stringify({url:'https://ybvahrmdkyhofytiwtvn.supabase.co',key})+');window.CAP530_CONFIG=Object.freeze({enabled:false,automatic:false});window.CAP530=Object.freeze({changed:()=>{},mount:el=>{const p=document.createElement("p");p.textContent="Use the online account controls above. Legacy restore and offline synchronization are disabled.";el.prepend(p)}});');
+fs.copyFileSync(path.join(root,'launch/online-storage.js'),path.join(out,'online/storage.js'));
+assert.ok(!fs.existsSync(path.join(out,'sw.js'))&&!fs.existsSync(path.join(out,'cloud'))&&!fs.existsSync(path.join(out,'archive')));
+for(const p of ['v5/validation550.js','v5/genetics5514.js','textbook/part-1.js','textbook/part-2.js','textbook/part-3.js'])assert.deepEqual(fs.readFileSync(path.join(out,p)),fs.readFileSync(path.join(root,p)));
+const acorn=require('acorn');for(const m of fs.readFileSync(path.join(out,'index.html'),'utf8').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!m[1].includes('src='))acorn.parse(m[2],{ecmaVersion:'latest'});
+console.log('Online launch build created; original sources unchanged, no offline worker or cloud sync.');

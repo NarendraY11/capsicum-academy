@@ -1,0 +1,52 @@
+name: Capsicum Academy online launch acceptance
+on:
+  push:
+    branches: [v5.6-ui-build04]
+    paths:
+      - 'launch/**'
+      - 'api/public-account.js'
+      - '.github/workflows/online-launch.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  online-launch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify source integrity and deployment HOLD
+        run: |
+          python3 - <<'PY'
+          import subprocess,json,pathlib
+          parent='9f471f4631b3db0dfeba2222b4373932ac8172ad'
+          expected={'launch/build.cjs','launch/online-storage.js','launch/test-account.cjs','launch/test-online.py','launch/README.md','api/public-account.js','cloud/migrations/20261216143437_capsicum_public_online_head.sql','.github/workflows/online-launch.yml'}
+          lines=subprocess.check_output(['git','diff','--name-status',parent,'HEAD'],text=True).splitlines()
+          assert {l.split('\t')[1] for l in lines}==expected and all(l.startswith('A\t') for l in lines),lines
+          assert json.loads(pathlib.Path('vercel.json').read_text())['git']['deploymentEnabled'] is False
+          print('All existing educational material, calculators, original R2 and tests byte-identical.')
+          PY
+          node --check api/public-account.js
+          node --check launch/online-storage.js
+          node --check launch/build.cjs
+          python3 -m py_compile launch/test-online.py
+      - name: Install pinned free acceptance dependencies
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund acorn@8.14.1
+          python3 -m venv "$RUNNER_TEMP/online-venv"
+          "$RUNNER_TEMP/online-venv/bin/python" -m pip install playwright==1.51.0
+          for attempt in 1 2 3; do
+            if "$RUNNER_TEMP/online-venv/bin/python" -m playwright install --with-deps chromium; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 5
+          done
+      - name: Generate actual online application and test account API
+        run: |
+          node launch/build.cjs
+          node launch/test-account.cjs
+      - name: Real browser online persistence with mock transport and no external route
+        run: |
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; test -z "$(ip route show default)"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/online-venv/bin/python" "$GITHUB_WORKSPACE/launch/test-online.py"

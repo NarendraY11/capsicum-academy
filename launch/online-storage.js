@@ -1,0 +1,82 @@
+/* Online-only public launch adapter. No offline record store, worker, or legacy import. */
+(function(){
+'use strict';
+const cfg=window.CAP_PUBLIC_CONFIG, baseState=JSON.parse(JSON.stringify(base));
+if(!cfg||cfg.url!=='https://ybvahrmdkyhofytiwtvn.supabase.co')throw Error('Dedicated project required');
+let account=null,current=null,pending=null,busy=false,review=false,dirty=false,notice,box,fields,initializing=true;
+const clone=x=>JSON.parse(JSON.stringify(x)),stable=x=>JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+const fresh=()=>({format:'capsicum-backup-v5',legacyState:clone(baseState),structuredRecords:{version:1,records:[]}});
+const bytes=x=>new TextEncoder().encode(JSON.stringify(x)).length;
+function say(s){if(notice)notice.textContent=s;const el=document.getElementById('saveStatus');if(el)el.textContent=s}
+function setSession(j,expected){if(!j||typeof j.user?.id!=='string'||!/^[0-9a-f-]{36}$/i.test(j.user.id)||typeof j.access_token!=='string'||!Number.isFinite(j.expires_in)||j.expires_in<=30||j.user.is_anonymous!==false)throw Error('Invalid session');if(expected&&j.user.id!==expected){clear();throw Error('Account changed in another tab; sign in again')}account={id:j.user.id,token:j.access_token,expires:Date.now()+j.expires_in*1000}}
+function clear(){account=null;current=null;pending=null;review=false;dirty=false;state=clone(baseState);legacyUnsaved=false;go('home');paint()}
+async function auth(action,args={}){const r=await fetch('/api/public-account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...args}),credentials:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)});if(r.status===204)return {};const j=await r.json();if(!r.ok){const e=Error(j.error||'Account service unavailable');e.status=r.status;throw e}return j}
+async function token(){if(!account)throw Error('Sign in to save');if(account.expires-Date.now()<60000){const id=account.id;try{setSession(await auth('refresh'),id)}catch(e){if(e.status===401)clear();throw e}}return account.token}
+async function data(method='GET',body=null,baseRevision=null){
+ const id=account?.id,t=await token();if(account?.id!==id)throw Error('Account changed');
+ const url=new URL(cfg.url+'/rest/v1/cap_public_head');url.searchParams.set('select','user_id,revision,request_id,payload');if(method!=='POST')url.searchParams.set('user_id','eq.'+id);if(baseRevision!==null)url.searchParams.set('revision','eq.'+baseRevision);
+ const r=await fetch(url,{method,headers:{apikey:cfg.key,Authorization:'Bearer '+t,'Content-Type':'application/json',Prefer:'return=representation'},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000)});
+ if(r.status===401){account.expires=0;throw Error('Session expired; retry after refresh')}
+ if(r.status===409)return {conflict:true};
+ if(!r.ok)throw Error('Online storage request rejected ('+r.status+')');
+ const rows=await r.json();if(!Array.isArray(rows)||rows.length>1)throw Error('Unexpected response');
+ if(!rows.length)return {row:null};
+ const row=rows[0];if(row.user_id!==id||!Number.isSafeInteger(row.revision)||row.revision<1||typeof row.request_id!=='string')throw Error('Unexpected record identity');
+ CAP5_VALIDATE_BACKUP(row.payload);return {row};
+}
+async function readHead(){const {row}=await data();return row||{user_id:account.id,revision:0,request_id:null,payload:fresh()}}
+function adopt(h){current=h;state=clone(h.payload.legacyState);dirty=false;legacyUnsaved=false;review=false;go('home')}
+function payload(rows=current.payload.structuredRecords.records){const p={format:'capsicum-backup-v5',legacyState:clone(state),structuredRecords:{version:1,records:clone(rows)}};CAP5_VALIDATE_BACKUP(p);if(bytes(p)>900000)throw Error('Record exceeds 900 KB; export a private copy');return p}
+function paint(){if(!box)return;fields.hidden=!!account;for(const b of box.querySelectorAll('[data-account]'))b.hidden=!account;for(const b of box.querySelectorAll('button'))b.disabled=busy||initializing}
+async function exclusive(fn){if(busy||initializing)return false;busy=true;paint();const sh=document.querySelector('.shell');if(sh)sh.inert=true;try{return await fn()}catch(e){say(e.message||'Request failed');return false}finally{busy=false;if(sh)sh.inert=false;paint()}}
+async function retry(){
+ if(!pending||!account)return false;const q=pending;if(q.user_id!==account.id)throw Error('Pending request belongs to another account');
+ try{
+  let head=await readHead();
+  if(head.request_id!==q.request_id){
+   if(head.revision!==q.base){review=true;say('Another device saved a newer revision. Export your draft or reload the online record.');return false}
+   const body={revision:q.base+1,request_id:q.request_id,payload:q.payload};
+   const result=q.base===0?await data('POST',{...body,user_id:q.user_id}):await data('PATCH',body,q.base);
+   head=await readHead();
+   if(result.conflict&&head.request_id!==q.request_id){review=true;say('Save conflict. Reload or export your draft.');return false}
+  }
+  if(head.request_id!==q.request_id||head.revision!==q.base+1||stable(head.payload)!==stable(q.payload)){review=true;say('Commit not confirmed. Keep this tab open and review.');return false}
+  current=head;pending=null;review=false;
+  if(stable(state)!==stable(q.payload.legacyState)){dirty=true;review=true;say('Save confirmed, but the current form changed. Reload or export before continuing.');return false}
+  dirty=false;legacyUnsaved=false;say('Saved online · revision '+head.revision);return true;
+ }catch(e){say('Online save not confirmed. Keep this tab open and retry. '+e.message);return false}
+}
+async function saveInside(p){if(!account||!current){say('Sign in before saving.');return false}if(pending||review){say('Resolve the previous save before editing further.');return false}dirty=true;pending={user_id:account.id,base:current.revision,request_id:crypto.randomUUID(),payload:clone(p)};say('Saving online…');return retry()}
+async function save(){return exclusive(()=>saveInside(payload()))}
+async function structured(type,arg){if(type==='getAll')return clone(current?.payload.structuredRecords.records||[]);const ok=await exclusive(async()=>{if(!current)throw Error('Sign in to edit records');const rows=clone(current.payload.structuredRecords.records),i=rows.findIndex(r=>r.id===(type==='delete'?arg:arg?.id));if(type==='delete'){if(i<0||rows.some(r=>r.zone===arg||r.batch===arg||r.detail?.invoiceId===arg))throw Error('Record unavailable or has dependents');rows.splice(i,1)}else if(['add','put'].includes(type)){if(type==='add'&&i>=0)throw Error('Duplicate record');if(i<0)rows.push(clone(arg));else rows[i]=clone(arg)}else throw Error('Unsupported operation');return saveInside(payload(rows))});if(ok!==true)throw Error('Online record not saved');return arg}
+function stage(){dirty=true;legacyUnsaved=true;say(account?'Unsaved changes — press Save changes online.':'Sign in to save changes.')}
+const adapter={get ready(){return !initializing&&!!account&&!!current},save,stage,structured,rows:()=>clone(current?.payload.structuredRecords.records||[]),snapshot:()=>clone(current?.payload||fresh())};
+Object.defineProperty(window,'CAP_SYNTH_STORAGE',{value:Object.freeze(adapter),writable:false,configurable:false});
+function button(parent,label,fn,signed=false){const b=document.createElement('button');b.type='button';b.textContent=label;if(signed)b.dataset.account='1';b.onclick=()=>void exclusive(fn);parent.append(b);return b}
+function input(parent,label,type,autocomplete){const l=document.createElement('label');l.textContent=label;const i=document.createElement('input');i.type=type;i.autocomplete=autocomplete;l.append(i);parent.append(l);return i}
+async function signed(j){setSession(j);try{adopt(await readHead());say('Signed in · online storage ready.')}catch(e){clear();throw e}}
+async function signout(){if((dirty||pending||review)&&!confirm('Discard unsaved changes in this tab? Export first if needed.'))return false;try{await auth('logout',{access_token:account?.token})}finally{clear()}say('Signed out.')}
+async function start(){
+ await window.CAP521_READY;
+ box=document.createElement('section');box.setAttribute('aria-label','Academy online account');box.style.cssText='padding:12px;margin:8px;border:1px solid #829589;border-radius:8px';
+ const title=document.createElement('h2');title.textContent='Capsicum Academy account';box.append(title);
+ notice=document.createElement('p');notice.id='onlineStatus';notice.setAttribute('role','status');box.append(notice);fields=document.createElement('div');box.append(fields);
+ const email=input(fields,'Email','email','email'),password=input(fields,'Password','password','current-password');
+ button(fields,'Sign in',async()=>{const p=password.value;password.value='';await signed(await auth('login',{email:email.value.trim(),password:p}))});
+ button(fields,'Create account',async()=>{const p=password.value;password.value='';await auth('signup',{email:email.value.trim(),password:p});say('Check your email to confirm your registration.')});
+ button(fields,'Forgot password',async()=>{await auth('recovery',{email:email.value.trim()});say('If the account exists, check your email for recovery.')});
+ const url=new URL(location.href),code=url.searchParams.get('code'),recovery=url.searchParams.get('recovery')==='1';
+ if(code&&recovery)button(fields,'Set new password',async()=>{const p=password.value;password.value='';await auth('reset',{code,password:p});url.searchParams.delete('code');url.searchParams.delete('recovery');history.replaceState(null,'',url);say('Password updated. Sign in.')});
+ button(box,'Save changes online',()=>saveInside(payload()),true);
+ button(box,'Retry unconfirmed save',retry,true);
+ button(box,'Reload online record',async()=>{if((dirty||pending||review)&&!confirm('Discard local unsaved changes?'))return false;const h=await readHead();pending=null;adopt(h);say('Online record loaded.')},true);
+ button(box,'Export private draft',()=>{download('capsicum-private-draft.json',JSON.stringify({format:'capsicum-online-draft',restorable:false,document:pending?.payload||payload()},null,2),'application/json');say('Private draft export requested; not an online commit.')},true);
+ button(box,'Sign out',signout,true);
+ document.body.prepend(box);window.CAP5_ROWS=async()=>adapter.rows();window.CAP5_ADD_ROW=async r=>structured('add',r);window.CAP5_SNAPSHOT=async()=>adapter.snapshot();
+ window.cap5Export=async()=>exclusive(async()=>{if(!account)throw Error('Sign in first');const h=await readHead();download('capsicum-online-backup.json',JSON.stringify(h.payload,null,2),'application/json');say('Online backup export requested.')});
+ window.addEventListener('beforeunload',e=>{if(dirty||pending||busy){e.preventDefault();e.returnValue=''}});
+ try{if(code&&!recovery){await signed(await auth('confirm',{code}));url.searchParams.delete('code');history.replaceState(null,'',url)}else if(!recovery){await signed(await auth('refresh'))}}catch(e){say(e.status===401?'Browse learning content or sign in to save.':e.message)}
+ finally{initializing=false;paint()}
+}
+start().catch(e=>{initializing=false;clear();say('Online initialization failed: '+e.message)});
+})();

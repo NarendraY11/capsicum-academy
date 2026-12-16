@@ -1,0 +1,91 @@
+"""Actual online-only generated Academy UI. Mock HTTPS transport; never creates hosted users."""
+import copy,functools,http.server,json,pathlib,re,threading,uuid
+from playwright.sync_api import sync_playwright
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+OUT=ROOT/'dist-online'
+A='11111111-1111-4111-8111-111111111111'
+B='22222222-2222-4222-8222-222222222222'
+heads={}; checks=[]
+def check(name,value):
+    assert value,name
+    checks.append(name);print('PASS '+name,flush=True)
+class Static(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*a):pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Static,directory=str(OUT)))
+t=threading.Thread(target=server.serve_forever,daemon=True);t.start()
+origin='http://127.0.0.1:'+str(server.server_port)
+def ctx(browser,owner):
+    c=browser.new_context(service_workers='block')
+    def route(r):
+        req=r.request;url=req.url
+        def send(status,data):
+            r.fulfill(status=status,content_type='application/json',body=json.dumps(data),headers={'access-control-allow-origin':origin})
+        if url==origin+'/api/public-account':
+            p=req.post_data_json
+            if p['action']=='refresh':send(401,{'error':'Sign in required'})
+            elif p['action']=='login':send(200,{'user':{'id':owner,'is_anonymous':False},'access_token':'synthetic-'+owner,'expires_in':3600})
+            elif p['action']=='signup':send(200,{'ok':True})
+            elif p['action']=='logout':r.fulfill(status=204)
+            else:send(400,{'error':'Unsupported fixture'})
+        elif url.startswith('https://ybvahrmdkyhofytiwtvn.supabase.co/rest/v1/cap_public_head'):
+            if req.method=='OPTIONS':
+                r.fulfill(status=204,headers={'access-control-allow-origin':origin,'access-control-allow-methods':'GET,POST,PATCH,OPTIONS','access-control-allow-headers':'authorization,apikey,content-type,prefer'});return
+            if req.headers.get('authorization')!='Bearer synthetic-'+owner:send(403,{'error':'wrong token'});return
+            from urllib.parse import urlsplit,parse_qs
+            q=parse_qs(urlsplit(url).query)
+            if req.method=='GET':send(200,[heads[owner]] if owner in heads else [])
+            elif req.method=='POST':
+                p=req.post_data_json
+                if owner in heads or p['user_id']!=owner or p['revision']!=1:send(409,{})
+                else:heads[owner]=copy.deepcopy(p);send(201,[p])
+            elif req.method=='PATCH':
+                p=req.post_data_json;h=heads[owner]
+                if q.get('revision')!=['eq.'+str(h['revision'])]:send(200,[])
+                elif p['revision']!=h['revision']+1:send(409,{})
+                else:heads[owner]={**h,**p};send(200,[heads[owner]])
+            else:send(405,{})
+        elif url.startswith(origin+'/'):r.continue_()
+        else:r.abort()
+    c.route('**/*',route);return c
+def open_page(c):
+    p=c.new_page();p.on('dialog',lambda d:d.accept());p.goto(origin+'/?view=farm5',wait_until='domcontentloaded')
+    p.locator('#onlineStatus').wait_for()
+    p.locator('#onlineStatus').filter(has_text='Browse learning content or sign in').wait_for()
+    return p
+def login(p):
+    p.get_by_label('Email',exact=True).fill('synthetic@example.invalid');p.get_by_label('Password',exact=True).fill('synthetic-test-password')
+    p.get_by_role('button',name='Sign in',exact=True).click()
+    p.locator('#onlineStatus').filter(has_text='online storage ready').wait_for()
+    assert p.evaluate('CAP_SYNTH_STORAGE.ready')
+def note(p,value):
+    p.evaluate("v=>{state.notes['synthetic-online']=v}",value)
+    p.get_by_role('button',name='Save changes online',exact=True).click()
+try:
+ with sync_playwright() as pw:
+    b=pw.chromium.launch()
+    c=ctx(b,A);d=ctx(b,B)
+    try:
+      # A planted old browser record must never become part of the new online state.
+      c.add_init_script("localStorage.setItem('capsicum-academy-v1',JSON.stringify({notes:{legacy:'OLD TEST'}}))")
+      p=open_page(c);q=open_page(d);check('guest does not read old record',p.evaluate("!state.notes.legacy&&!CAP_SYNTH_STORAGE.ready"))
+      login(p);login(q)
+      check('fresh authenticated accounts have empty records',p.evaluate("!state.notes.legacy") and q.evaluate("!state.notes.legacy") and not heads)
+      stale=open_page(c);login(stale)
+      note(p,'SYNTHETIC A हिन्दी');p.locator('#onlineStatus').filter(has_text='Saved online · revision 1').wait_for()
+      check('actual UI online save confirmed',heads[A]['payload']['legacyState']['notes']['synthetic-online']=='SYNTHETIC A हिन्दी')
+      note(stale,'SYNTHETIC STALE');stale.locator('#onlineStatus').filter(has_text='newer revision').wait_for()
+      check('stale tab cannot replace online head',heads[A]['revision']==1)
+      note(q,'SYNTHETIC B');q.locator('#onlineStatus').filter(has_text='Saved online · revision 1').wait_for()
+      check('second account independent',heads[A]['payload']['legacyState']['notes']['synthetic-online']!='SYNTHETIC B' and heads[B]['revision']==1)
+      p.get_by_role('button',name='Sign out',exact=True).click();p.locator('#onlineStatus').filter(has_text='Signed out').wait_for()
+      check('logout clears user data from application memory',p.evaluate("!state.notes['synthetic-online']&&!CAP_SYNTH_STORAGE.ready"))
+      login(p);check('same account restores online data on sign-in',p.evaluate("state.notes['synthetic-online']")=='SYNTHETIC A हिन्दी')
+      p.evaluate("go('farm5')");p.locator('#v5area').fill('4000');p.locator('#v5target').fill('40');p.locator('#v5recovery').fill('90');p.locator('#v5marketable').check()
+      p.get_by_role('button',name='Save profile and apply to DPR').click();p.locator('#onlineStatus').filter(has_text='Saved online · revision 2').wait_for()
+      check('actual farm profile writer uses online authority',heads[A]['payload']['legacyState']['v3']['dpr']['area']==4000)
+      c.set_offline(True);note(p,'SYNTHETIC disconnected');p.locator('#onlineStatus').filter(has_text='not confirmed').wait_for()
+      check('disconnected save does not claim success',heads[A]['revision']==2)
+      check('science restrictions unchanged',p.evaluate("CAP5494_LABELS.rows.filter(r=>r.operational.approved).length===0&&CAP5495_MATRIX.every(r=>r.intervalDays===null)&&CAP5514.cultivar==='HOLD'"))
+    finally:c.close();d.close();b.close()
+finally:server.shutdown();server.server_close();t.join()
+print(json.dumps({'status':'PASS','checks':checks,'scope':'actual app with mocked auth and REST transport; real hosted email and device testing separate'},ensure_ascii=False))
