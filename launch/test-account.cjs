@@ -8,10 +8,17 @@ global.fetch=async(url,opts)=>{calls.push({url,opts});let p=new URL(url);assert.
 (async()=>{
  delete process.env.CAP_ONLINE_ENABLED;assert.equal((await call({action:'login'})).code,503);
  process.env.CAP_ONLINE_ENABLED='true';
+ delete process.env.CAP_EMAIL_REGISTRATION_ENABLED;delete process.env.CAP_GOOGLE_ENABLED;
+ assert.equal((await call({action:'signup',email:'test@example.invalid',password:'synthetic-password-123'})).code,503);
+ assert.equal((await call({action:'google'})).code,503);
+ process.env.CAP_EMAIL_REGISTRATION_ENABLED='true';process.env.CAP_GOOGLE_ENABLED='true';
  assert.equal((await call({action:'login'},{origin:'https://wrong.example'})).code,403);
  assert.equal((await call({action:'login'},{host:'heading380.in',origin:'https://heading380.in'})).code,403);
  assert.equal((await call({action:'signup',email:'test@example.invalid',password:'short'})).code,400);
  assert.equal(calls.length,0);
+ const google=await call({action:'google'});assert.equal(google.code,200);const u=new URL(google.body.url);assert.equal(u.origin,'https://ybvahrmdkyhofytiwtvn.supabase.co');assert.equal(u.searchParams.get('provider'),'google');assert.equal(u.searchParams.get('code_challenge_method'),'s256');assert.match(google.headers['Set-Cookie'],/__Host-cap-public-google=.*HttpOnly; Secure; SameSite=Strict/);
+ assert.equal((await call({action:'google-confirm',code:'synthetic-code'})).code,400);
+ const gc=await call({action:'google-confirm',code:'synthetic-code'},{cookie:google.headers['Set-Cookie'].split(';')[0]});assert.equal(gc.code,200);
  const signup=await call({action:'signup',email:'test@example.invalid',password:'synthetic-password-123'});
  assert.equal(signup.code,200);assert.match(signup.headers['Set-Cookie'],/__Host-cap-public-signup=.*HttpOnly; Secure; SameSite=Strict/);
  assert.equal(JSON.parse(calls.at(-1).opts.body).code_challenge_method,'s256');

@@ -13,6 +13,7 @@ function clear(){account=null;current=null;pending=null;review=false;dirty=false
 async function auth(action,args={}){const r=await fetch('/api/public-account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...args}),credentials:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)});if(r.status===204)return {};const j=await r.json();if(!r.ok){const e=Error(j.error||'Account service unavailable');e.status=r.status;throw e}return j}
 async function token(){if(!account)throw Error('Sign in to save');if(account.expires-Date.now()<60000){const id=account.id;try{setSession(await auth('refresh'),id)}catch(e){if(e.status===401)clear();throw e}}return account.token}
 async function data(method='GET',body=null,baseRevision=null){
+ if(!navigator.onLine)throw Error('No internet connection');
  const id=account?.id,t=await token();if(account?.id!==id)throw Error('Account changed');
  const url=new URL(cfg.url+'/rest/v1/cap_public_head');url.searchParams.set('select','user_id,revision,request_id,payload');if(method!=='POST')url.searchParams.set('user_id','eq.'+id);if(baseRevision!==null)url.searchParams.set('revision','eq.'+baseRevision);
  const r=await fetch(url,{method,headers:{apikey:cfg.key,Authorization:'Bearer '+t,'Content-Type':'application/json',Prefer:'return=representation'},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000)});
@@ -47,7 +48,7 @@ async function retry(){
  }catch(e){say('Online save not confirmed. Keep this tab open and retry. '+e.message);return false}
 }
 async function saveInside(p){if(!account||!current){say('Sign in before saving.');return false}if(pending||review){say('Resolve the previous save before editing further.');return false}dirty=true;pending={user_id:account.id,base:current.revision,request_id:crypto.randomUUID(),payload:clone(p)};say('Saving online…');return retry()}
-async function save(){return exclusive(()=>saveInside(payload()))}
+async function save(){return exclusive(()=>{if(!account||!current){say('Sign in before saving.');return false}return saveInside(payload())})}
 async function structured(type,arg){if(type==='getAll')return clone(current?.payload.structuredRecords.records||[]);const ok=await exclusive(async()=>{if(!current)throw Error('Sign in to edit records');const rows=clone(current.payload.structuredRecords.records),i=rows.findIndex(r=>r.id===(type==='delete'?arg:arg?.id));if(type==='delete'){if(i<0||rows.some(r=>r.zone===arg||r.batch===arg||r.detail?.invoiceId===arg))throw Error('Record unavailable or has dependents');rows.splice(i,1)}else if(['add','put'].includes(type)){if(type==='add'&&i>=0)throw Error('Duplicate record');if(i<0)rows.push(clone(arg));else rows[i]=clone(arg)}else throw Error('Unsupported operation');return saveInside(payload(rows))});if(ok!==true)throw Error('Online record not saved');return arg}
 function stage(){dirty=true;legacyUnsaved=true;say(account?'Unsaved changes — press Save changes online.':'Sign in to save changes.')}
 const adapter={get ready(){return !initializing&&!!account&&!!current},save,stage,structured,rows:()=>clone(current?.payload.structuredRecords.records||[]),snapshot:()=>clone(current?.payload||fresh())};
@@ -55,7 +56,7 @@ Object.defineProperty(window,'CAP_SYNTH_STORAGE',{value:Object.freeze(adapter),w
 function button(parent,label,fn,signed=false){const b=document.createElement('button');b.type='button';b.textContent=label;if(signed)b.dataset.account='1';b.onclick=()=>void exclusive(fn);parent.append(b);return b}
 function input(parent,label,type,autocomplete){const l=document.createElement('label');l.textContent=label;const i=document.createElement('input');i.type=type;i.autocomplete=autocomplete;l.append(i);parent.append(l);return i}
 async function signed(j){setSession(j);try{adopt(await readHead());say('Signed in · online storage ready.')}catch(e){clear();throw e}}
-async function signout(){if((dirty||pending||review)&&!confirm('Discard unsaved changes in this tab? Export first if needed.'))return false;try{await auth('logout',{access_token:account?.token})}finally{clear()}say('Signed out.')}
+async function signout(){if((dirty||pending||review)&&!confirm('Discard unsaved changes in this tab? Export first if needed.'))return false;try{await auth('logout',{access_token:account?.token})}catch(e){say('Sign-out not confirmed. Reconnect and retry. '+e.message);return false}clear();say('Signed out.')}
 async function start(){
  await window.CAP521_READY;
  box=document.createElement('section');box.setAttribute('aria-label','Academy online account');box.style.cssText='padding:12px;margin:8px;border:1px solid #829589;border-radius:8px';
@@ -65,7 +66,8 @@ async function start(){
  button(fields,'Sign in',async()=>{const p=password.value;password.value='';await signed(await auth('login',{email:email.value.trim(),password:p}))});
  button(fields,'Create account',async()=>{const p=password.value;password.value='';await auth('signup',{email:email.value.trim(),password:p});say('Check your email to confirm your registration.')});
  button(fields,'Forgot password',async()=>{await auth('recovery',{email:email.value.trim()});say('If the account exists, check your email for recovery.')});
- const url=new URL(location.href),code=url.searchParams.get('code'),recovery=url.searchParams.get('recovery')==='1';
+ const url=new URL(location.href),code=url.searchParams.get('code'),recovery=url.searchParams.get('recovery')==='1',oauth=url.searchParams.get('oauth')==='google';
+ button(fields,'Continue with Google',async()=>{const j=await auth('google');const u=new URL(j.url);if(u.origin!==cfg.url||u.pathname!=='/auth/v1/authorize'||u.searchParams.get('provider')!=='google')throw Error('Unexpected sign-in destination');location.assign(u.href)});
  if(code&&recovery)button(fields,'Set new password',async()=>{const p=password.value;password.value='';await auth('reset',{code,password:p});url.searchParams.delete('code');url.searchParams.delete('recovery');history.replaceState(null,'',url);say('Password updated. Sign in.')});
  button(box,'Save changes online',()=>saveInside(payload()),true);
  button(box,'Retry unconfirmed save',retry,true);
@@ -74,8 +76,9 @@ async function start(){
  button(box,'Sign out',signout,true);
  document.body.prepend(box);window.CAP5_ROWS=async()=>adapter.rows();window.CAP5_ADD_ROW=async r=>structured('add',r);window.CAP5_SNAPSHOT=async()=>adapter.snapshot();
  window.cap5Export=async()=>exclusive(async()=>{if(!account)throw Error('Sign in first');const h=await readHead();download('capsicum-online-backup.json',JSON.stringify(h.payload,null,2),'application/json');say('Online backup export requested.')});
- window.addEventListener('beforeunload',e=>{if(dirty||pending||busy){e.preventDefault();e.returnValue=''}});
- try{if(code&&!recovery){await signed(await auth('confirm',{code}));url.searchParams.delete('code');history.replaceState(null,'',url)}else if(!recovery){await signed(await auth('refresh'))}}catch(e){say(e.status===401?'Browse learning content or sign in to save.':e.message)}
+ window.addEventListener('offline',()=>{if(account)say('No internet connection. Changes are not saved online. Keep this tab open.')});
+ window.addEventListener('beforeunload',e=>{if(dirty||pending||busy||legacyUnsaved){e.preventDefault();e.returnValue=''}});
+ try{if(code&&!recovery){await signed(await auth(oauth?'google-confirm':'confirm',{code}));url.searchParams.delete('code');url.searchParams.delete('oauth');history.replaceState(null,'',url)}else if(!recovery){await signed(await auth('refresh'))}}catch(e){say(e.status===401?'Browse learning content or sign in to save.':e.message)}
  finally{initializing=false;paint()}
 }
 start().catch(e=>{initializing=false;clear();say('Online initialization failed: '+e.message)});

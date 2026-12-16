@@ -50,6 +50,7 @@ def ctx(browser,owner):
 def open_page(c):
     p=c.new_page();p.on('dialog',lambda d:d.accept());p.goto(origin+'/?view=farm5',wait_until='domcontentloaded')
     p.locator('#onlineStatus').wait_for()
+    assert p.evaluate('navigator.onLine'), 'Synthetic network namespace must expose an online interface before disconnect test'
     p.locator('#onlineStatus').filter(has_text='Browse learning content or sign in').wait_for()
     return p
 def login(p):
@@ -83,8 +84,17 @@ try:
       p.evaluate("go('farm5')");p.locator('#v5area').fill('4000');p.locator('#v5target').fill('40');p.locator('#v5recovery').fill('90');p.locator('#v5marketable').check()
       p.get_by_role('button',name='Save profile and apply to DPR').click();p.locator('#onlineStatus').filter(has_text='Saved online · revision 2').wait_for()
       check('actual farm profile writer uses online authority',heads[A]['payload']['legacyState']['v3']['dpr']['area']==4000)
-      c.set_offline(True);note(p,'SYNTHETIC disconnected');p.locator('#onlineStatus').filter(has_text='not confirmed').wait_for()
+      c.set_offline(True);p.wait_for_function('!navigator.onLine');note(p,'SYNTHETIC disconnected');p.locator('#onlineStatus').filter(has_text='not confirmed').wait_for()
       check('disconnected save does not claim success',heads[A]['revision']==2)
+      c.set_offline(False);p.wait_for_function('navigator.onLine')
+      p.get_by_role('button',name='Retry unconfirmed save',exact=True).click();p.locator('#onlineStatus').filter(has_text='Saved online · revision 3').wait_for()
+      check('reconnect explicitly retries exact pending save',heads[A]['revision']==3 and heads[A]['payload']['legacyState']['notes']['synthetic-online']=='SYNTHETIC disconnected')
+      # Even when navigator.onLine reports true, real transport failure must fail closed.
+      p.route('https://ybvahrmdkyhofytiwtvn.supabase.co/rest/v1/cap_public_head**',lambda r:r.abort('failed'),times=1)
+      note(p,'SYNTHETIC transport failed');p.locator('#onlineStatus').filter(has_text='not confirmed').wait_for()
+      check('transport failure while online does not mutate server',heads[A]['revision']==3)
+      p.get_by_role('button',name='Retry unconfirmed save',exact=True).click();p.locator('#onlineStatus').filter(has_text='Saved online · revision 4').wait_for()
+      check('transport retry commits exactly once',heads[A]['revision']==4)
       check('science restrictions unchanged',p.evaluate("CAP5494_LABELS.rows.filter(r=>r.operational.approved).length===0&&CAP5495_MATRIX.every(r=>r.intervalDays===null)&&CAP5514.cultivar==='HOLD'"))
     finally:c.close();d.close();b.close()
 finally:server.shutdown();server.server_close();t.join()

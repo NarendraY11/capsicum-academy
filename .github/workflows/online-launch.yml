@@ -22,16 +22,17 @@ jobs:
         run: |
           python3 - <<'PY'
           import subprocess,json,pathlib
-          parent='9f471f4631b3db0dfeba2222b4373932ac8172ad'
-          expected={'launch/build.cjs','launch/online-storage.js','launch/test-account.cjs','launch/test-online.py','launch/README.md','api/public-account.js','cloud/migrations/20261216143437_capsicum_public_online_head.sql','.github/workflows/online-launch.yml'}
+          parent='8bb713b986eb74212f29f6b15eb804524ded9d80'
+          expected={'launch/build.cjs','launch/online-storage.js','launch/test-account.cjs','launch/test-online.py','launch/README.md','api/public-account.js','launch/test-hosted.cjs','.github/workflows/online-launch.yml'}
           lines=subprocess.check_output(['git','diff','--name-status',parent,'HEAD'],text=True).splitlines()
-          assert {l.split('\t')[1] for l in lines}==expected and all(l.startswith('A\t') for l in lines),lines
+          assert {l.split('\t')[1] for l in lines}==expected and all(l.startswith(('A\t','M\t')) for l in lines),lines
           assert json.loads(pathlib.Path('vercel.json').read_text())['git']['deploymentEnabled'] is False
           print('All existing educational material, calculators, original R2 and tests byte-identical.')
           PY
           node --check api/public-account.js
           node --check launch/online-storage.js
           node --check launch/build.cjs
+          node --check launch/test-hosted.cjs
           python3 -m py_compile launch/test-online.py
       - name: Install pinned free acceptance dependencies
         run: |
@@ -49,4 +50,14 @@ jobs:
           node launch/test-account.cjs
       - name: Real browser online persistence with mock transport and no external route
         run: |
-          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; test -z "$(ip route show default)"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/online-venv/bin/python" "$GITHUB_WORKSPACE/launch/test-online.py"
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip link add capfixture0 type veth peer name capfixture1; ip addr add 192.0.2.1/30 dev capfixture0; ip addr add 192.0.2.2/30 dev capfixture1; ip link set capfixture0 up; ip link set capfixture1 up; test -z "$(ip route show default)"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/online-venv/bin/python" "$GITHUB_WORKSPACE/launch/test-online.py"
+
+  hosted-public-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Actual dedicated hosted Auth and anonymous REST rejection
+        run: node launch/test-hosted.cjs
