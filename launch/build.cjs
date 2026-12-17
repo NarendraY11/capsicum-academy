@@ -29,6 +29,7 @@ edit('index.html',s=>{
  s=one(s,'onchange="hyCalc()"','onchange="hyCalc();CAP_SYNTH_STORAGE?.stage()"');
  return s;
 });
+edit('v5/ux/ui.js',s=>one(s,'Phase A HOLD · draft-only · no release or scientific authorization','Educational material · operational decisions require verified evidence'));
 edit('v3.js',s=>one(one(s,'S().dpr=v;save();','S().dpr=v;'),'oninput="v3calc()"','oninput="v3calc();CAP_SYNTH_STORAGE?.stage()"'));
 edit('v5/shell.js',s=>one(s,'async function rows(){return CAP_R2.rows()}','async function rows(){return window.CAP_SYNTH_STORAGE?.ready?CAP_SYNTH_STORAGE.rows():[]}'));
 edit('integration35/reader.js',s=>one(s,'async function operation(type,arg){if(type==="getAll")return CAP_R2.rows();CAP_R2.block("legacy structured "+type,arg)}','async function operation(type,arg){if(window.CAP_SYNTH_STORAGE?.ready&&["getAll","put","delete"].includes(type))return CAP_SYNTH_STORAGE.structured(type,arg);if(type==="getAll")return [];CAP_R2.block("Online sign-in required or operation disabled",arg)}'));

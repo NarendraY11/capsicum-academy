@@ -14,8 +14,11 @@ try:
    page.route('**/api/public-account',lambda r:r.fulfill(status=401,content_type='application/json',body='{"error":"Sign in required"}'))
    page.goto('http://127.0.0.1:'+str(srv.server_port)+'/',wait_until='domcontentloaded')
    icon=page.locator('#academyAccountButton');icon.wait_for();page.wait_for_function("!document.querySelector('#academyAccountButton').disabled")
-   assert icon.is_visible() and page.evaluate('typeof CAP5515==="object" && CAP5515.release==="HOLD"')
+   assert icon.is_visible() and page.evaluate("document.querySelector('.cap550-tools').contains(document.querySelector('#academyAccountButton'))")
+   assert not page.get_by_text('Phase A HOLD · draft-only · no release or scientific authorization',exact=True).count()
+   assert page.evaluate('typeof CAP5515==="object" && CAP5515.release==="HOLD"')
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'), 'Horizontal overflow'
+   rect=icon.bounding_box();assert rect and rect['x']>=0 and rect['x']+rect['width']<=width+1 and rect['y']<120,rect
    page.screenshot(path=str(root/('candidate-'+str(width)+'-initial.png')))
    page.wait_for_timeout(10000)
    page.screenshot(path=str(root/('candidate-'+str(width)+'-10s.png')))
