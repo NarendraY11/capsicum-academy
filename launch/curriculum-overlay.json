@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "paths": [
+    {
+      "id": "beginner",
+      "title": {"en": "Start as a beginner", "hi": "बुनियाद से शुरू करें"},
+      "summary": {"en": "Learn what protected growing changes, how to measure your space, and how the plant is built.", "hi": "समझें कि संरक्षित खेती में क्या बदलता है, जगह की माप कैसे लेते हैं और पौधे की बनावट कैसी होती है।"},
+      "steps": [
+        {"id": "0-0", "title": {"en": "What is protected cultivation?", "hi": "संरक्षित खेती क्या है?"}, "purpose": {"en": "Explain one way a naturally ventilated polyhouse differs from an open field.", "hi": "प्राकृतिक वेंटिलेशन वाले पॉलीहाउस और खुले खेत में एक अंतर समझाएँ।"}},
+        {"id": "0-4", "title": {"en": "Measure a growing area", "hi": "खेती के क्षेत्र की माप लें"}, "purpose": {"en": "Convert a sample area and distinguish covered area from total land area.", "hi": "उदाहरण की इकाई बदलें और ढके हुए क्षेत्र को कुल ज़मीन से अलग पहचानें।"}},
+        {"id": "0-1", "title": {"en": "Recognise the parts of a capsicum plant", "hi": "शिमला मिर्च के पौधे के भाग पहचानें"}, "purpose": {"en": "Use the chapter text to identify roots, nodes, leaves and flowers.", "hi": "अध्याय का पाठ पढ़कर जड़ें, गाँठें, पत्तियाँ और फूल पहचानें।"}},
+        {"id": "0-2", "optional": true, "title": {"en": "How a plant uses light and water", "hi": "पौधा रोशनी और पानी का उपयोग कैसे करता है"}, "purpose": {"en": "Connect photosynthesis and transpiration to what you observe, without inferring an irrigation schedule.", "hi": "अवलोकन को प्रकाश संश्लेषण और वाष्पोत्सर्जन से जोड़ें; इससे सिंचाई का समय तय न करें।"}}
+      ]
+    },
+    {
+      "id": "grower",
+      "title": {"en": "Plan and understand a crop", "hi": "फसल की योजना बनाएँ और उसे समझें"},
+      "summary": {"en": "Follow the crop from site questions to harvest observations. Lessons do not approve site or input decisions.", "hi": "स्थल से जुड़े सवालों से शुरू करके कटाई के अवलोकन तक पढ़ें। पाठ स्थल या खेत में उपयोग होने वाले उत्पादों के फैसलों की मंज़ूरी नहीं देते।"},
+      "steps": [
+        {"id": "1-2", "title": {"en": "Read a water report", "hi": "पानी की जाँच रिपोर्ट पढ़ें"}, "purpose": {"en": "Practise with a sample report. Ask a qualified adviser to interpret a real report; do not infer an input recipe.", "hi": "नमूना रिपोर्ट से अभ्यास करें। वास्तविक रिपोर्ट की व्याख्या किसी योग्य सलाहकार से कराएँ; उससे घोल या खाद का नुस्खा तय न करें।"}},
+        {"id": "1-3", "title": {"en": "Questions to ask about a site", "hi": "स्थल के बारे में पूछने वाले सवाल"}, "purpose": {"en": "Identify what you would need to verify about the site before planning a structure.", "hi": "ढाँचे की योजना बनाने से पहले तय करें कि स्थल के बारे में क्या जाँचना होगा।"}},
+        {"id": "3-1", "title": {"en": "Observe nursery hygiene", "hi": "नर्सरी की स्वच्छता देखें"}, "purpose": {"en": "Recognise hygiene checkpoints without treating a lesson as a product or treatment instruction.", "hi": "स्वच्छता की जाँच के बिंदु पहचानें; पाठ को किसी उत्पाद या उपचार का निर्देश न मानें।"}},
+        {"id": "3-4", "title": {"en": "Observe early establishment", "hi": "रोपाई के बाद पौध की स्थापना देखें"}, "purpose": {"en": "Separate what you can observe after transplanting from assumptions about the cause of a problem.", "hi": "रोपाई के बाद जो दिखता है, उसे समस्या के कारण के अनुमान से अलग रखें।"}},
+        {"id": "5-4", "title": {"en": "Observe flowering and fruit set", "hi": "फूल और फल लगने का अवलोकन करें"}, "purpose": {"en": "Name observations that help explain fruit set; do not infer a hormone treatment.", "hi": "फल लगने को समझने वाले अवलोकन पहचानें; उनसे हार्मोन उपचार तय न करें।"}},
+        {"id": "10-0", "title": {"en": "Describe harvest maturity", "hi": "कटाई की परिपक्वता का वर्णन करें"}, "purpose": {"en": "Distinguish colour and maturity observations from a harvest, food-safety or grade decision.", "hi": "रंग और परिपक्वता के अवलोकन को कटाई, खाद्य सुरक्षा या ग्रेड के फैसले से अलग रखें।"}}
+      ]
+    },
+    {
+      "id": "science",
+      "title": {"en": "Explain the science", "hi": "पौध विज्ञान समझें"},
+      "summary": {"en": "Connect plant structure, plant processes, nutrients and evidence. Practise explaining observations rather than prescribing inputs.", "hi": "पौधे की रचना, उसकी प्रक्रियाओं, पोषक तत्वों और प्रमाण को जोड़ें। उत्पाद सुझाने के बजाय अवलोकन की व्याख्या का अभ्यास करें।"},
+      "steps": [
+        {"id": "0-1", "title": {"en": "Plant structure", "hi": "पौधे की रचना"}, "purpose": {"en": "Relate roots, stems and leaves to their basic roles.", "hi": "जड़ों, तनों और पत्तियों को उनके मूल कामों से जोड़ें।"}},
+        {"id": "0-2", "title": {"en": "Plant processes", "hi": "पौधे की प्रक्रियाएँ"}, "purpose": {"en": "Distinguish photosynthesis, respiration and transpiration.", "hi": "प्रकाश संश्लेषण, श्वसन और वाष्पोत्सर्जन में अंतर करें।"}},
+        {"id": "4-2", "title": {"en": "Nutrient roles", "hi": "पोषक तत्वों की भूमिका"}, "purpose": {"en": "Explain a nutrient’s role without diagnosing a deficiency or prescribing a fertiliser.", "hi": "कमी का निदान या खाद की सिफ़ारिश किए बिना किसी पोषक तत्व की भूमिका समझाएँ।"}},
+        {"id": "12-0", "title": {"en": "Understand a fair comparison", "hi": "निष्पक्ष तुलना समझें"}, "purpose": {"en": "Identify the experimental unit in a worked example, not a field protocol.", "hi": "हल किए गए उदाहरण में प्रयोग की इकाई पहचानें; इसे खेत में प्रयोग करने का निर्देश न समझें।"}},
+        {"id": "12-1", "title": {"en": "Read claims critically", "hi": "दावों को परखकर पढ़ें"}, "purpose": {"en": "State what the evidence shows and one reason it may not transfer to your farm.", "hi": "बताएँ कि प्रमाण क्या दिखाता है और वह आपके खेत पर सीधे लागू क्यों नहीं हो सकता।"}}
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "title": {"en": "Observe plant health", "hi": "पौध स्वास्थ्य का अवलोकन करें"},
+      "summary": {"en": "Describe what you see and what you still need to check. Findings are not a diagnosis or treatment recommendation.", "hi": "जो दिखता है और जिसकी जाँच बाकी है, उसे लिखें। अवलोकन किसी रोग की पुष्टि या उपचार की सिफ़ारिश नहीं है।"},
+      "steps": [
+        {"id": "8-3", "title": {"en": "Notice safety boundaries", "hi": "सुरक्षा की सीमाएँ समझें"}, "purpose": {"en": "Recognise when a decision calls for qualified advice and current evidence.", "hi": "पहचानें कि किस फैसले के लिए विशेषज्ञ की सलाह और वर्तमान प्रमाण ज़रूरी हैं।"}},
+        {"id": "6-0", "title": {"en": "Practise scouting", "hi": "फसल निरीक्षण का अभ्यास करें"}, "purpose": {"en": "Describe location and pattern in a sample observation, without assigning a cause.", "hi": "उदाहरण में लक्षण की जगह और फैलाव का वर्णन करें; कारण तय न करें।"}},
+        {"id": "7-4", "title": {"en": "Compare symptoms and uncertainty", "hi": "लक्षणों और अनिश्चितता की तुलना करें"}, "purpose": {"en": "Recognise that similar symptoms can have different causes; no input or spray recommendation follows.", "hi": "समझें कि एक जैसे लक्षणों के अलग कारण हो सकते हैं; इससे किसी उत्पाद या छिड़काव की सिफ़ारिश नहीं निकलती।"}}
+      ]
+    },
+    {
+      "id": "business",
+      "title": {"en": "Test business assumptions", "hi": "व्यावसायिक मान्यताएँ परखें"},
+      "summary": {"en": "Use sample figures to connect area, buyer questions and costs. Not a market quote, finance recommendation or earnings forecast.", "hi": "नमूना आँकड़ों से क्षेत्रफल, खरीदार से पूछे जाने वाले सवाल और लागत जोड़ें। यह बाज़ार भाव, वित्तीय सलाह या कमाई का अनुमान नहीं है।"},
+      "steps": [
+        {"id": "0-4", "title": {"en": "Check units before costing", "hi": "लागत निकालने से पहले इकाइयाँ जाँचें"}, "purpose": {"en": "Make area and quantity units consistent in a hypothetical example.", "hi": "काल्पनिक उदाहरण में क्षेत्रफल और मात्रा की इकाइयाँ एक जैसी रखें।"}},
+        {"id": "10-2", "title": {"en": "Ask better buyer questions", "hi": "खरीदार से सही सवाल पूछें"}, "purpose": {"en": "Separate the questions to ask a buyer from unverified market assumptions.", "hi": "खरीदार से पूछने वाले सवालों को अपुष्ट बाज़ार अनुमानों से अलग रखें।"}},
+        {"id": "10-3", "title": {"en": "Read a break-even example", "hi": "न लाभ, न घाटे का उदाहरण पढ़ें"}, "purpose": {"en": "Explain how changing a sample cost changes the outcome, without forecasting farm earnings.", "hi": "समझाएँ कि नमूने की लागत बदलने से परिणाम कैसे बदलता है; खेत की कमाई का अनुमान न लगाएँ।"}}
+      ]
+    },
+    {
+      "id": "independent",
+      "title": {"en": "Choose an independent study topic", "hi": "स्व-अध्ययन का विषय चुनें"},
+      "summary": {"en": "Choose one topic or use the full catalogue. These suggestions are not a required order.", "hi": "कोई एक विषय चुनें या पूरी विषय सूची खोलें। सुझाया क्रम अनिवार्य नहीं है।"},
+      "steps": [
+        {"id": "0-2", "title": {"en": "Revisit plant processes", "hi": "पौधे की प्रक्रियाएँ दोहराएँ"}, "purpose": {"en": "Explain a plant process in your own words.", "hi": "पौधे की किसी प्रक्रिया को अपने शब्दों में समझाएँ।"}},
+        {"id": "12-0", "title": {"en": "Examine a worked comparison", "hi": "हल की गई तुलना देखें"}, "purpose": {"en": "Identify what was compared and what was measured in the example.", "hi": "उदाहरण में पहचानें कि किसकी तुलना हुई और क्या मापा गया।"}},
+        {"id": "12-1", "title": {"en": "Appraise a claim", "hi": "दावे का मूल्यांकन करें"}, "purpose": {"en": "Identify the stated uncertainty or missing evidence.", "hi": "बताई गई अनिश्चितता या अनुपलब्ध प्रमाण पहचानें।"}}
+      ]
+    },
+    {
+      "id": "seasonal",
+      "title": {"en": "Browse by crop stage", "hi": "फसल की अवस्था के अनुसार पढ़ें"},
+      "summary": {"en": "For a planned crop, choose the stage you want to study. This does not set dates, infer your crop stage, or schedule work.", "hi": "पहले से नियोजित फसल की जिस अवस्था के बारे में पढ़ना है, उसे चुनें। इससे तारीख, आपकी फसल की अवस्था या काम का समय तय नहीं होता।"},
+      "steps": [
+        {"id": "3-4", "title": {"en": "Transplanting and establishment", "hi": "रोपाई और पौध की स्थापना"}, "purpose": {"en": "Read about observations made while plants establish.", "hi": "पौध की स्थापना के दौरान होने वाले अवलोकनों के बारे में पढ़ें।"}},
+        {"id": "4-4", "title": {"en": "Root-zone observations", "hi": "जड़ क्षेत्र का अवलोकन"}, "purpose": {"en": "Recognise what to document in an example; do not infer a diagnosis, schedule or nutrient adjustment.", "hi": "उदाहरण में दर्ज करने योग्य बातें पहचानें; निदान, सिंचाई समय या पोषण में बदलाव तय न करें।"}},
+        {"id": "5-4", "title": {"en": "Flowering and fruit set", "hi": "फूल और फल लगना"}, "purpose": {"en": "Review which observations help describe fruit set.", "hi": "दोहराएँ कि फल लगने का वर्णन करने में कौन से अवलोकन उपयोगी हैं।"}},
+        {"id": "10-0", "title": {"en": "Harvest observations", "hi": "कटाई के अवलोकन"}, "purpose": {"en": "Compare colour and maturity observations without treating them as harvest clearance.", "hi": "रंग और परिपक्वता के अवलोकन की तुलना करें; इसे कटाई की मंज़ूरी न समझें।"}},
+        {"id": "11-0", "title": {"en": "Review the crop cycle", "hi": "फसल चक्र की समीक्षा करें"}, "purpose": {"en": "Identify questions to review after a crop rather than setting a calendar or treatment plan.", "hi": "फसल के बाद समीक्षा के सवाल पहचानें; समय-सारणी या उपचार योजना न बनाएँ।"}}
+      ]
+    }
+  ],
+  "guidance": [
+    {"before": "0-1", "after": "0-2", "why": {"en": "Knowing the organs helps you understand where the processes happen.", "hi": "पौधे के भागों को जानने से समझ आता है कि प्रक्रियाएँ कहाँ होती हैं।"}},
+    {"before": "0-4", "after": "1-2", "why": {"en": "Reading units first makes a sample report easier to interpret.", "hi": "पहले इकाइयाँ समझने से नमूना रिपोर्ट पढ़ना आसान होता है।"}},
+    {"before": "0-4", "after": "10-2", "why": {"en": "Consistent quantities make comparisons clearer.", "hi": "एक जैसी इकाइयों में मात्रा रखने से तुलना स्पष्ट होती है।"}},
+    {"before": "0-4", "after": "10-3", "why": {"en": "Unit checking helps you follow the arithmetic in a break-even example.", "hi": "इकाइयाँ जाँचने से लागत बराबर होने वाले उदाहरण की गणना समझ आती है।"}},
+    {"before": "0-4", "after": "12-0", "why": {"en": "Measurement basics help you interpret a worked comparison.", "hi": "माप की बुनियाद समझने से हल की गई तुलना पढ़ना आसान होता है।"}},
+    {"before": "0-1", "after": "4-2", "why": {"en": "Knowing plant parts helps connect nutrients to what different organs do.", "hi": "पौधे के भाग जानने से पोषक तत्वों और अंगों के काम का संबंध समझ आता है।"}},
+    {"before": "0-1", "after": "6-0", "why": {"en": "Knowing plant parts helps you describe exactly where you noticed a symptom.", "hi": "पौधे के भाग जानने से लक्षण की जगह ठीक-ठीक बता सकते हैं।"}},
+    {"before": "10-2", "after": "10-3", "why": {"en": "Distinguish buyer questions from assumptions before using sales figures.", "hi": "बिक्री के आँकड़े इस्तेमाल करने से पहले खरीदार के सवालों को अनुमानों से अलग करें।"}},
+    {"before": "12-0", "after": "12-1", "why": {"en": "A worked example of experimental units makes evidence limitations easier to spot.", "hi": "प्रयोग की इकाई का उदाहरण प्रमाण की सीमाएँ पहचानने में मदद करता है।"}}
+  ]
+}

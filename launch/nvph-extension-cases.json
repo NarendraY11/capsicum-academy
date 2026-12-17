@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "scope": "learning-only-fictional-cases",
+  "boundary": {
+    "en": "Practice only. This example is fictional. Do not use real farm records or treat the result as advice.",
+    "hi": "केवल अभ्यास। यह उदाहरण काल्पनिक है। वास्तविक खेत रिकॉर्ड का उपयोग न करें और परिणाम को सलाह न मानें।"
+  },
+  "sources": {
+    "ffs": {
+      "url": "https://www.fao.org/agriculture/ippm/programme/ffs-approach/en",
+      "section": "Farmer field school approach and facilitators",
+      "limit": "Learning through observation and comparison; not a credential or local farm instruction."
+    },
+    "icar": {
+      "url": "https://ebook.icar.org.in/index.php/bookprocess/pgmschorti_list",
+      "section": "Protected Cultivation of Vegetable Crops: syllabus and practicals",
+      "limit": "Evidence for study topics only; not local practice approval."
+    },
+    "iari": {
+      "url": "https://epubs.icar.org.in/index.php/IJAgS/article/download/59814/24626/149750#page=4",
+      "section": "Table 2, p. 913: marketable yield by protected structure",
+      "limit": "Different trial contexts; not gross harvest, buyer acceptance or a Narwal forecast."
+    },
+    "nhb": {
+      "url": "https://nhb.gov.in/NHBDPR/Capsicum_DPR.pdf#page=86",
+      "section": "§§5.4.5–5.4.6, pp. 86–88",
+      "limit": "Example model only; not current subsidy, engineering or authorisation."
+    },
+    "ucd": {
+      "url": "https://postharvest.ucdavis.edu/produce-facts-sheets/bell-pepper",
+      "section": "Maturity and Quality",
+      "limit": "General recognition categories; not a local buyer specification or operating instruction."
+    }
+  },
+  "cases": [
+    {
+      "id": "G0-area",
+      "mode": "simulate",
+      "entry": "AUX01",
+      "item": "0-4",
+      "sources": [
+        "icar",
+        "iari"
+      ],
+      "prompt": {
+        "en": "A fictional plot is 4,000 m². Its naturally ventilated house covers 2,500 m²; beds occupy 1,800 m². Which area would you report for yield per covered square metre?",
+        "hi": "एक काल्पनिक भूखंड 4,000 वर्ग मीटर है। प्राकृतिक वेंटिलेशन वाला ढाँचा 2,500 वर्ग मीटर और क्यारियाँ 1,800 वर्ग मीटर में हैं। ढके हुए प्रति वर्ग मीटर की उपज बताने के लिए कौन-सा क्षेत्र लिखेंगे?"
+      },
+      "check": {
+        "en": "Use 2,500 m² and name the denominator. Do not compare it with plots reported per bed area or assume a fan-pad trial applies here.",
+        "hi": "2,500 वर्ग मीटर लें और लिखें कि यह ढका क्षेत्र है। इसे प्रति क्यारी क्षेत्र वाले आँकड़ों से सीधे न तुलना करें, न मानें कि फैन-पैड परीक्षण यहाँ लागू है।"
+      }
+    },
+    {
+      "id": "G1-water-report",
+      "mode": "simulate",
+      "entry": "AUX01",
+      "item": "1-2",
+      "sources": [
+        "ffs",
+        "icar"
+      ],
+      "prompt": {
+        "en": "A fictional water report gives EC as ‘1.2’ without units, date or sample location. What would you check before interpreting it?",
+        "hi": "एक काल्पनिक पानी की रिपोर्ट में EC ‘1.2’ लिखा है, लेकिन इकाई, तारीख और नमूना लेने की जगह नहीं है। अर्थ निकालने से पहले क्या जाँचेंगे?"
+      },
+      "check": {
+        "en": "Ask for the missing units, date and sample location. A real report needs qualified interpretation; this number does not justify a recipe.",
+        "hi": "इकाई, तारीख और नमूना लेने की जगह पूछें। वास्तविक रिपोर्ट की व्याख्या योग्य सलाहकार से कराएँ; इस संख्या से कोई घोल तय नहीं होता।"
+      }
+    },
+    {
+      "id": "G2-nursery-lot",
+      "mode": "simulate",
+      "entry": "AUX01",
+      "item": "3-1",
+      "sources": [
+        "ffs",
+        "icar"
+      ],
+      "prompt": {
+        "en": "Two fictional seedling trays look similar. One has a lot ID and dated observations; the other has neither. What is missing from the comparison?",
+        "hi": "पौध की दो काल्पनिक ट्रे एक जैसी दिखती हैं। एक की बैच पहचान और तारीख सहित निरीक्षण लिखा है; दूसरी की दोनों चीज़ें गायब हैं। तुलना में क्या कमी है?"
+      },
+      "check": {
+        "en": "Ask for the second lot ID and comparable observations. Similar appearance alone confirms neither identity nor quality.",
+        "hi": "दूसरी ट्रे की बैच पहचान और तुलना योग्य निरीक्षण माँगें। सिर्फ एक जैसा दिखना पहचान या गुणवत्ता की पुष्टि नहीं है।"
+      }
+    },
+    {
+      "id": "G3-root-observation",
+      "mode": "simulate",
+      "entry": "AUX01",
+      "item": "4-4",
+      "sources": [
+        "ffs",
+        "icar"
+      ],
+      "prompt": {
+        "en": "Two fictional root-zone observations were taken at different intervals after watering and different times of day. Can you compare their numbers directly?",
+        "hi": "जड़ क्षेत्र के दो काल्पनिक निरीक्षण सिंचाई के बाद अलग-अलग अंतराल और दिन के अलग समय पर हुए। क्या संख्याओं की सीधी तुलना कर सकते हैं?"
+      },
+      "check": {
+        "en": "No. Note the differing times and ask what a comparable observation would look like. Do not turn this example into a watering schedule.",
+        "hi": "नहीं। समय का फ़र्क दर्ज करें और सोचें कि तुलना योग्य निरीक्षण कैसे होगा। इस उदाहरण से सिंचाई का समय तय न करें।"
+      }
+    },
+    {
+      "id": "G4-flower-count",
+      "mode": "simulate",
+      "entry": "AUX01",
+      "item": "5-4",
+      "sources": [
+        "ffs",
+        "icar"
+      ],
+      "prompt": {
+        "en": "Mark 20 flowers in each fictional group. At the same follow-up, 8 fruits remain from the marked flowers in A and 12 in B. What can you conclude?",
+        "hi": "दो काल्पनिक समूहों में 20-20 फूल चिह्नित हैं। एक ही समय पर दोबारा देखने पर उन्हीं फूलों से A में 8 और B में 12 फल टिके मिले। इससे क्या निष्कर्ष निकाल सकते हैं?"
+      },
+      "check": {
+        "en": "Report 8/20 and 12/20 for these observations. The difference does not show which factor caused it or justify an intervention.",
+        "hi": "इन निरीक्षणों के लिए 8/20 और 12/20 लिखें। इससे अंतर का कारण पता नहीं चलता और किसी कार्रवाई का आधार नहीं मिलता।"
+      }
+    },
+    {
+      "id": "G5-stop-and-refer",
+      "mode": "simulate",
+      "entry": "AUX01",
+      "item": "8-3",
+      "sources": [
+        "ffs",
+        "icar"
+      ],
+      "prompt": {
+        "en": "Imagine a leaf image with marks and a label image missing key details. Does either provide approval to act?",
+        "hi": "कल्पना करें कि पत्ती की तस्वीर में निशान हैं और लेबल की तस्वीर में ज़रूरी विवरण नहीं हैं। क्या किसी एक से कार्रवाई की मंज़ूरी मिलती है?"
+      },
+      "check": {
+        "en": "No. Describe what is visible, state uncertainty, and seek qualified review. An incomplete picture or label is not approval.",
+        "hi": "नहीं। जो दिख रहा है उसे बताएँ, अनिश्चितता साफ़ लिखें और योग्य विशेषज्ञ से समीक्षा कराएँ। अधूरी तस्वीर या लेबल मंज़ूरी नहीं है।"
+      }
+    },
+    {
+      "id": "G6-lot-balance",
+      "mode": "simulate",
+      "entry": "AUX01",
+      "item": "10-2",
+      "sources": [
+        "ucd",
+        "iari"
+      ],
+      "prompt": {
+        "en": "In a fictional 100 kg lot, a buyer accepts 65 kg, rejects 15 kg, and leaves 20 kg pending. How much has the buyer accepted? Do you know what's been paid?",
+        "hi": "100 किलो के काल्पनिक बैच में खरीदार ने 65 किलो स्वीकार किया, 15 किलो अस्वीकार किया और 20 किलो लंबित रखा। कितना स्वीकार हुआ? क्या भुगतान की जानकारी मिलती है?"
+      },
+      "check": {
+        "en": "65 kg accepted. Pending is not accepted, and acceptance is not payment. The 100 kg total is not the accepted weight.",
+        "hi": "65 किलो स्वीकार हुआ। लंबित माल स्वीकार नहीं हुआ और स्वीकृति भुगतान नहीं है। कुल 100 किलो स्वीकृत वज़न नहीं है।"
+      }
+    },
+    {
+      "id": "G7-delayed-payment",
+      "mode": "simulate",
+      "entry": "AUX01",
+      "item": "10-3",
+      "sources": [
+        "ffs",
+        "nhb"
+      ],
+      "prompt": {
+        "en": "In a fictional budget, a buyer invoice is unpaid and no subsidy has arrived. Which of these two inflows can you count today?",
+        "hi": "एक काल्पनिक बजट में खरीदार के बिल का भुगतान नहीं हुआ है और सब्सिडी भी नहीं आई है। इन दोनों में से आज कौन-सी आने वाली रकम गिन सकते हैं?"
+      },
+      "check": {
+        "en": "Neither counts today. Track each separately until received, then recheck the example cash gap. This is not a prediction of profit or eligibility.",
+        "hi": "आज दोनों में से कोई नहीं। रकम मिलने तक दोनों को अलग रखें और उदाहरण में नकदी की कमी फिर देखें। यह लाभ या पात्रता का अनुमान नहीं है।"
+      }
+    }
+  ]
+}

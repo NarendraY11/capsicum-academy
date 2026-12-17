@@ -77,7 +77,7 @@ def case(browser, origin, width, height, locale, theme):
         # Use the existing proposed curriculum spine; paging must remain bounded.
         guided = dash.locator('#capLearnGuided')
         assert guided.get_attribute('open') is None
-        guided.locator('summary').click()
+        guided.locator(':scope > summary').click()
         status=guided.locator('#capLearnGuidedStatus')
         items=guided.locator('[data-cap-guided-key]')
         assert status.get_attribute('data-total')=='55' and items.count()==6
@@ -91,7 +91,7 @@ def case(browser, origin, width, height, locale, theme):
         assert items.first.get_attribute('data-cap-guided-key')=='0-1'
         shot('guided', True)
         guided.locator('#capLearnGuidedPath').select_option('Commercial grower')
-        guided.locator('summary').click()
+        guided.locator(':scope > summary').click()
 
         # The full, original catalogue opens on demand, with bilingual query and paging.
         search = dash.locator('#capLearnTopicSearch')
