@@ -30,7 +30,9 @@
 html,body {background:var(--c2-canvas);color:var(--c2-ink);font-family:var(--c2-font);font-synthesis:none}
 button,input,select,textarea {font-family:inherit}
 :root[data-cap518-theme=dark] #view[data-cap518-page],
-:root[data-cap518-theme=dark] #view #cap517-university {
+:root[data-cap518-theme=dark] #view[data-cap518-page]:not([data-cap518-page=home]):not([data-cap518-page=cloud]),
+:root[data-cap518-theme=dark] #view #cap517-university,
+:root[data-cap518-theme=dark] #view:not([data-cap518-page=home]):not([data-cap518-page=cloud])>:is(.capUX-intro,.cap540-pageindex) {
   color-scheme:dark; --bg:var(--c2-canvas); --surface:var(--c2-panel); --text:var(--c2-ink);
   --muted:var(--c2-muted); --line:var(--c2-line); --accent:var(--c2-accent); --soft:var(--c2-soft);
 }
