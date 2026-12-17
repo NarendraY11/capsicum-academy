@@ -1,0 +1,75 @@
+/* Generated guest release: shared chrome only. Keep existing UX-C2 palette. */
+@media screen {
+.capGuestChrome .cap550-tools > :is(button,#academyAccountButton) {
+  min-width:44px; min-height:44px; flex:0 0 44px;
+}
+.capGuestChrome .cap550-tools #capLocaleSwitch {
+  font-weight:750; font-size:.82rem; line-height:1; white-space:nowrap;
+}
+.capGuestChrome #cap550MenuBody .capGuestUtilities {
+  padding:0 0 12px; border-bottom:1px solid var(--c2-line);
+}
+.capGuestChrome #cap550MenuBody .capGuestUtilitiesTitle {
+  margin:0 0 8px; color:var(--c2-muted);
+}
+.capGuestChrome #cap550MenuBody .capGuestMenuGroup {
+  min-width:0; border:1px solid var(--c2-line); border-radius:var(--c2-radius-sm);
+}
+.capGuestChrome #cap550MenuBody .capGuestMenuSummary {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px;
+  align-items:center; min-height:48px; padding:8px 12px; cursor:pointer;
+  color:var(--c2-ink); font-weight:700; list-style:none;
+}
+.capGuestChrome #cap550MenuBody .capGuestMenuSummary::-webkit-details-marker {display:none}
+.capGuestChrome #cap550MenuBody .capGuestMenuSummary::before {
+  content:''; width:7px; height:7px; border:solid var(--c2-muted); border-width:0 2px 2px 0;
+  transform:rotate(-45deg);
+}
+.capGuestChrome #cap550MenuBody .capGuestMenuGroup[open] > .capGuestMenuSummary::before {
+  transform:rotate(45deg);
+}
+.capGuestChrome #cap550MenuBody .capGuestGroupName {overflow-wrap:anywhere}
+.capGuestChrome #cap550MenuBody .capGuestGroupCount {
+  color:var(--c2-muted); font-size:.8rem; font-variant-numeric:tabular-nums;
+}
+.capGuestChrome #cap550MenuBody .capGuestMenuGroup > .cap550-directory {
+  border-top:1px solid var(--c2-line); padding:8px;
+}
+.capGuestChrome .capGuestMenuSummary:focus-visible {outline-offset:-4px}
+@media (min-width:851px) {
+  .capGuestChrome .side .brand .cap550-tools {
+    display:grid; grid-template-columns:repeat(4,minmax(44px,1fr)); gap:6px; max-width:100%;
+  }
+  .capGuestChrome .side .brand .cap550-tools #cap550SettingsButton {
+    display:flex; align-items:center; justify-content:flex-start; gap:8px;
+    width:100%; grid-column:1/-1; padding:0 10px;
+  }
+  .capGuestChrome #cap550SettingsButton::after {
+    content:attr(data-guest-label); font-size:.86rem; line-height:1.35;
+  }
+}
+@media (max-width:850px) {
+  html.capGuestChrome {
+    scroll-padding-block-start:calc(76px + env(safe-area-inset-top));
+    scroll-padding-block-end:calc(70px + env(safe-area-inset-bottom));
+  }
+  html.capGuestChrome .side {
+    position:sticky; top:0; z-index:40; padding-block-start:calc(7px + env(safe-area-inset-top));
+  }
+  .capGuestChrome .side .brand .cap550-tools {gap:4px!important}
+}
+@media (max-width:450px) {
+  html.capGuestChrome .side {padding-inline:8px}
+  .capGuestChrome .side .brand {
+    display:grid; grid-template-columns:32px minmax(0,1fr) max-content;
+    column-gap:4px; row-gap:0; align-items:center; width:100%;
+  }
+  .capGuestChrome .side .brand > div:nth-child(2) {
+    font-size:.8rem; line-height:1.18; min-width:0;
+  }
+  .capGuestChrome .side .brand small {display:none}
+  .capGuestChrome .side .brand .cap550-tools {justify-content:flex-end}
+  .capGuestChrome .side .brand .cap550-tools #cap550SettingsButton {display:none}
+  .capGuestChrome #nav3select[hidden] {display:none!important}
+}
+}

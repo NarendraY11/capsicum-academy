@@ -63,6 +63,8 @@ fs.writeFileSync(path.join(out,'v5/r2-safety.js'),"'use strict';Object.definePro
 // UX-C1 presentation only, after the existing online transformations.
 require('./ux-c1.cjs')(out);
 require('./ux-c3-reader.cjs')(out);
+require('./learning-journey.cjs')(out);
+require('./ux-c4-agronomy.cjs').apply({edit,one});
 // C2 is a final public-only stylesheet. The original application and C1 stay unchanged.
 fs.copyFileSync(path.join(root,'launch/ux-c2.css'),path.join(out,'v5/ux/ux-c2.css'));
 edit('index.html',s=>one(s,'<link rel="stylesheet" href="./v5/ux/ui.css">','<link rel="stylesheet" href="./v5/ux/ui.css"><link rel="stylesheet" href="./v5/ux/ux-c2.css">'));
@@ -72,6 +74,9 @@ const key=config.match(/publishableKey:"(sb_publishable_[A-Za-z0-9_-]+)"/)?.[1];
 fs.writeFileSync(path.join(out,'online/config.js'),'window.CAP_PUBLIC_CONFIG=Object.freeze('+JSON.stringify({url:'https://ybvahrmdkyhofytiwtvn.supabase.co',key})+');window.CAP530_CONFIG=Object.freeze({enabled:false,automatic:false});window.CAP530=Object.freeze({changed:()=>{},mount:el=>{const p=document.createElement("p");p.textContent="Use the online account controls above. Legacy restore and offline synchronization are disabled.";el.prepend(p)}});');
 fs.copyFileSync(path.join(root,'launch/online-storage.js'),path.join(out,'online/storage.js'));
 fs.copyFileSync(path.join(root,'launch/privacy.html'),path.join(out,'online/privacy.html'));
+require('./locale-shell.cjs')(out);
+require('./locale-guest.cjs')(out);
+require('./ux-guest-chrome.cjs')(out);
 assert.ok(!fs.existsSync(path.join(out,'sw.js'))&&!fs.existsSync(path.join(out,'cloud'))&&!fs.existsSync(path.join(out,'archive')));
 for(const p of ['v5/validation550.js','v5/genetics5514.js','textbook/part-1.js','textbook/part-2.js','textbook/part-3.js'])assert.deepEqual(fs.readFileSync(path.join(out,p)),fs.readFileSync(path.join(root,p)));
 const acorn=require('acorn');for(const m of fs.readFileSync(path.join(out,'index.html'),'utf8').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!m[1].includes('src='))acorn.parse(m[2],{ecmaVersion:'latest'});

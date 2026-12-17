@@ -13,11 +13,15 @@ const {files} = read('release-online-manifest.json');
 const expected = new Map(files.map(entry => [entry.path, entry]));
 assert.equal(expected.size, files.length, 'Duplicate manifest paths');
 for (const item of ['public/index.html', 'public/sw.js', 'public/online/privacy.html',
-                    'api/public-account.js', 'vercel.json']) {
+                    'public/online/privacy-hi.html', 'api/public-account.js', 'vercel.json']) {
   assert.ok(expected.has(item), 'Missing release file: ' + item);
 }
 assert.deepEqual(fs.readFileSync(path.join(release, 'public/sw.js')),
                  fs.readFileSync(path.join(__dirname, 'retire-worker.js')));
+for (const notice of ['privacy.html', 'privacy-hi.html']) {
+  assert.deepEqual(fs.readFileSync(path.join(release, 'public/online', notice)),
+                   fs.readFileSync(path.join(__dirname, notice)), notice);
+}
 for (const config of ['vercel.json', 'release-online/vercel.json']) {
   assert.equal(read(config).git.deploymentEnabled, false, 'Git deployments must remain disabled');
 }

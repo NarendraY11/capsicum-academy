@@ -11,6 +11,14 @@ report={'scope':'generated online package, guest, simulated account outage; not 
 flags=['wcag2a','wcag2aa','wcag21aa','wcag22aa']
 def audit(page):
  return page.evaluate("""async flags=>{const a=await axe.run(document,{runOnly:{type:'tag',values:flags}});return a.violations.filter(x=>['serious','critical'].includes(x.impact)).map(x=>({id:x.id,targets:x.nodes.map(n=>n.target),details:x.nodes.map(n=>n.failureSummary)}))}""",flags)
+def open_settings(page):
+ direct=page.locator('#cap550SettingsButton')
+ if direct.is_visible():
+  direct.click()
+  return
+ page.locator('#cap550MenuButton').click()
+ page.locator('#cap550Menu .capGuestUtilities [data-go=settings]').click()
+
 try:
  with sync_playwright() as p:
   b=p.chromium.launch()
@@ -48,7 +56,7 @@ try:
      print('PUBLIC',width,theme,id,'PASS' if not entry['errors'] else entry['errors'],flush=True)
     stage='settings entry'
     try:
-     page.locator('#cap550SettingsButton').click()
+     open_settings(page)
      assert 'Local-first farm learning' not in page.locator('#view').inner_text()
      stage='theme change'
      page.locator('#cap518theme').select_option('dark' if theme=='light' else 'light')
@@ -74,14 +82,15 @@ try:
      stage='Escape and focus restoration'
      page.keyboard.press('Escape')
      page.locator('#academyAccountDialog').wait_for(state='hidden')
-     page.wait_for_function("document.activeElement.id==='academyAccountButton'",timeout=3000)
-     assert page.evaluate("document.activeElement.id==='academyAccountButton'"),'Focus must return to account header'
+     page.wait_for_function("document.activeElement.id==='publicDataAccount'",timeout=3000)
+     assert page.evaluate("document.activeElement.id==='publicDataAccount'"),'Focus must return to the actual account trigger'
      stage='Hindi reader'
      page.evaluate("go('education5')")
      page.locator('#cap517language').select_option('hi')
-     assert page.locator('#cap517lesson section[lang=hi]').is_visible()
-     page.locator('#cap517language').select_option('both')
-     assert page.locator('#cap517lesson section[lang=hi]').is_visible()
+     assert page.locator('#cap517lesson > article > section[lang=hi], #cap517lesson > article > .ux56-parallel > section[lang=hi]').is_visible()
+     page.evaluate("history.pushState({}, '', '/?route=%2Flearn%2Flesson&entry=AUX01&item=0-0&lang=bi'); dispatchEvent(new PopStateEvent('popstate'))")
+     assert page.locator('#cap517lesson > article > section[lang=hi], #cap517lesson > article > .ux56-parallel > section[lang=hi]').is_visible()
+     assert page.locator('#cap517lesson > article > section[lang=en], #cap517lesson > article > .ux56-parallel > section[lang=en]').is_visible()
      stage='guest remains unauthenticated'
      assert page.evaluate('!CAP_SYNTH_STORAGE.ready')
      report['journeys'].append({'width':width,'theme':theme,'status':'PASS'})

@@ -8,6 +8,14 @@ srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,di
 th=threading.Thread(target=srv.serve_forever,daemon=True);th.start()
 origin='http://127.0.0.1:'+str(srv.server_port)
 report=[]
+def open_settings(page):
+ direct=page.locator('#cap550SettingsButton')
+ if direct.is_visible():
+  direct.click()
+  return
+ page.locator('#cap550MenuButton').click()
+ page.locator('#cap550Menu .capGuestUtilities [data-go=settings]').click()
+
 try:
  with sync_playwright() as p:
   browser=p.chromium.launch()
@@ -52,7 +60,7 @@ try:
     wrap.get_by_role('button',name='Open existing chapter',exact=True).first.click()
     assert page.locator('#cap517lesson').is_visible()
     assert not page.locator('#nav .ux56-subitem').filter(has_text='Settings').count()
-    page.locator('#cap550SettingsButton').click()
+    open_settings(page)
     assert page.locator('#cap518theme').is_visible()
     page.locator('#academyAccountButton').click()
     assert page.locator('#uxc1GuestInfo').is_visible()

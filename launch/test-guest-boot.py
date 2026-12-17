@@ -66,13 +66,16 @@ def mobile(browser, width, theme, js=True):
     return context.new_page()
 
 
-def assert_recovery_control(page):
+def assert_recovery_control(page, lang='en'):
     boot = page.locator('#capLaunchBoot')
     boot.wait_for(state='visible')
     assert not page.locator('.shell').is_visible()
     assert not boot.locator('.opening').is_visible()
-    assert boot.locator('#capLaunchStatus [lang=hi]:visible').count() == 1
-    retry = page.get_by_role('link', name='Retry loading / फिर से खोलें', exact=True)
+    assert page.locator('html').get_attribute('lang') == lang
+    assert boot.locator(f'#capLaunchStatus [lang={lang}]:visible').count() == 1
+    other = 'en' if lang == 'hi' else 'hi'
+    assert boot.locator(f'#capLaunchStatus [lang={other}]:visible').count() == 0
+    retry = page.get_by_role('link', name='फिर से खोलें' if lang == 'hi' else 'Retry loading', exact=True)
     assert retry.is_visible()
     bounds = retry.bounding_box()
     assert bounds['height'] >= 44 and bounds['width'] >= 44
@@ -81,13 +84,13 @@ def assert_recovery_control(page):
     return retry
 
 
-def assert_restored(page):
+def assert_restored(page, lang='en'):
     page.wait_for_function("""document.documentElement.dataset.capLaunch === 'ready'
         && !document.querySelector('#academyAccountButton').disabled""")
     assert page.locator('#capLaunchBoot').count() == 0
     assert page.locator('.shell').is_visible()
-    assert page.locator('#saveStatus').inner_text() == 'Guest access'
-    assert page.get_by_text('Your learning journey', exact=True).is_visible()
+    assert page.locator('#saveStatus').inner_text() == ('अतिथि उपयोग' if lang == 'hi' else 'Guest access')
+    assert page.get_by_text('आपका अध्ययन मार्ग' if lang == 'hi' else 'Your learning journey', exact=True).is_visible()
     assert page.evaluate("""!document.documentElement.hasAttribute('data-cap-boot')
         && !CAP_SYNTH_STORAGE.ready && CAP5515.release==='HOLD' && CAP5514.cultivar==='HOLD'""")
 
@@ -110,21 +113,22 @@ try:
             'el => getComputedStyle(el).backgroundColor') == 'rgb(0, 0, 0)'
         script_gate.set()
         assert_restored(page)
-        print('PASS 320 dark: pre-body timeout, bilingual retry and automatic recovery')
+        print('PASS 320 dark: pre-body timeout, English retry and automatic recovery')
         page.context.close()
 
         # Block the final script on the first visit. A user tap must actually reload it.
         page = mobile(browser, 390, 'light')
+        page.add_init_script("localStorage.setItem('capsicum-ui-language-v1','hi')")
         page.route('**/online/storage.js', lambda route: route.abort(), times=1)
         page.goto(origin + '/', wait_until='domcontentloaded')
-        retry = assert_recovery_control(page)
+        retry = assert_recovery_control(page, 'hi')
         assert page.locator('#capLaunchBoot .failed').is_visible()
         page.keyboard.press('Tab')
         assert retry.evaluate('el => el === document.activeElement')
         page.screenshot(path=str(ROOT / 'candidate-guest-retry-light.png'))
         retry.tap()
-        assert_restored(page)
-        print('PASS 390 light: failed script, keyboard focus and tap-to-retry')
+        assert_restored(page, 'hi')
+        print('PASS 390 light: failed script, Hindi keyboard focus and tap-to-retry')
         page.context.close()
 
         page = mobile(browser, 360, 'dark', js=False)

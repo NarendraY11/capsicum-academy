@@ -46,8 +46,17 @@ try:
     assert text in copy,text
    for stale in ('If you choose Google sign-in', 'Use the online account controls', 'Use Request account deletion'):
     assert stale not in copy,stale
-   hindi=' '.join(notice.locator('main p[lang="hi"]').all_inner_texts())
+   assert notice.locator('html').get_attribute('lang')=='en'
+   assert notice.locator('main p[lang="hi"]').count()==0
+   hi=c.new_page()
+   hi.goto(f'http://127.0.0.1:{srv.server_port}/online/privacy-hi.html',wait_until='domcontentloaded')
+   assert hi.locator('html').get_attribute('lang')=='hi'
+   assert hi.get_by_role('heading',name='गोपनीयता और खाता डेटा',exact=True).is_visible()
+   hindi=hi.locator('main').inner_text()
    assert 'ऑनलाइन सहेजने की सुविधा अभी उपलब्ध नहीं है' in hindi and 'संचालक की मंज़ूरी अभी बाकी है' in hindi
+   assert hi.locator('form,input,script,iframe').count()==0
+   assert hi.evaluate('document.documentElement.scrollWidth<=innerWidth+2'), 'Hindi notice overflow'
+   hi.close()
    assert notice.get_by_role('link',name='Return to Capsicum Academy').get_attribute('href')=='../'
    assert notice.locator('form,input,script,iframe').count()==0
    assert notice.evaluate('document.documentElement.scrollWidth<=innerWidth+2'), 'Privacy notice overflow'

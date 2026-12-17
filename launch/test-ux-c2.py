@@ -8,6 +8,14 @@ srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,di
 th=threading.Thread(target=srv.serve_forever,daemon=True);th.start()
 origin='http://127.0.0.1:'+str(srv.server_port)
 report={'scope':'generated public UI; no real account, farm data or physical devices','routes':[],'contexts':[]}
+def open_settings(page):
+ direct=page.locator('#cap550SettingsButton')
+ if direct.is_visible():
+  direct.click()
+  return
+ page.locator('#cap550MenuButton').click()
+ page.locator('#cap550Menu .capGuestUtilities [data-go=settings]').click()
+
 try:
  with sync_playwright() as p:
   browser=p.chromium.launch()
@@ -43,11 +51,11 @@ try:
     assert page.evaluate("getComputedStyle(document.activeElement).outlineStyle")!='none'
     search.fill('0-0')
     assert page.locator('.ux56-learning .ux56-chapter').count()>0
-    page.locator('#cap550SettingsButton').click()
+    open_settings(page)
     page.locator('#cap518reading').select_option('large')
     page.evaluate("go('education5')")
     assert page.evaluate("parseFloat(getComputedStyle(document.querySelector('.cap517chapter p')).fontSize)")>=18
-    page.locator('#cap550SettingsButton').click()
+    open_settings(page)
     page.locator('#cap550ResetAppearance').click()
     assert page.evaluate("document.documentElement.dataset.cap518Theme")==theme
     page.locator('#academyAccountButton').click()

@@ -114,7 +114,7 @@ try:
       login(p);check('same account restores online data on sign-in',p.evaluate("state.notes['synthetic-online']")=='SYNTHETIC A हिन्दी')
       p.get_by_role('button',name='Close account',exact=True).click();p.locator('#academyAccountDialog').wait_for(state='hidden')
       p.evaluate("go('farm5')");p.locator('#v5area').fill('4000');p.locator('#v5target').fill('40');p.locator('#v5recovery').fill('90');p.locator('#v5marketable').check()
-      p.get_by_role('button',name='Save profile and apply to DPR').click();p.locator('#onlineStatus').filter(has_text='Saved online · revision 2').wait_for(state='attached')
+      p.get_by_role('button',name=re.compile(r'^Apply planning values(?: \/ योजना के मान लागू करें)?$')).click();p.locator('#onlineStatus').filter(has_text='Saved online · revision 2').wait_for(state='attached')
       account_panel(p)
       check('actual farm profile writer uses online authority',heads[A]['payload']['legacyState']['v3']['dpr']['area']==4000)
       c.set_offline(True);p.wait_for_function('!navigator.onLine');note(p,'SYNTHETIC disconnected');p.locator('#onlineStatus').filter(has_text='not confirmed').wait_for()
@@ -167,6 +167,13 @@ try:
       reveal(q.get_by_role('button',name='Save learning and assignment',exact=True)).click()
       wait_save(rev)
       check('actual Hindi learning form committed online','SYNTHETIC PHASE C LEARNING' in json.dumps(heads[B]['payload']))
+      rev=heads[B]['revision']
+      q.locator('#cap517CheckJump').click()
+      q.locator('#cap517exam fieldset input[data-canonical="0"]').first.check()
+      q.locator('#cap517exam button[onclick="cap517Submit()"]').click()
+      q.locator('#cap517Result').filter(has_text='1 / 1').wait_for()
+      wait_save(rev)
+      check('entitled Submit displays feedback and commits one result',heads[B]['payload']['legacyState']['v5']['university517']['0-0']['attempts'][-1]['answers']==[0])
       q.evaluate("go('farm5')")
       for k,v in {'taskScope':'SYNTHETIC PHASE C FARM','taskWorker':'SYNTHETIC WORKER','due':'2026-12-17','planned':'2','taskNote':'SYNTHETIC desk exercise'}.items():
           reveal(q.locator('#cap527'+k)).fill(v)

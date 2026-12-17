@@ -78,6 +78,12 @@ def check_reader(browser, origin, width, height, theme):
         assert not problems, problems
 
     try:
+        assert chapter.input_value() == '0-0' and language.input_value() == 'en'
+        assert lesson.locator(':scope > article > section[lang=en], :scope > article > .ux56-parallel > section[lang=en]').is_visible()
+        assert lesson.locator(':scope > article > section[lang=hi], :scope > article > .ux56-parallel > section[lang=hi]').count() == 0
+        # The public legacy compare URL still works, but is no longer the default.
+        page.evaluate("history.pushState({}, '', '/?route=%2Flearn%2Flesson&entry=AUX01&item=0-0&lang=bi'); dispatchEvent(new PopStateEvent('popstate'))")
+        assert page.locator('html').get_attribute('lang') == 'en'
         assert chapter.input_value() == '0-0' and language.input_value() == 'both'
         assert prev.is_disabled() and nxt.is_enabled()
         assert 'semantic review is incomplete' in lesson.locator('.ux56-readerbar').inner_text()
@@ -102,7 +108,7 @@ def check_reader(browser, origin, width, height, theme):
         accessibility()
         language.select_option('hi')
         assert not lesson.locator('.uxc3-languages').count()
-        assert lesson.locator('section[lang=hi]').is_visible()
+        assert lesson.locator(':scope > article > section[lang=hi], :scope > article > .ux56-parallel > section[lang=hi]').is_visible()
         fallback = lesson.locator('.uxc3-limits')
         fallback.locator('summary').click()
         assert fallback.locator('p[lang=en]').is_visible()
@@ -121,8 +127,9 @@ def check_reader(browser, origin, width, height, theme):
         assert not lesson.locator('.uxc3-limits').count()
         language.select_option('en')
         assert not lesson.locator('.uxc3-languages,.uxc3-limits').count()
-        assert lesson.locator('section[lang=en]').is_visible()
-        language.select_option('both')
+        assert lesson.locator(':scope > article > section[lang=en], :scope > article > .ux56-parallel > section[lang=en]').is_visible()
+        page.evaluate("history.pushState({}, '', '/?route=%2Flearn%2Flesson&entry=AUX01&item=12-3&lang=bi'); dispatchEvent(new PopStateEvent('popstate'))")
+        assert chapter.input_value() == '12-3' and language.input_value() == 'both'
         assert lesson.locator('.uxc3-languages').count() == 1
         assert page.evaluate("!CAP_SYNTH_STORAGE.ready && CAP5515.release==='HOLD' && CAP5514.cultivar==='HOLD'")
         layout()
