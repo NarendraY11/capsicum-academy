@@ -109,8 +109,9 @@ async function start(){
  window.cap5Export=async()=>exclusive(async()=>{if(!account)throw Error('Sign in first');const h=await readHead();download('capsicum-online-backup.json',JSON.stringify(h.payload,null,2),'application/json');say('Online backup export requested.')});
  window.addEventListener('offline',()=>{if(account)say('No internet connection. Changes are not saved online. Keep this tab open.')});
  window.addEventListener('beforeunload',e=>{if(dirty||pending||busy||legacyUnsaved){e.preventDefault();e.returnValue=''}});
+ legacyUnsaved=false;say('Browse learning content or sign in to save.');window.CAP_PUBLIC_UI_READY?.();
  try{if(oauth){say('Google sign-in is not available. Please use email and password.')}else if(code&&!recovery){await signed(await auth('confirm',{code}));url.searchParams.delete('code');history.replaceState(null,'',url)}else if(!recovery){await signed(await auth('refresh'))}}catch(e){say(e.status===401?'Browse learning content or sign in to save.':e.message)}
  finally{initializing=false;paint();if(code||oauth){box.showModal();accountIcon.setAttribute('aria-expanded','true')}}
 }
-start().catch(e=>{initializing=false;clear();say('Online initialization failed: '+e.message)});
+start().catch(e=>{initializing=false;window.CAP_PUBLIC_UI_FAILED?.();if(box&&accountIcon){clear();say('Online initialization failed: '+e.message)}});
 })();
