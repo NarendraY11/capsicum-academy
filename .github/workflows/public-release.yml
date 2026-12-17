@@ -1,0 +1,37 @@
+name: V5.6 release candidate acceptance
+on:
+  push:
+    branches: [v5.6-public-release]
+permissions:
+  contents: read
+jobs:
+  combined:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build combined release
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund acorn@8.14.1
+          node launch/build.cjs
+          node launch/test-account.cjs
+          node launch/package-release.cjs
+          cp launch/retire-worker.js release-online/public/sw.js
+          python3 research/quality/reference.py
+      - name: Install browser tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/cap-release"
+          "$RUNNER_TEMP/cap-release/bin/python" -m pip install playwright==1.51.0
+          "$RUNNER_TEMP/cap-release/bin/python" -m playwright install --with-deps chromium
+      - name: Prior actual application acceptance and combined visual checks
+        run: |
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip link add capfixture0 type veth peer name capfixture1; ip addr add 192.0.2.1/30 dev capfixture0; ip addr add 192.0.2.2/30 dev capfixture1; ip link set capfixture0 up; ip link set capfixture1 up; test -z "$(ip route show default)"; runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$6"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-release/bin/python" "$GITHUB_WORKSPACE/launch/test-online.py" "$GITHUB_WORKSPACE/launch/test-release-ui.py"
+      - name: Capture candidate visual evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: candidate-visual-evidence
+          path: candidate-*.png
+          compression-level: 0

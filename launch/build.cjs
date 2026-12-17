@@ -22,7 +22,7 @@ edit('index.html',s=>{
  s=s.slice(0,a)+"let state=JSON.parse(JSON.stringify(base)),legacyStoredRaw=null,legacyReadOK=true,legacyUnsaved=false;window.CAP530_FRESH_START=true;"+s.slice(b);
  s=one(s,"function legacyCurrent(){try{return legacyReadOK&&localStorage.getItem('capsicum-academy-v1')===legacyStoredRaw}catch{return false}}","function legacyCurrent(){return true}");
  s=one(s,'<script src="./cloud/config530.js"></script><script src="./cloud/sync530.js"></script>','<script src="./online/config.js"></script>');
- s=one(s,'<script src="./v5/shell.js"></script></body></html>','<script src="./v5/shell.js"></script><script src="./online/storage.js"></script></body></html>');
+ s=one(s,'<script src="./v5/shell.js"></script></body></html>','<script src="./v5/quality5515.js"></script><script src="./v5/shell.js"></script><script src="./online/storage.js"></script></body></html>');
  const pattern=/(\bon(?:input|change)="[^"]*?);save\(\)(?=;|")/g;let n=0;
  s=s.replace(pattern,(_,prefix)=>{n++;return prefix+';CAP_SYNTH_STORAGE?.stage()'});assert.equal(n,7);
  s=one(s,'state.hyscores=scores;save();','state.hyscores=scores;');

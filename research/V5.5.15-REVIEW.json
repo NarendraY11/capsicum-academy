@@ -1,0 +1,34 @@
+{
+  "total": 976,
+  "checked": 117,
+  "partial": 70,
+  "unreviewed": 789,
+  "unresolved": 859,
+  "previous": "research/V5.5.14-REVIEW.json",
+  "reviewed": [
+    {
+      "id": "5.4.13:maturity",
+      "status": "PARTIAL",
+      "claim": "Mature-green commercial harvest, cultivar colour, firmness and low ethylene response supported; complete development-timing claim and local harvest decisions still unresolved.",
+      "url": "https://postharvest.ucdavis.edu/produce-facts-sheets/bell-pepper",
+      "location": "Maturity/Quality and Ethylene, lines 62–100",
+      "limits": "Wageningen timing experiment not independently reopened; no maturity threshold."
+    },
+    {
+      "id": "5.4.13:grade",
+      "status": "PARTIAL",
+      "claim": "Official classes and minimum requirements differ from farm buyer grades; soundness and sizing supported; Indian and destination-specific applicability and full workflow unresolved.",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R2429",
+      "location": "Annex I Part B Part 8, II–V, lines 4964–5169",
+      "limits": "No export or food-safety certification."
+    },
+    {
+      "id": "5.4.13:physiology",
+      "status": "PARTIAL",
+      "claim": "Postharvest respiration, water loss and firmness supported; cell-wall contributions supported by CFTRI abstract; complete claims on temperature, humidity and decay not independently resolved.",
+      "url": "https://postharvest.ucdavis.edu/produce-facts-sheets/bell-pepper",
+      "location": "Lines 82–100; CFTRI abstract https://ir.cftri.res.in/1421/ lines 31–33",
+      "limits": "No cold-chain or shelf-life recommendation."
+    }
+  ]
+}
