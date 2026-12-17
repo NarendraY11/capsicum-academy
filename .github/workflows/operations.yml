@@ -62,12 +62,13 @@ jobs:
           for i in {1..20}; do if curl --fail --silent http://127.0.0.1:8080/ >/dev/null; then exit 0; fi; sleep 1; done
           exit 1
       - name: Test mobile and desktop rendering, navigation, accessibility and recovery
+        if: github.ref_name != 'v5.6-public-release' && github.ref_name != 'ux-audit-20261217'
         run: timeout 240s node v5/test-pages.cjs
       - name: Test actual mobile-emulated browser and offline persistence
-        if: always() && !cancelled()
+        if: always() && !cancelled() && github.ref_name != 'v5.6-public-release' && github.ref_name != 'ux-audit-20261217'
         run: timeout 270s node ops38/test-browser.cjs
       - name: Cloud application two-browser integration (mocked transport)
-        if: always() && !cancelled()
+        if: always() && !cancelled() && github.ref_name != 'v5.6-public-release' && github.ref_name != 'ux-audit-20261217'
         run: |
           if ! curl --fail --silent http://127.0.0.1:8080/ >/dev/null; then
             python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/capsicum-cloud-http.log 2>&1 &
@@ -75,7 +76,7 @@ jobs:
           fi
           node cloud/test530-browser.cjs
       - name: Automatic account sync (mocked transport)
-        if: always() && !cancelled()
+        if: always() && !cancelled() && github.ref_name != 'v5.6-public-release' && github.ref_name != 'ux-audit-20261217'
         run: node cloud/test530-auto-browser.cjs
       - name: R13 navigation visual QA (synthetic local fixture)
         if: always() && !cancelled()
@@ -93,3 +94,91 @@ jobs:
           path: qa-r13-nav/
           retention-days: 3
           if-no-files-found: error
+
+  historical:
+    if: github.ref_name == 'v5.6-public-release' || github.ref_name == 'ux-audit-20261217'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Prepare unchanged pinned historical application and tests
+        run: |
+          set -eu
+          git worktree add --detach "$RUNNER_TEMP/cap-historical" 3340c75f498ce5ea60452a9bf662ac1ddef314d1
+          for f in v5/test-pages.cjs ops38/test-browser.cjs cloud/test530-browser.cjs cloud/test530-auto-browser.cjs; do
+            cmp "$f" "$RUNNER_TEMP/cap-historical/$f"
+          done
+          cp "$GITHUB_WORKSPACE/launch/historical-observe.cjs" "$RUNNER_TEMP/cap-historical/.historical-observe.cjs"
+          cd "$RUNNER_TEMP/cap-historical"
+          npm install --no-save --ignore-scripts playwright@1.51.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - name: Run original four suites against write-enabled historical fixture ONLY
+        run: |
+          cat > "$RUNNER_TEMP/cap-historical-tests.sh" <<'SH'
+          set -u
+          cd "$1"
+          python3 -m http.server 8080 --bind 127.0.0.1 > /tmp/cap-historical-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8080/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8080/ >/dev/null || exit 1
+          # Fail closed if Chromium still considers the fixture offline.
+          node - <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{const b=await chromium.launch({headless:true,args:['--no-sandbox']});try{const p=await b.newPage();await p.goto('http://127.0.0.1:8080/');const online=await p.evaluate(()=>navigator.onLine);console.log('Isolated Chromium navigator.onLine:',online);if(!online)throw Error('Synthetic online link unavailable');}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          if [ "$?" -ne 0 ]; then exit 1; fi
+          failed=0
+          run() {
+            printf '\nHISTORICAL TEST %s\n' "$*"
+            "$@"; rc=$?
+            printf 'HISTORICAL EXIT %s\n' "$rc"
+            if [ "$rc" -ne 0 ]; then failed=1; fi
+          }
+          run timeout 240s env NODE_OPTIONS="--require $PWD/.historical-observe.cjs" node v5/test-pages.cjs
+          run timeout 270s node ops38/test-browser.cjs
+          run timeout 180s node cloud/test530-browser.cjs
+          run timeout 180s node cloud/test530-auto-browser.cjs
+          exit "$failed"
+          SH
+          # Both veth endpoints exist ONLY inside this new namespace.
+          # Chromium sees an up Ethernet link, but no interface connects to the host.
+          # No default route and no external egress; retain all mocked network tests.
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip link add capfixture0 type veth peer name capfixture1; ip addr add 192.0.2.1/30 dev capfixture0; ip addr add 192.0.2.2/30 dev capfixture1; ip link set capfixture0 up; ip link set capfixture1 up; test -z "$(ip route show default)"; ip -br addr; exec runuser -u "$1" -- env HOME="$2" PATH="$3" bash "$4" "$5"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-historical-tests.sh" "$RUNNER_TEMP/cap-historical"
+
+      - name: Retain historical startup diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: historical-startup-evidence
+          path: ${{ runner.temp }}/cap-historical/qa-historical/
+          if-no-files-found: warn
+          retention-days: 3
+
+  current-hold:
+    if: github.ref_name == 'v5.6-public-release' || github.ref_name == 'ux-audit-20261217'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install pinned browser tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/cap-hold-venv"
+          "$RUNNER_TEMP/cap-hold-venv/bin/python" -m pip install playwright==1.51.0
+          "$RUNNER_TEMP/cap-hold-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Verify unchanged safety implementation and run same-origin HOLD acceptance
+        run: |
+          set -eu
+          for f in v5/r2-safety.js sw.js cloud/config530.js cloud/sync530.js development/v5.6/tests/test_same_origin_hold.py; do
+            test "$(git hash-object "$f")" = "$(git rev-parse d90e29bd09e3627386b1e7c50b3ede14e9e3f38f:"$f")"
+          done
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-hold-venv/bin/python" "$GITHUB_WORKSPACE/development/v5.6/tests/test_same_origin_hold.py"

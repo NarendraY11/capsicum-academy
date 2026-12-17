@@ -99,6 +99,7 @@ try:
       p.wait_for_function("document.activeElement.id==='academyAccountButton'")
       check('account dialog keyboard dismissal restores header focus',p.evaluate("document.activeElement.id==='academyAccountButton'"))
       login(p);login(q)
+      check('account includes authoritative export action',p.get_by_role('button',name='Export saved records',exact=True).is_visible())
       check('signed-in header icon opens account settings',p.locator('#academyAccountButton').get_attribute('aria-label')=='Account settings')
       check('fresh authenticated accounts have empty records',p.evaluate("!state.notes.legacy") and q.evaluate("!state.notes.legacy") and not heads)
       stale=open_page(c);login(stale)
@@ -141,9 +142,44 @@ try:
       with p.expect_download() as dl:
           p.evaluate('cap5Export()')
       exported=json.loads(pathlib.Path(dl.value.path()).read_text())
+      with p.expect_download() as dl2:
+          p.get_by_role('button',name='Export saved records',exact=True).click()
+      check('visible export action returns authoritative records',json.loads(pathlib.Path(dl2.value.path()).read_text())==heads[A]['payload'])
       check('private account export contains committed own records',exported==heads[A]['payload'])
       privacy=p.get_by_role('link',name='Privacy and account data',exact=True)
       check('privacy notice accessible from account UI',privacy.count()==1 and p.request.get(origin+'/online/privacy.html').ok)
+      # Test real learning and farm form writes using account B, after original exact-revision checks.
+      a_before=copy.deepcopy(heads[A])
+      def reveal(locator):
+          locator.evaluate("""e=>{const parents=[];for(let n=e.parentElement;n;n=n.parentElement)if(n.tagName==='DETAILS'&&!n.open)parents.unshift(n);for(const n of parents)n.querySelector(':scope > summary')?.click()}""")
+          return locator
+      def wait_save(previous):
+          q.locator('#onlineStatus').filter(has_text='Saved online · revision '+str(previous+1)).wait_for(state='attached')
+          assert heads[B]['revision']==previous+1
+      q.get_by_role('button',name='Close account',exact=True).click()
+      q.locator('#academyAccountDialog').wait_for(state='hidden')
+      q.evaluate("go('education5')")
+      reveal(q.locator('#cap517chapter')).select_option('0-0')
+      reveal(q.locator('#cap517language')).select_option('hi')
+      reveal(q.locator('#cap517note')).fill('SYNTHETIC PHASE C LEARNING')
+      q.locator('#cap517read').check()
+      rev=heads[B]['revision']
+      reveal(q.get_by_role('button',name='Save learning and assignment',exact=True)).click()
+      wait_save(rev)
+      check('actual Hindi learning form committed online','SYNTHETIC PHASE C LEARNING' in json.dumps(heads[B]['payload']))
+      q.evaluate("go('farm5')")
+      for k,v in {'taskScope':'SYNTHETIC PHASE C FARM','taskWorker':'SYNTHETIC WORKER','due':'2026-12-17','planned':'2','taskNote':'SYNTHETIC desk exercise'}.items():
+          reveal(q.locator('#cap527'+k)).fill(v)
+      rev=heads[B]['revision']
+      reveal(q.get_by_role('button',name='Assign task',exact=True)).click()
+      wait_save(rev)
+      check('actual farm task form committed online','SYNTHETIC PHASE C FARM' in json.dumps(heads[B]['payload']))
+      account_panel(q)
+      q.get_by_role('button',name='Sign out',exact=True).click()
+      q.locator('#onlineStatus').filter(has_text='Signed out').wait_for()
+      login(q)
+      check('learning and farm records survive sign-out and sign-in',q.evaluate("JSON.stringify(state).includes('SYNTHETIC PHASE C LEARNING')&&JSON.stringify(state).includes('SYNTHETIC PHASE C FARM')"))
+      check('expanded B interactions do not change A records',heads[A]==a_before)
       check('science restrictions unchanged',p.evaluate("CAP5494_LABELS.rows.filter(r=>r.operational.approved).length===0&&CAP5495_MATRIX.every(r=>r.intervalDays===null)&&CAP5514.cultivar==='HOLD'"))
     finally:c.close();d.close();b.close()
 finally:server.shutdown();server.server_close();t.join()

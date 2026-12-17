@@ -1,7 +1,7 @@
 name: V5.6 release candidate acceptance
 on:
   push:
-    branches: [v5.6-public-release]
+    branches: [v5.6-public-release, ux-audit-20261217]
 permissions:
   contents: read
 jobs:
@@ -14,7 +14,7 @@ jobs:
           persist-credentials: false
       - name: Build combined release
         run: |
-          npm install --no-save --ignore-scripts --no-audit --no-fund acorn@8.14.1
+          npm install --no-save --ignore-scripts --no-audit --no-fund acorn@8.14.1 axe-core@4.10.3
           node launch/build.cjs
           node launch/test-account.cjs
           node launch/package-release.cjs
@@ -27,11 +27,13 @@ jobs:
           "$RUNNER_TEMP/cap-release/bin/python" -m playwright install --with-deps chromium
       - name: Prior actual application acceptance and combined visual checks
         run: |
-          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip link add capfixture0 type veth peer name capfixture1; ip addr add 192.0.2.1/30 dev capfixture0; ip addr add 192.0.2.2/30 dev capfixture1; ip link set capfixture0 up; ip link set capfixture1 up; test -z "$(ip route show default)"; runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5"; runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$6"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$7"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-release/bin/python" "$GITHUB_WORKSPACE/launch/test-online.py" "$GITHUB_WORKSPACE/launch/test-release-ui.py" "$GITHUB_WORKSPACE/launch/test-cold-ui.py"
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip link add capfixture0 type veth peer name capfixture1; ip addr add 192.0.2.1/30 dev capfixture0; ip addr add 192.0.2.2/30 dev capfixture1; ip link set capfixture0 up; ip link set capfixture1 up; test -z "$(ip route show default)"; runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5"; runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$6"; runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$7"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$8"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-release/bin/python" "$GITHUB_WORKSPACE/launch/test-online.py" "$GITHUB_WORKSPACE/launch/test-release-ui.py" "$GITHUB_WORKSPACE/launch/test-cold-ui.py" "$GITHUB_WORKSPACE/launch/test-public-matrix.py"
       - name: Capture candidate visual evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: candidate-visual-evidence
-          path: candidate-*.png
+          path: |
+            candidate-*.png
+            candidate-public-report.json
           compression-level: 0
