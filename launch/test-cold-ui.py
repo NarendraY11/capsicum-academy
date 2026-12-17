@@ -41,7 +41,10 @@ try:
    page.goto(origin+'?unknown-route=bad',wait_until='domcontentloaded')
    page.wait_for_function("document.documentElement.dataset.capLaunch==='ready'")
    assert page.get_by_text('This link could not be resolved.',exact=False).count()==1
-   print('PASS auth callback metadata preserved and invalid route still rejected',flush=True)
+   page.goto(origin+'?view=home&entry=%ZZ',wait_until='domcontentloaded')
+   page.wait_for_function("document.documentElement.dataset.capLaunch==='ready'")
+   assert page.get_by_text('This link could not be resolved.',exact=False).count()==1
+   print('PASS auth callback metadata preserved and invalid/malformed route still rejected',flush=True)
    c.close()
   b.close()
 finally:srv.shutdown();srv.server_close();th.join()
