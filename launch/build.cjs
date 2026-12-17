@@ -63,7 +63,7 @@ fs.writeFileSync(path.join(out,'v5/r2-safety.js'),"'use strict';Object.definePro
 require('./ux-c1.cjs')(out);
 // C2 is a final public-only stylesheet. The original application and C1 stay unchanged.
 fs.copyFileSync(path.join(root,'launch/ux-c2.css'),path.join(out,'v5/ux/ux-c2.css'));
-edit('index.html',s=>one(s,'</head>','<link rel="stylesheet" href="./v5/ux/ux-c2.css"></head>'));
+edit('index.html',s=>one(s,'<link rel="stylesheet" href="./v5/ux/ui.css">','<link rel="stylesheet" href="./v5/ux/ui.css"><link rel="stylesheet" href="./v5/ux/ux-c2.css">'));
 fs.mkdirSync(path.join(out,'online'));
 const config=fs.readFileSync(path.join(root,'cloud/config530.js'),'utf8');
 const key=config.match(/publishableKey:"(sb_publishable_[A-Za-z0-9_-]+)"/)?.[1];assert.ok(key,'Dedicated public key missing');
