@@ -1,7 +1,7 @@
 name: V5.6 release candidate acceptance
 on:
   push:
-    branches: [v5.6-public-release, ux-audit-20261217, ux-c1-20261217, ux-c2-20261217, academy-parallel-20261217, ux-c4-20261217]
+    branches: [v5.6-public-release, ux-audit-20261217, ux-c1-20261217, ux-c2-20261217, academy-parallel-20261217, ux-c4-20261217, ux-c5-20261217]
 permissions:
   contents: read
 jobs:
@@ -18,6 +18,13 @@ jobs:
         with:
           ref: df308fc93afe4731b13c0e749337dd4969a9e180
           path: .uxc4-baseline
+          persist-credentials: false
+      - name: Pin exact UX-C5 comparison baseline
+        if: github.ref_name == 'ux-c5-20261217'
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c08caf6f982da44baf1420e93f43bf6a119a1ebb
+          path: .uxc5-baseline
           persist-credentials: false
       - name: Build combined release
         run: |
@@ -38,19 +45,19 @@ jobs:
         run: |
           sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip link add capfixture0 type veth peer name capfixture1; ip addr add 192.0.2.1/30 dev capfixture0; ip addr add 192.0.2.2/30 dev capfixture1; ip link set capfixture0 up; ip link set capfixture1 up; test -z "$(ip route show default)"; runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5"; runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$6"; runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$7"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$8"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-release/bin/python" "$GITHUB_WORKSPACE/launch/test-online.py" "$GITHUB_WORKSPACE/launch/test-release-ui.py" "$GITHUB_WORKSPACE/launch/test-cold-ui.py" "$GITHUB_WORKSPACE/launch/test-public-matrix.py"
       - name: UX-C1 targeted presentation acceptance
-        if: github.ref_name == 'ux-c1-20261217' || github.ref_name == 'ux-c2-20261217' || github.ref_name == 'academy-parallel-20261217' || github.ref_name == 'ux-c4-20261217'
+        if: github.ref_name == 'ux-c1-20261217' || github.ref_name == 'ux-c2-20261217' || github.ref_name == 'academy-parallel-20261217' || github.ref_name == 'ux-c4-20261217' || github.ref_name == 'ux-c5-20261217'
         run: |
           sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip link add capfixture0 type veth peer name capfixture1; ip addr add 192.0.2.1/30 dev capfixture0; ip addr add 192.0.2.2/30 dev capfixture1; ip link set capfixture0 up; ip link set capfixture1 up; test -z "$(ip route show default)"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-release/bin/python" "$GITHUB_WORKSPACE/launch/test-ux-c1.py"
       - name: UX-C2 design system acceptance
-        if: github.ref_name == 'ux-c2-20261217' || github.ref_name == 'academy-parallel-20261217' || github.ref_name == 'ux-c4-20261217'
+        if: github.ref_name == 'ux-c2-20261217' || github.ref_name == 'academy-parallel-20261217' || github.ref_name == 'ux-c4-20261217' || github.ref_name == 'ux-c5-20261217'
         run: |
           sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip link add capfixture0 type veth peer name capfixture1; ip addr add 192.0.2.1/30 dev capfixture0; ip addr add 192.0.2.2/30 dev capfixture1; ip link set capfixture0 up; ip link set capfixture1 up; test -z "$(ip route show default)"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-release/bin/python" "$GITHUB_WORKSPACE/launch/test-ux-c2.py"
       - name: Guest startup and bilingual reading regressions
-        if: github.ref_name == 'academy-parallel-20261217' || github.ref_name == 'ux-c4-20261217'
+        if: github.ref_name == 'academy-parallel-20261217' || github.ref_name == 'ux-c4-20261217' || github.ref_name == 'ux-c5-20261217'
         run: |
           sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip link add capfixture0 type veth peer name capfixture1; ip addr add 192.0.2.1/30 dev capfixture0; ip addr add 192.0.2.2/30 dev capfixture1; ip link set capfixture0 up; ip link set capfixture1 up; test -z "$(ip route show default)"; runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$6"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-release/bin/python" "$GITHUB_WORKSPACE/launch/test-guest-boot.py" "$GITHUB_WORKSPACE/launch/test-ux-c3-reader.py"
       - name: UX-C4 coordinated guest acceptance
-        if: github.ref_name == 'ux-c4-20261217'
+        if: github.ref_name == 'ux-c4-20261217' || github.ref_name == 'ux-c5-20261217'
         run: |
           sudo unshare --net -- bash -ceu '
             ip link set lo up
@@ -74,9 +81,19 @@ jobs:
           node .uxc4-baseline/launch/build.cjs
           node .uxc4-baseline/launch/package-release.cjs
           node .uxc4-baseline/launch/test-release-package.cjs
-      - name: Compare cold guest startup to exact baseline
-        if: github.ref_name == 'ux-c4-20261217'
+      - name: Build immutable UX-C5 comparison fixture and verify no content or data changes
+        if: github.ref_name == 'ux-c5-20261217'
         run: |
+          test "$(git -C .uxc5-baseline rev-parse HEAD)" = 'c08caf6f982da44baf1420e93f43bf6a119a1ebb'
+          node .uxc5-baseline/launch/build.cjs
+          node .uxc5-baseline/launch/package-release.cjs
+          node .uxc5-baseline/launch/test-release-package.cjs
+          node launch/test-ux-c5-integrity.cjs .uxc5-baseline | tee candidate-uxc5-integrity.json
+      - name: Compare cold guest startup to exact baseline
+        if: github.ref_name == 'ux-c4-20261217' || github.ref_name == 'ux-c5-20261217'
+        run: |
+          perf_baseline=.uxc4-baseline
+          if [ "$GITHUB_REF_NAME" = ux-c5-20261217 ]; then perf_baseline=.uxc5-baseline; fi
           sudo unshare --net -- bash -ceu '
             ip link set lo up
             ip link add capperf0 type veth peer name capperf1
@@ -88,7 +105,7 @@ jobs:
             user=$1 home=$2 path=$3; shift 3
             exec runuser -u "$user" -- env HOME="$home" PATH="$path" "$@"
           ' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-release/bin/python" launch/test-guest-performance.py \
-              --baseline .uxc4-baseline/release-online/public --candidate release-online/public
+              --baseline "$perf_baseline/release-online/public" --candidate release-online/public
       - name: Capture candidate visual evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -102,4 +119,53 @@ jobs:
             candidate-public-report.json
             candidate-uxc1-report.json
             candidate-uxc2-report.json
+            candidate-uxc5-integrity.json
+          compression-level: 0
+
+  uxc5-focused:
+    if: github.ref_name == 'ux-c5-20261217'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build the exact guest package
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund acorn@8.14.1 axe-core@4.10.3
+          node launch/build.cjs
+          node launch/package-release.cjs
+          node launch/test-release-package.cjs
+      - name: Install browser tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/cap-release"
+          "$RUNNER_TEMP/cap-release/bin/python" -m pip install playwright==1.51.0
+          "$RUNNER_TEMP/cap-release/bin/python" -m playwright install --with-deps chromium
+      - name: UX-C5 targeted Learn, Settings and icon acceptance
+        run: |
+          sudo unshare --net -- bash -ceu '
+            ip link set lo up
+            ip link add capuxc50 type veth peer name capuxc51
+            ip addr add 192.0.2.1/30 dev capuxc50
+            ip addr add 192.0.2.2/30 dev capuxc51
+            ip link set capuxc50 up
+            ip link set capuxc51 up
+            test -z "$(ip route show default)"
+            user=$1 home=$2 path=$3 python=$4; shift 4
+            for fixture do
+              runuser -u "$user" -- env HOME="$home" PATH="$path" "$python" "$fixture"
+            done
+          ' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-release/bin/python" \
+              launch/test-learn-dashboard.py launch/test-settings-polish.py \
+              launch/test-ux-action-icons.py
+      - name: Save exact UX-C5 screenshots and manifest
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: candidate-uxc5-focused-evidence
+          path: |
+            candidate-*.png
+            release-online-manifest.json
+            artifacts-settings/*.png
+            artifacts-settings/*.json
           compression-level: 0

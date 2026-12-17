@@ -159,6 +159,8 @@ try:
       q.get_by_role('button',name='Close account',exact=True).click()
       q.locator('#academyAccountDialog').wait_for(state='hidden')
       q.evaluate("go('education5')")
+      start=q.locator('#capLearnStart')
+      if start.count(): start.click()
       reveal(q.locator('#cap517chapter')).select_option('0-0')
       reveal(q.locator('#cap517language')).select_option('hi')
       reveal(q.locator('#cap517note')).fill('SYNTHETIC PHASE C LEARNING')

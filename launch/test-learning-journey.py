@@ -59,7 +59,7 @@ def run(browser, origin, width, theme):
         url = origin + '/'
         page.goto(url, wait_until='domcontentloaded')
         page.wait_for_function("document.documentElement.dataset.capLaunch==='ready' && !document.querySelector('#academyAccountButton').disabled")
-        page.evaluate("cap517OpenChapter('0-0')") if page.locator('#cap517chapter').count() else page.get_by_role('button', name='Understand the basics', exact=False).click()
+        page.get_by_role('button', name='Understand the basics', exact=False).click()
         assert page.locator('#cap517chapter').input_value() == '0-0'
         assert page.locator('#cap517lesson .cap517chapter > h3').evaluate('x=>document.activeElement===x')
         assert page.locator('.cap517-journey-actions').locator('#cap517language').count() == 1

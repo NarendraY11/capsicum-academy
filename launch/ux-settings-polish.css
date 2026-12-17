@@ -1,0 +1,35 @@
+/* Settings-only rhythm on the existing public design tokens. */
+#view.capSettingsScreen{
+  width:min(100%,54rem);margin-inline:auto;display:grid;gap:14px;
+  align-content:start;min-width:0
+}
+#view.capSettingsScreen .capSettingsTitle{margin:0 0 2px;font-size:clamp(1.5rem,3vw,2rem);line-height:1.25}
+#view.capSettingsScreen .capSettingsCard{margin:0;padding:clamp(14px,2.2vw,20px);min-width:0}
+#view.capSettingsScreen .capSettingsCard h2{margin:0 0 6px;font-size:1.125rem;line-height:1.35}
+#view.capSettingsScreen .capSettingsHint{margin:0 0 12px;color:var(--c2-muted,var(--muted));line-height:1.5}
+#view.capSettingsScreen .capSettingsFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}
+#view.capSettingsScreen .capSettingsFields label{min-width:0;margin:0;align-self:end}
+#view.capSettingsScreen .capSettingsFields select{width:100%;min-height:44px;min-width:0;margin-top:4px}
+#view.capSettingsScreen .capSettingsResets{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#view.capSettingsScreen .capSettingsResets button,#view.capSettingsScreen #capLocaleReset{margin:0;min-height:44px;max-width:100%;white-space:normal}
+#view.capSettingsScreen .capSettingsStatus{margin:8px 0 0;font-size:.9rem}
+#view.capSettingsScreen .capSettingsStatus:empty{margin:0}
+#view.capSettingsScreen .capSettingsCurrentLanguage{margin:0 0 4px;font-weight:650}
+#view.capSettingsScreen .capSettingsLinks button,#view.capSettingsScreen .capSettingsShortcutGrid button{
+  min-height:48px;padding:8px 10px
+}
+#view.capSettingsScreen .capSettingsLinks,#view.capSettingsScreen .capSettingsShortcutGrid{display:grid;gap:7px}
+#view.capSettingsScreen .capSettingsShortcutGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#view.capSettingsScreen .capSettingsPrivacyLinkRow{margin:2px 0 0}
+#view.capSettingsScreen .capSettingsPrivacyLinkRow a{display:inline-flex;align-items:center;min-height:44px}
+#view.capSettingsScreen #cap550DeviceStatus{margin:0;color:var(--c2-muted,var(--muted));font-size:.875rem}
+#view.capSettingsScreen .capSettingsAbout{margin:8px 0 0}
+#view.capSettingsScreen .capSettingsAbout summary{min-height:44px;display:list-item;align-content:center}
+#view.capSettingsScreen .capSettingsAbout p{margin-block:6px}
+@media(max-width:450px){
+  #view.capSettingsScreen{gap:10px}
+  #view.capSettingsScreen .capSettingsShortcutGrid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:360px){
+  #view.capSettingsScreen .capSettingsFields{grid-template-columns:minmax(0,1fr)}
+}

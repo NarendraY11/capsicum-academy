@@ -1,5 +1,5 @@
 """Generated public package, isolated synthetic browser. No production records or network."""
-import functools,http.server,threading,pathlib,json,traceback
+import functools,http.server,threading,pathlib,json,re,traceback
 from playwright.sync_api import sync_playwright
 root=pathlib.Path(__file__).resolve().parents[1]
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -11,6 +11,17 @@ report={'scope':'generated online package, guest, simulated account outage; not 
 flags=['wcag2a','wcag2aa','wcag21aa','wcag22aa']
 def audit(page):
  return page.evaluate("""async flags=>{const a=await axe.run(document,{runOnly:{type:'tag',values:flags}});return a.violations.filter(x=>['serious','critical'].includes(x.impact)).map(x=>({id:x.id,targets:x.nodes.map(n=>n.target),details:x.nodes.map(n=>n.failureSummary)}))}""",flags)
+def open_learning_entry(page, name):
+    # Default Learn is a short dashboard; exercise the old reader/resources through
+    # their actual public entry, leaving all original acceptance assertions intact.
+    entry=page.locator('#capLearn'+name)
+    if not entry.count(): return
+    if name=='Resources':
+     entry.locator(':scope > summary').click()
+     entry.get_by_role('button',name=re.compile(r'^(Original classroom and advanced modules|मूल कक्षा और उन्नत विषय)$')).click()
+    else:
+     entry.click()
+
 def open_settings(page):
  direct=page.locator('#cap550SettingsButton')
  if direct.is_visible():
@@ -86,6 +97,7 @@ try:
      assert page.evaluate("document.activeElement.id==='publicDataAccount'"),'Focus must return to the actual account trigger'
      stage='Hindi reader'
      page.evaluate("go('education5')")
+     open_learning_entry(page,'Start')
      page.locator('#cap517language').select_option('hi')
      assert page.locator('#cap517lesson > article > section[lang=hi], #cap517lesson > article > .ux56-parallel > section[lang=hi]').is_visible()
      page.evaluate("history.pushState({}, '', '/?route=%2Flearn%2Flesson&entry=AUX01&item=0-0&lang=bi'); dispatchEvent(new PopStateEvent('popstate'))")
@@ -138,6 +150,7 @@ try:
       assert page.locator('#cap517lesson').is_visible()
      def yield_math():
       navigate('education5')
+      open_learning_entry(page,'Resources')
       click('Calculate scenario')
       assert '58.82 t' in page.locator('#cap51yieldOut').inner_text()
       reveal(page.locator('#cap51du')).fill(' '.join(['100']*12))
@@ -163,6 +176,7 @@ try:
       assert 'Plant positions' in page.locator('#cap522out').inner_text()
      def exam_validation():
       navigate('education5')
+      open_learning_entry(page,'Start')
       reveal(page.locator('#cap517chapter')).select_option('0-0')
       reveal(page.locator('#cap517language')).select_option('hi')
       click('Start or resume chapter exam')

@@ -54,6 +54,8 @@ try:
     open_settings(page)
     page.locator('#cap518reading').select_option('large')
     page.evaluate("go('education5')")
+    start=page.locator('#capLearnStart')
+    if start.count(): start.click()
     assert page.evaluate("parseFloat(getComputedStyle(document.querySelector('.cap517chapter p')).fontSize)")>=18
     open_settings(page)
     page.locator('#cap550ResetAppearance').click()
