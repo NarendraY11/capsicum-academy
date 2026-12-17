@@ -99,6 +99,7 @@ try:
       p.wait_for_function("document.activeElement.id==='academyAccountButton'")
       check('account dialog keyboard dismissal restores header focus',p.evaluate("document.activeElement.id==='academyAccountButton'"))
       login(p);login(q)
+      check('account includes authoritative export action',p.get_by_role('button',name='Export saved records',exact=True).is_visible())
       check('signed-in header icon opens account settings',p.locator('#academyAccountButton').get_attribute('aria-label')=='Account settings')
       check('fresh authenticated accounts have empty records',p.evaluate("!state.notes.legacy") and q.evaluate("!state.notes.legacy") and not heads)
       stale=open_page(c);login(stale)

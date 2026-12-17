@@ -35,6 +35,25 @@ edit('index.html',s=>{
 edit('v5/ux/ui.js',s=>one(s,'Phase A HOLD · draft-only · no release or scientific authorization','Educational material · operational decisions require verified evidence'));
 edit('v3.js',s=>one(one(s,'S().dpr=v;save();','S().dpr=v;'),'oninput="v3calc()"','oninput="v3calc();CAP_SYNTH_STORAGE?.stage()"'));
 edit('v5/shell.js',s=>{s=one(s,'async function rows(){return CAP_R2.rows()}','async function rows(){return window.CAP_SYNTH_STORAGE?.ready?CAP_SYNTH_STORAGE.rows():[]}');s=one(s,'function restoreRoute(){lock=true;try{const decoded=uxRoutes.decode(location.search,location.hash);',"function publicRouteQuery(){try{decodeURIComponent(location.search.replace(/\\+/g,\" \"))}catch{return location.search}const q=new URLSearchParams(location.search);const tracking=new Set([\"utm_source\",\"utm_medium\",\"utm_campaign\",\"utm_term\",\"utm_content\",\"utm_id\",\"gclid\",\"fbclid\",\"msclkid\"]);for(const key of [...q.keys()])if(tracking.has(key))q.delete(key);if(q.getAll(\"view\").length===1&&q.get(\"view\")===\"cloud\"){for(const k of [\"code\",\"recovery\",\"oauth\",\"error\",\"error_code\",\"error_description\"])if(q.getAll(k).length===1)q.delete(k)}return q.toString()?(\"?\"+q.toString()):\"\"}function restoreRoute(){lock=true;try{const decoded=uxRoutes.decode(publicRouteQuery(),location.hash);");return s;});
+// Public-only presentation: legacy offline/recovery controls remain unchanged in source.
+edit('v5/shell.js',s=>{
+ const a=s.indexOf('function backup(){'),b=s.indexOf('\n',a);
+ assert.ok(a>=0&&b>a);
+ s=s.slice(0,a)+`function backup(){const root=el("view"),card=document.createElement("section");card.className="card cap530-card";card.innerHTML='<h2>Account &amp; data / खाता और डेटा</h2><p>Browse lessons without an account. Sign in to save learning and farm records online when account access is available.</p><p>Unsaved changes may be lost if you close or reload this page. Old browser data is not imported. Offline saving, legacy restore and automatic device synchronization are unavailable.</p><button type="button" id="publicDataAccount">Open account controls</button><p><a href="./online/privacy.html">Privacy and account data</a></p>';root.replaceChildren(card);card.querySelector("#publicDataAccount").onclick=()=>document.getElementById("academyAccountButton")?.click()}`+s.slice(b);
+ for(const [a,b] of [
+ ['Changes apply to this session only (R2 HOLD).','Changes apply to this session only.'],
+ ['Recovery-only tools; cloud sync remains disabled','Online account, export and privacy'],
+ ['Cloud sync is deferred. Phase A write and restore HOLD remains active. Appearance changes apply to this session only. Do not clear existing data.','Online saving requires an active account. Offline saving and old backup restoration are unavailable. Appearance changes apply to this session only. Do not clear existing data.'],
+ ['UI development candidate · Local-first farm learning and operations. Cloud activation remains deferred.','Online learning and farm planning. Guest browsing is available; online saving requires an active account.'],
+ ['Appearance applied for this session only — R2 HOLD.','Appearance applied for this session only.'],
+ ['Device online · R2 draft-only','Device online'],
+ ['Device offline · R2 draft-only','Device offline · online saves unavailable'],
+ ['Capsicum Academy · UI development candidate | Settings','Capsicum Academy | Settings'],
+ ['Capsicum Academy · UI development candidate | ','Capsicum Academy | ']
+ ])s=one(s,a,b);
+ return s;
+});
+edit('v5/ux/workbenches.js',s=>one(s,'Open data and recovery tools','Open account and data controls'));
 edit('integration35/reader.js',s=>one(s,'async function operation(type,arg){if(type==="getAll")return CAP_R2.rows();CAP_R2.block("legacy structured "+type,arg)}','async function operation(type,arg){if(window.CAP_SYNTH_STORAGE?.ready&&["getAll","put","delete"].includes(type))return CAP_SYNTH_STORAGE.structured(type,arg);if(type==="getAll")return [];CAP_R2.block("Online sign-in required or operation disabled",arg)}'));
 // Fresh online guard deliberately cannot read legacy browser databases.
 fs.writeFileSync(path.join(out,'v5/r2-safety.js'),"'use strict';Object.defineProperty(window,'CAP_R2',{value:Object.freeze({message:'Not saved',captureLegacy:()=>false,block:(a)=>{throw Error('Online operation unavailable: '+a)},rows:async()=>[],observeJournal:async()=>({status:'ABSENT',value:null}),observeRows:async()=>({status:'ABSENT',value:[]}),readExisting:async()=>({status:'ABSENT',value:null}),installUI:()=>{},draftFile:v=>JSON.stringify({format:'capsicum-online-draft',restorable:false,draft:v}),recovery:async()=>{throw Error('Use online account export instead')}}),writable:false,configurable:false});");
