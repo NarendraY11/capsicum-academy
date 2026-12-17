@@ -1,0 +1,47 @@
+name: LA-R1 exact candidate viewport evidence
+on:
+  push:
+    branches: [la-r1-viewport-evidence-20261217]
+permissions:
+  contents: read
+jobs:
+  exact-viewport:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: b409ec6ebb384c63beef03d2987840c23825ec73
+          path: exact
+          persist-credentials: false
+      - name: Build exact immutable R1
+        working-directory: exact
+        run: |
+          test "$(git rev-parse HEAD)" = 'b409ec6ebb384c63beef03d2987840c23825ec73'
+          npm install --no-save --ignore-scripts --no-audit --no-fund acorn@8.14.1 axe-core@4.10.3
+          node launch/build.cjs
+          node launch/package-release.cjs
+          node launch/test-release-package.cjs
+      - name: Install pinned browser
+        run: |
+          python3 -m venv "$RUNNER_TEMP/cap-viewport"
+          "$RUNNER_TEMP/cap-viewport/bin/python" -m pip install playwright==1.51.0
+          "$RUNNER_TEMP/cap-viewport/bin/python" -m playwright install --with-deps chromium
+      - name: Exact R1 viewport hit testing and ten-second stability
+        run: |
+          sudo unshare --net -- bash -ceu '
+            ip link set lo up
+            test -z "$(ip route show default)"
+            exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5"
+          ' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-viewport/bin/python" "$GITHUB_WORKSPACE/launch/evidence-la-r1-viewport.py"
+      - name: Retain exact candidate evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-r1-viewport
+          path: |
+            viewport-evidence/
+            exact/release-online-manifest.json
