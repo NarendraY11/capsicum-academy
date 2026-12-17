@@ -3,6 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 function learningShell(){
  let root,dash,nav,search,summary,api,resume,catalogueState;
+ let guidedPath='Commercial grower',guidedPage=0,guidedOpen=false;
  const groups=[
   [['Plants and cultivation','पौधे और खेती की बुनियाद'],['0-1','0-3']],
   [['Soil, water and climate','मिट्टी, पानी और जलवायु'],['1-0','1-2','5-1']],
@@ -63,6 +64,7 @@ function learningShell(){
   const id=resume?.id||'0-0', ch=get(id);
   if(ch){
    lang()?.mark(title,...ch.title);
+   lang()?.mark(dash.querySelector('#capLearnNextCaption'),...(resume?['Last opened chapter','पिछला खोला गया अध्याय']:['Suggested starting chapter','शुरुआत के लिए सुझाया अध्याय']));
    const p=resume?['Continue in this tab','इस टैब में जारी रखें']:['Start first chapter','पहला अध्याय शुरू करें'];
    lang()?.mark(start.lastElementChild,...p);start.dataset.capLearnChapter=id;
   }
@@ -101,6 +103,54 @@ function learningShell(){
   catalog.addEventListener('change',rememberCatalogue);
   drawer.addEventListener('toggle',rememberCatalogue);
  }
+ function guidedSection(){
+  const index=window.CAP56CreateCurriculumIndex(window.CAP56_UI_DATA.curriculum);
+  const allowlist=window.CAP517_DATA.chapters.map(ch=>ch.id);
+  const names=[['Commercial grower','व्यावसायिक उत्पादक'],['Scientific','वैज्ञानिक अध्ययन']];
+  const section=el('details','capLearnGuided','cap-learn-resources');
+  section.open=guidedOpen;
+  section.append(el('summary',null,null,['Guided study paths','निर्देशित अध्ययन मार्ग']));
+  const body=el('div',null,'cap-learn-resource-items');
+  body.append(el('p',null,'muted',['Suggested sequences only. All topics remain open; learning links are awaiting editorial validation.','केवल सुझाया क्रम। सभी विषय खुले हैं; अध्ययन संबंधों की संपादकीय समीक्षा शेष है।']));
+  const label=el('label',null,null);
+  label.append(el('span',null,null,['Choose a study path','अध्ययन मार्ग चुनें']));
+  const picker=el('select','capLearnGuidedPath');
+  for(const p of names){const o=el('option',null,null,p);o.value=p[0];picker.append(o);}
+  picker.value=guidedPath;label.append(picker);body.append(label);
+  const status=el('p','capLearnGuidedStatus','muted');status.setAttribute('role','status');
+  const rows=el('div','capLearnGuidedItems','cap-learn-resource-items');
+  const controls=el('div',null,'cap-learn-path-pages');
+  const prev=b(['Previous','पिछला'],()=>{guidedPage--;draw();},'capLearnGuidedPrev','prev');
+  const next=b(['Next','अगला'],()=>{guidedPage++;draw();},'capLearnGuidedNext');
+  controls.append(prev,next);body.append(status,rows,controls);section.append(body);
+  function draw(){
+   const all=index.pathway(guidedPath,{guidedOnly:true});
+   const size=6;guidedPage=Math.max(0,Math.min(guidedPage,Math.ceil(all.length/size)-1));
+   const start=guidedPage*size, end=Math.min(start+size,all.length);
+   lang()?.mark(status,(start+1)+'–'+end+' of '+all.length+' suggested core records',(start+1)+'–'+end+' / '+all.length+' सुझाए गए मुख्य विषय');
+   status.dataset.total=String(all.length);rows.replaceChildren();
+   for(const item of all.slice(start,end)){
+    const r=item.record,native=index.publicContentId(r.review_key,allowlist);
+    const title=[r.title_en,r.title_hi||r.title_en];
+    const open=b(title,()=>{
+     if(native){api.open(native);return;}
+     const drawer=summary?.parentElement;
+     if(!drawer||!search)return;
+     for(const select of drawer.querySelectorAll('.ux56-filter select'))select.selectedIndex=0;
+     search.value=r.review_key;search.dispatchEvent(new Event('input',{bubbles:true}));drawer.open=true;focus(search);
+    },null,native?'read':'outline');
+    open.dataset.capGuidedKey=r.review_key;
+    open.dataset.capGuidedAction=native?'chapter':'catalogue';
+    if(!r.title_hi){const note=el('small',null,'muted',['Source title in English','मूल शीर्षक अंग्रेज़ी में']);rows.append(note);}
+    rows.append(open);
+   }
+   prev.disabled=guidedPage===0;next.disabled=end>=all.length;
+   lang()?.apply(section);
+  }
+  picker.addEventListener('change',()=>{guidedPath=picker.value;guidedPage=0;draw();});
+  section.addEventListener('toggle',()=>{guidedOpen=section.open;});
+  draw();return section;
+ }
  function mount(host,ctx){
   if(!host)return;
   if(ctx.page!=='education5'){
@@ -121,7 +171,7 @@ function learningShell(){
   dash.setAttribute('aria-labelledby','capLearnDashboardTitle');
   dash.append(el('h1','capLearnDashboardTitle',null,['Learn','अध्ययन']));
   const next=el('section','capLearnNext','cap-learn-next');
-  next.append(el('p',null,null,['Your next chapter','आपका अगला अध्याय']),el('h2','capLearnNextTitle'));
+  next.append(el('p','capLearnNextCaption',null,['Suggested starting chapter','शुरुआत के लिए सुझाया अध्याय']),el('h2','capLearnNextTitle'));
   const start=b(['Start first chapter','पहला अध्याय शुरू करें'],()=>api.open(resume?.id||'0-0',resume?.lang==='both'?'bi':resume?.lang),'capLearnStart','read');
   start.dataset.capActionTone='primary';next.append(start);dash.append(next);
 
@@ -136,6 +186,7 @@ function learningShell(){
   const label=catalog.querySelector('.uxc1-search-label');
   if(label&&search)search.setAttribute('aria-labelledby',catalogArea.firstElementChild.id='capLearnSearchHeading');
   dash.append(catalogArea);
+  dash.append(guidedSection());
 
   const topics=el('section','capLearnTopics');
   topics.append(el('h2',null,null,['Browse by topic','विषय के अनुसार देखें']));
@@ -191,6 +242,8 @@ const CSS=[
  '#view #capLearnCatalog .uxc1-catalogue-results{margin-block:7px 0}',
  '#view #capLearnCatalog .uxc1-search-label{font-size:0}',
  '#view #capLearnCatalog .uxc1-search-label input{font-size:1rem}',
+ '#view .cap-learn-path-pages{display:grid;grid-template-columns:1fr 1fr;gap:8px}',
+ '#view #capLearnGuidedItems{padding:0;gap:6px}',
  '#view .cap-learn-reader-nav{margin-block:6px 8px}',
  '#view .cap-learn-reader-nav button:focus-visible,#view .cap-learn-dashboard :is(button,input,summary):focus-visible{outline:3px solid var(--accent);outline-offset:2px}',
  '#view :is(#capLearnDashboardTitle,#capLearnCatalog,#capLearnTopics){scroll-margin-top:80px}',

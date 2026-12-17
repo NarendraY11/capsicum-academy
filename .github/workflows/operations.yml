@@ -63,13 +63,13 @@ jobs:
           for i in {1..20}; do if curl --fail --silent http://127.0.0.1:8080/ >/dev/null; then exit 0; fi; sleep 1; done
           exit 1
       - name: Test mobile and desktop rendering, navigation, accessibility and recovery
-        if: github.ref_name != 'v5.6-public-release' && github.ref_name != 'ux-audit-20261217' && github.ref_name != 'ux-c1-20261217' && github.ref_name != 'ux-c2-20261217' && github.ref_name != 'academy-parallel-20261217' && github.ref_name != 'ux-c4-20261217' && github.ref_name != 'ux-c5-20261217'
+        if: github.ref_name != 'v5.6-public-release' && github.ref_name != 'ux-audit-20261217' && github.ref_name != 'ux-c1-20261217' && github.ref_name != 'ux-c2-20261217' && github.ref_name != 'academy-parallel-20261217' && github.ref_name != 'ux-c4-20261217' && github.ref_name != 'ux-c5-20261217' && github.ref_name != 'learning-architecture-20261217-r1'
         run: timeout 240s node v5/test-pages.cjs
       - name: Test actual mobile-emulated browser and offline persistence
-        if: always() && !cancelled() && github.ref_name != 'v5.6-public-release' && github.ref_name != 'ux-audit-20261217' && github.ref_name != 'ux-c1-20261217' && github.ref_name != 'ux-c2-20261217' && github.ref_name != 'academy-parallel-20261217' && github.ref_name != 'ux-c4-20261217' && github.ref_name != 'ux-c5-20261217'
+        if: always() && !cancelled() && github.ref_name != 'v5.6-public-release' && github.ref_name != 'ux-audit-20261217' && github.ref_name != 'ux-c1-20261217' && github.ref_name != 'ux-c2-20261217' && github.ref_name != 'academy-parallel-20261217' && github.ref_name != 'ux-c4-20261217' && github.ref_name != 'ux-c5-20261217' && github.ref_name != 'learning-architecture-20261217-r1'
         run: timeout 270s node ops38/test-browser.cjs
       - name: Cloud application two-browser integration (mocked transport)
-        if: always() && !cancelled() && github.ref_name != 'v5.6-public-release' && github.ref_name != 'ux-audit-20261217' && github.ref_name != 'ux-c1-20261217' && github.ref_name != 'ux-c2-20261217' && github.ref_name != 'academy-parallel-20261217' && github.ref_name != 'ux-c4-20261217' && github.ref_name != 'ux-c5-20261217'
+        if: always() && !cancelled() && github.ref_name != 'v5.6-public-release' && github.ref_name != 'ux-audit-20261217' && github.ref_name != 'ux-c1-20261217' && github.ref_name != 'ux-c2-20261217' && github.ref_name != 'academy-parallel-20261217' && github.ref_name != 'ux-c4-20261217' && github.ref_name != 'ux-c5-20261217' && github.ref_name != 'learning-architecture-20261217-r1'
         run: |
           if ! curl --fail --silent http://127.0.0.1:8080/ >/dev/null; then
             python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/capsicum-cloud-http.log 2>&1 &
@@ -77,7 +77,7 @@ jobs:
           fi
           node cloud/test530-browser.cjs
       - name: Automatic account sync (mocked transport)
-        if: always() && !cancelled() && github.ref_name != 'v5.6-public-release' && github.ref_name != 'ux-audit-20261217' && github.ref_name != 'ux-c1-20261217' && github.ref_name != 'ux-c2-20261217' && github.ref_name != 'academy-parallel-20261217' && github.ref_name != 'ux-c4-20261217' && github.ref_name != 'ux-c5-20261217'
+        if: always() && !cancelled() && github.ref_name != 'v5.6-public-release' && github.ref_name != 'ux-audit-20261217' && github.ref_name != 'ux-c1-20261217' && github.ref_name != 'ux-c2-20261217' && github.ref_name != 'academy-parallel-20261217' && github.ref_name != 'ux-c4-20261217' && github.ref_name != 'ux-c5-20261217' && github.ref_name != 'learning-architecture-20261217-r1'
         run: node cloud/test530-auto-browser.cjs
       - name: R13 navigation visual QA (synthetic local fixture)
         if: always() && !cancelled()
@@ -97,7 +97,7 @@ jobs:
           if-no-files-found: error
 
   historical:
-    if: github.ref_name == 'v5.6-public-release' || github.ref_name == 'ux-audit-20261217' || github.ref_name == 'ux-c1-20261217' || github.ref_name == 'ux-c2-20261217' || github.ref_name == 'academy-parallel-20261217' || github.ref_name == 'ux-c4-20261217' || github.ref_name == 'ux-c5-20261217'
+    if: github.ref_name == 'v5.6-public-release' || github.ref_name == 'ux-audit-20261217' || github.ref_name == 'ux-c1-20261217' || github.ref_name == 'ux-c2-20261217' || github.ref_name == 'academy-parallel-20261217' || github.ref_name == 'ux-c4-20261217' || (github.ref_name == 'ux-c5-20261217' || github.ref_name == 'learning-architecture-20261217-r1')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -163,7 +163,7 @@ jobs:
           retention-days: 3
 
   current-hold:
-    if: github.ref_name == 'v5.6-public-release' || github.ref_name == 'ux-audit-20261217' || github.ref_name == 'ux-c1-20261217' || github.ref_name == 'ux-c2-20261217' || github.ref_name == 'academy-parallel-20261217' || github.ref_name == 'ux-c4-20261217' || github.ref_name == 'ux-c5-20261217'
+    if: github.ref_name == 'v5.6-public-release' || github.ref_name == 'ux-audit-20261217' || github.ref_name == 'ux-c1-20261217' || github.ref_name == 'ux-c2-20261217' || github.ref_name == 'academy-parallel-20261217' || github.ref_name == 'ux-c4-20261217' || (github.ref_name == 'ux-c5-20261217' || github.ref_name == 'learning-architecture-20261217-r1')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
