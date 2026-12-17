@@ -77,6 +77,10 @@ button,input,select,textarea {font-family:inherit}
 #view table {font-variant-numeric:tabular-nums}
 #view th {font-weight:650}
 #view :is(th,td) {line-height:1.5}
+/* Actual axe regression: Hindi mastery panels retained a legacy light fill. */
+:root[data-cap518-theme=dark] #view[data-cap518-page=mastery] .study32master .hindi32 {
+  background:var(--c2-soft);color:var(--c2-ink);border-color:var(--c2-line)
+}
 #view .cap517chapter p {font-size:1rem;line-height:1.78}
 #view .cap517chapter section[lang=hi] :is(p,li) {line-height:1.85;letter-spacing:0}
 #view .cap540-overview article {border-radius:var(--c2-radius)}
