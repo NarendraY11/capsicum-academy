@@ -156,7 +156,7 @@ try:
       navigate('education5')
       reveal(page.locator('#cap517chapter')).select_option('0-0')
       reveal(page.locator('#cap517language')).select_option('hi')
-      click('Start chapter exam')
+      click('Start or resume chapter exam')
       click('Submit chapter exam')
       assert 'Answer every question' in page.locator('#cap517examOut').inner_text()
       assert page.evaluate('!CAP_SYNTH_STORAGE.ready')

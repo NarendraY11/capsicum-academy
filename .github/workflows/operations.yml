@@ -111,6 +111,7 @@ jobs:
           for f in v5/test-pages.cjs ops38/test-browser.cjs cloud/test530-browser.cjs cloud/test530-auto-browser.cjs; do
             cmp "$f" "$RUNNER_TEMP/cap-historical/$f"
           done
+          cp "$GITHUB_WORKSPACE/launch/historical-observe.cjs" "$RUNNER_TEMP/cap-historical/.historical-observe.cjs"
           cd "$RUNNER_TEMP/cap-historical"
           npm install --no-save --ignore-scripts playwright@1.51.1 axe-core@4.10.3
           npx playwright install --with-deps chromium
@@ -140,7 +141,7 @@ jobs:
             printf 'HISTORICAL EXIT %s\n' "$rc"
             if [ "$rc" -ne 0 ]; then failed=1; fi
           }
-          run timeout 240s env NODE_OPTIONS="--require $GITHUB_WORKSPACE/launch/historical-observe.cjs" node v5/test-pages.cjs
+          run timeout 240s env NODE_OPTIONS="--require $PWD/.historical-observe.cjs" node v5/test-pages.cjs
           run timeout 270s node ops38/test-browser.cjs
           run timeout 180s node cloud/test530-browser.cjs
           run timeout 180s node cloud/test530-auto-browser.cjs
