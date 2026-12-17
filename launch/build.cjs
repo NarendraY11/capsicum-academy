@@ -15,7 +15,7 @@ cp.execFileSync(process.execPath,[path.join(root,'r4-lab/async_writer_transform.
 edit('index.html',s=>{
  s=one(s,'<link rel="manifest" href="manifest.webmanifest">','');
  s=one(s,'Self-paced · Local-first','Self-paced · Online');
- s=one(s,'id="saveStatus">R2 safety hold — drafts only','id="saveStatus">Sign in to save online');
+ s=one(s,'id="saveStatus">R2 safety hold — drafts only','id="saveStatus">Guest access');
  s=one(s,"connect-src 'none'; worker-src 'none';","connect-src 'self' https://ybvahrmdkyhofytiwtvn.supabase.co; worker-src 'none';");
  const a=s.indexOf("let state,legacyStoredRaw,legacyReadOK=false,legacyUnsaved=false;"),b=s.indexOf("let page='home'",a);
  assert.ok(a>=0&&b>a);
@@ -34,7 +34,7 @@ edit('v3.js',s=>one(one(s,'S().dpr=v;save();','S().dpr=v;'),'oninput="v3calc()"'
 edit('v5/shell.js',s=>one(s,'async function rows(){return CAP_R2.rows()}','async function rows(){return window.CAP_SYNTH_STORAGE?.ready?CAP_SYNTH_STORAGE.rows():[]}'));
 edit('integration35/reader.js',s=>one(s,'async function operation(type,arg){if(type==="getAll")return CAP_R2.rows();CAP_R2.block("legacy structured "+type,arg)}','async function operation(type,arg){if(window.CAP_SYNTH_STORAGE?.ready&&["getAll","put","delete"].includes(type))return CAP_SYNTH_STORAGE.structured(type,arg);if(type==="getAll")return [];CAP_R2.block("Online sign-in required or operation disabled",arg)}'));
 // Fresh online guard deliberately cannot read legacy browser databases.
-fs.writeFileSync(path.join(out,'v5/r2-safety.js'),"'use strict';Object.defineProperty(window,'CAP_R2',{value:Object.freeze({message:'Not saved online. Sign in and use Save changes online.',captureLegacy:()=>false,block:(a)=>{throw Error('Online operation unavailable: '+a)},rows:async()=>[],observeJournal:async()=>({status:'ABSENT',value:null}),observeRows:async()=>({status:'ABSENT',value:[]}),readExisting:async()=>({status:'ABSENT',value:null}),installUI:()=>{},draftFile:v=>JSON.stringify({format:'capsicum-online-draft',restorable:false,draft:v}),recovery:async()=>{throw Error('Use online account export instead')}}),writable:false,configurable:false});");
+fs.writeFileSync(path.join(out,'v5/r2-safety.js'),"'use strict';Object.defineProperty(window,'CAP_R2',{value:Object.freeze({message:'Not saved',captureLegacy:()=>false,block:(a)=>{throw Error('Online operation unavailable: '+a)},rows:async()=>[],observeJournal:async()=>({status:'ABSENT',value:null}),observeRows:async()=>({status:'ABSENT',value:[]}),readExisting:async()=>({status:'ABSENT',value:null}),installUI:()=>{},draftFile:v=>JSON.stringify({format:'capsicum-online-draft',restorable:false,draft:v}),recovery:async()=>{throw Error('Use online account export instead')}}),writable:false,configurable:false});");
 fs.mkdirSync(path.join(out,'online'));
 const config=fs.readFileSync(path.join(root,'cloud/config530.js'),'utf8');
 const key=config.match(/publishableKey:"(sb_publishable_[A-Za-z0-9_-]+)"/)?.[1];assert.ok(key,'Dedicated public key missing');
