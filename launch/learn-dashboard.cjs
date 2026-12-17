@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 function learningShell(){
  let root,dash,nav,search,summary,api,resume,catalogueState;
- let guidedPath='Commercial grower',guidedPage=0,guidedOpen=false;
+ let guidedPath='Commercial grower',guidedPage=0,guidedOpen=false,referenceReturn=null;
  const groups=[
   [['Plants and cultivation','पौधे और खेती की बुनियाद'],['0-1','0-3']],
   [['Soil, water and climate','मिट्टी, पानी और जलवायु'],['1-0','1-2','5-1']],
@@ -29,15 +29,16 @@ function learningShell(){
   if(svg){const g=el('span',null,'capActionGlyph');g.setAttribute('aria-hidden','true');g.innerHTML=svg;n.append(g);}
   n.append(el('span',null,null,p));n.addEventListener('click',fn);return n;
  }
- function focus(n){
+ function focus(n,block='start'){
   if(!n)return;
   if(!n.matches('button,select,input,a[href]'))n.tabIndex=-1;
-  n.focus({preventScroll:true});n.scrollIntoView({block:'start',behavior:'instant'});
+  n.focus({preventScroll:true});n.scrollIntoView({block,behavior:'instant'});
  }
- function show(mode,node){
+ function show(mode,node,returnTo=null){
   if(!root)return;
+  referenceReturn=returnTo;
   root.dataset.capLearnSurface=mode;
-  if(mode!=='reader'&&nav&&nav.parentElement!==root)root.prepend(nav);
+  if(mode!=='reader'&&nav&&root.firstElementChild!==nav)root.prepend(nav);
   root.querySelector(':scope > [data-cap-learn-picked]')?.removeAttribute('data-cap-learn-picked');
   if(mode==='module'&&node){
    let owner=node;while(owner.parentElement&&owner.parentElement!==root)owner=owner.parentElement;
@@ -154,7 +155,7 @@ function learningShell(){
  function mount(host,ctx){
   if(!host)return;
   if(ctx.page!=='education5'){
-   delete host.dataset.capLearnSurface;root=dash=nav=search=summary=null;return;
+   referenceReturn=null;delete host.dataset.capLearnSurface;root=dash=nav=search=summary=null;return;
   }
   const u=host.querySelector('#cap517-university'), catalog=host.querySelector(':scope>.ux56-intro .ux56-learning');
   if(!u||!catalog)return;
@@ -166,7 +167,19 @@ function learningShell(){
    if(n?.parentElement===u)n.dataset.capLearnReader='';
   }
   nav=el('nav','capLearnReaderNav','cap-learn-reader-nav');
-  nav.append(b(['Back to Learn','अध्ययन पर वापस'],()=>{api.go('education5');focus(document.getElementById('capLearnDashboardTitle'));},'capLearnBack','prev'));
+  nav.append(b(['Back to Learn','अध्ययन पर वापस'],()=>{
+   const returnTo=referenceReturn;
+   if(returnTo){
+    // Return to the still-mounted dashboard instead of rewriting route, locale or history.
+    show('dashboard');
+    const opener=root?.querySelector('#'+returnTo);
+    const resources=opener?.closest('details');
+    if(resources)resources.open=true;
+    focus(opener||document.getElementById('capLearnDashboardTitle'),'center');
+    return;
+   }
+   api.go('education5');focus(document.getElementById('capLearnDashboardTitle'));
+  },'capLearnBack','prev'));
   dash=el('section','capLearnDashboard','cap-learn-dashboard');
   dash.setAttribute('aria-labelledby','capLearnDashboardTitle');
   dash.append(el('h1','capLearnDashboardTitle',null,['Learn','अध्ययन']));
@@ -211,6 +224,17 @@ function learningShell(){
   rows.append(b(['Original classroom and advanced modules','मूल कक्षा और उन्नत विषय'],()=>{
    show('reference');focus(root.querySelector(':scope > .ux56-intro .ux56-heading'));
   },null,'outline'));
+  // Reveal the original reference surface only. No synthetic lesson ID, route, or writer.
+  if(root.querySelector(':scope > #cap5515 > h2')){
+   rows.append(b(['Fruit quality science (research notes)','फल गुणवत्ता विज्ञान (शोध-नोट्स)'],()=>{
+    const panel=root.querySelector(':scope > #cap5515'),heading=panel?.querySelector(':scope > h2');
+    if(!heading)return;
+    show('reference',null,'capLearnFruitQuality');
+    // Move the one existing Back control next to the focused original heading.
+    panel.before(nav);
+    focus(heading,'center');
+   },'capLearnFruitQuality','outline'));
+  }
   more.append(rows);dash.append(more);root.prepend(nav,dash);show('dashboard');localize();
  }
  return Object.freeze({
@@ -245,7 +269,7 @@ const CSS=[
  '#view .cap-learn-path-pages{display:grid;grid-template-columns:1fr 1fr;gap:8px}',
  '#view #capLearnGuidedItems{padding:0;gap:6px}',
  '#view .cap-learn-reader-nav{margin-block:6px 8px}',
- '#view .cap-learn-reader-nav button:focus-visible,#view .cap-learn-dashboard :is(button,input,summary):focus-visible{outline:3px solid var(--accent);outline-offset:2px}',
+ '#view .cap-learn-reader-nav button:focus-visible,#view .cap-learn-dashboard :is(button,input,summary):focus-visible,#view[data-cap-learn-surface=reference] #cap5515>h2:focus-visible{outline:3px solid var(--accent);outline-offset:2px}',
  '#view :is(#capLearnDashboardTitle,#capLearnCatalog,#capLearnTopics){scroll-margin-top:80px}',
  '@media(min-width:650px){#view .cap-learn-topics{grid-template-columns:1fr 1fr;align-items:start}}'
 ].join('\n');

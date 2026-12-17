@@ -105,6 +105,8 @@ const pilot=overlay.paths.find(p=>p.id==='beginner').steps.map((step,n)=>({
 const canonicalNames=['CAP517_DATA','CAP517_CONTENT','CAP542_PHYSIOLOGY','CAP543_GENETICS','CAP544_NURSERY','CAP545_SOIL','CAP546_WATER','CAP547_NUTRITION','CAP548_CLIMATE','CAP5481_NVPH','CAP549_IPM'];
 const canonicalPayloadHashes=Object.fromEntries(canonicalNames.map(k=>[k,sha(JSON.stringify(x[k]))]));
 const jregister=JSON.parse(read('research/V5.5.0-REVIEW-REGISTER.json')), jlatest=JSON.parse(read('research/V5.5.15-REVIEW.json'));
+const fruitQualityPanels=(x.CAP550_VALIDATION().match(/id="cap5515"/g)||[]).length;
+const fruitQualityReferenceEntry=read('v5/shell.js').includes("'capLearnFruitQuality','outline'")?'capLearnFruitQuality':null;
 const archive={
   scope:'Public indexed curriculum, selected companion definitions and bibliography metadata; no learning/farm records, credentials, external reads or writes. Source-only counts are not promises of public availability.',
   productionBaseline:'8f70ab696fbd171c78b677eacf40dc38b2409e70',
@@ -123,7 +125,7 @@ const archive={
     legacyMedia:{source:'study33/materials.js',videos:x.CAP33_MEDIA.length,photos:x.CAP33_PHOTOS.length},
     numericalSkills:{source:'study33/drills.js',count:x.CAP33_DRILLS.skills.length},
     clinic:{source:'v5/education.js',profiles:x.CAP5491_ENCYCLOPEDIA.profiles.length,symptomGuides:x.CAP549_IPM.triage.length,scope:'observation and evidence; not diagnosis or approval'},
-    fruitQuality:{source:'v5/quality5515.js',chapters:x.CAP5515.chapters.length,labs:x.CAP5515.labs.length,diagrams:x.CAP5515.diagrams.length,calculatorFunctions:Object.keys(x.CAP5515.calc).length,listedTopics:rows.filter(r=>r.review_key.startsWith('CAP5515:')).length,scope:'source assets shipped; public shell mount not located; do not count as discoverable in 598'},
+    fruitQuality:{source:'v5/quality5515.js',chapters:x.CAP5515.chapters.length,labs:x.CAP5515.labs.length,diagrams:x.CAP5515.diagrams.length,calculatorFunctions:Object.keys(x.CAP5515.calc).length,listedTopics:rows.filter(r=>r.review_key.startsWith('CAP5515:')).length,mountedPanels:fruitQualityPanels,mountedVia:'CAP550_VALIDATION',referenceEntry:fruitQualityReferenceEntry,scope:'mounted in the original University reference classroom; 15 research notes are outside the 598-topic catalogue, without independent reader IDs or deep links'},
     scientificReviewRegister:{source:'research/V5.5.0-REVIEW-REGISTER.json',units:jregister.units.length,statusSummarySource:'research/V5.5.15-REVIEW.json',total:jlatest.total,checked:jlatest.checked,partial:jlatest.partial,unreviewed:jlatest.unreviewed,scope:'separate claim review register; completeness is not verification of curriculum content, app safety or future changes'}
   }
 };
