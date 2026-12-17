@@ -61,6 +61,9 @@ edit('integration35/reader.js',s=>one(s,'async function operation(type,arg){if(t
 fs.writeFileSync(path.join(out,'v5/r2-safety.js'),"'use strict';Object.defineProperty(window,'CAP_R2',{value:Object.freeze({message:'Not saved',captureLegacy:()=>false,block:(a)=>{throw Error('Online operation unavailable: '+a)},rows:async()=>[],observeJournal:async()=>({status:'ABSENT',value:null}),observeRows:async()=>({status:'ABSENT',value:[]}),readExisting:async()=>({status:'ABSENT',value:null}),installUI:()=>{},draftFile:v=>JSON.stringify({format:'capsicum-online-draft',restorable:false,draft:v}),recovery:async()=>{throw Error('Use online account export instead')}}),writable:false,configurable:false});");
 // UX-C1 presentation only, after the existing online transformations.
 require('./ux-c1.cjs')(out);
+// C2 is a final public-only stylesheet. The original application and C1 stay unchanged.
+fs.copyFileSync(path.join(root,'launch/ux-c2.css'),path.join(out,'v5/ux/ux-c2.css'));
+edit('index.html',s=>one(s,'</head>','<link rel="stylesheet" href="./v5/ux/ux-c2.css"></head>'));
 fs.mkdirSync(path.join(out,'online'));
 const config=fs.readFileSync(path.join(root,'cloud/config530.js'),'utf8');
 const key=config.match(/publishableKey:"(sb_publishable_[A-Za-z0-9_-]+)"/)?.[1];assert.ok(key,'Dedicated public key missing');

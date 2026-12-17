@@ -1,7 +1,7 @@
 name: V5.6 release candidate acceptance
 on:
   push:
-    branches: [v5.6-public-release, ux-audit-20261217, ux-c1-20261217]
+    branches: [v5.6-public-release, ux-audit-20261217, ux-c1-20261217, ux-c2-20261217]
 permissions:
   contents: read
 jobs:
@@ -29,9 +29,13 @@ jobs:
         run: |
           sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip link add capfixture0 type veth peer name capfixture1; ip addr add 192.0.2.1/30 dev capfixture0; ip addr add 192.0.2.2/30 dev capfixture1; ip link set capfixture0 up; ip link set capfixture1 up; test -z "$(ip route show default)"; runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5"; runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$6"; runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$7"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$8"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-release/bin/python" "$GITHUB_WORKSPACE/launch/test-online.py" "$GITHUB_WORKSPACE/launch/test-release-ui.py" "$GITHUB_WORKSPACE/launch/test-cold-ui.py" "$GITHUB_WORKSPACE/launch/test-public-matrix.py"
       - name: UX-C1 targeted presentation acceptance
-        if: github.ref_name == 'ux-c1-20261217'
+        if: github.ref_name == 'ux-c1-20261217' || github.ref_name == 'ux-c2-20261217'
         run: |
           sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip link add capfixture0 type veth peer name capfixture1; ip addr add 192.0.2.1/30 dev capfixture0; ip addr add 192.0.2.2/30 dev capfixture1; ip link set capfixture0 up; ip link set capfixture1 up; test -z "$(ip route show default)"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-release/bin/python" "$GITHUB_WORKSPACE/launch/test-ux-c1.py"
+      - name: UX-C2 design system acceptance
+        if: github.ref_name == 'ux-c2-20261217'
+        run: |
+          sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip link add capfixture0 type veth peer name capfixture1; ip addr add 192.0.2.1/30 dev capfixture0; ip addr add 192.0.2.2/30 dev capfixture1; ip link set capfixture0 up; ip link set capfixture1 up; test -z "$(ip route show default)"; exec runuser -u "$1" -- env HOME="$2" PATH="$3" "$4" "$5"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-release/bin/python" "$GITHUB_WORKSPACE/launch/test-ux-c2.py"
       - name: Capture candidate visual evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -41,4 +45,5 @@ jobs:
             candidate-*.png
             candidate-public-report.json
             candidate-uxc1-report.json
+            candidate-uxc2-report.json
           compression-level: 0
