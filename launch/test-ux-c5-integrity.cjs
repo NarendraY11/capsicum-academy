@@ -19,6 +19,7 @@ const read = (root, file) => fs.readFileSync(path.join(root, file));
 // Any exception must name a reviewed exact path, never an entire directory.
 const editableSource = new Set([
   '.github/workflows/public-release.yml',
+  '.github/workflows/operations.yml',
   'launch/build.cjs',
   'launch/test-ux-c1.py',
   'launch/test-ux-c2.py',
