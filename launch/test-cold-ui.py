@@ -38,6 +38,16 @@ try:
    page.wait_for_function("document.documentElement.dataset.capLaunch==='ready'")
    assert not page.get_by_text('This link could not be resolved.',exact=False).count()
    assert page.evaluate("new URLSearchParams(location.search).get('recovery')==='1'")
+   page.goto(origin+'?view=cloud&recovery=1&code=synthetic-reset',wait_until='domcontentloaded')
+   page.locator('#academyAccountDialog').wait_for(state='visible')
+   assert page.get_by_role('heading',name='Reset your password',exact=True).is_visible()
+   assert page.get_by_label('New password',exact=True).get_attribute('autocomplete')=='new-password'
+   assert not page.get_by_role('button',name='Sign in',exact=True).is_visible()
+   assert not page.get_by_role('button',name='Create account',exact=True).is_visible()
+   assert page.get_by_role('button',name='Set new password',exact=True).is_visible()
+   page.get_by_label('New password',exact=True).fill('short')
+   page.get_by_role('button',name='Set new password',exact=True).click()
+   assert 'at least 12' in page.locator('#onlineStatus').inner_text()
    page.goto(origin+'?unknown-route=bad',wait_until='domcontentloaded')
    page.wait_for_function("document.documentElement.dataset.capLaunch==='ready'")
    assert page.get_by_text('This link could not be resolved.',exact=False).count()==1

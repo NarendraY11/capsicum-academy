@@ -1,7 +1,7 @@
 name: V5.6 release candidate acceptance
 on:
   push:
-    branches: [v5.6-public-release]
+    branches: [v5.6-public-release, ux-audit-20261217]
 permissions:
   contents: read
 jobs:

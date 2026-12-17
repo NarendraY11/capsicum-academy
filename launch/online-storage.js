@@ -76,7 +76,7 @@ function stage(){dirty=true;legacyUnsaved=true;say(account?'Unsaved changes — 
 const adapter={get ready(){return !initializing&&!!account&&!!current},save,stage,structured,rows:()=>clone(current?.payload.structuredRecords.records||[]),snapshot:()=>clone(current?.payload||fresh())};
 Object.defineProperty(window,'CAP_SYNTH_STORAGE',{value:Object.freeze(adapter),writable:false,configurable:false});
 function button(parent,label,fn,signed=false){const b=document.createElement('button');b.type='button';b.textContent=label;if(signed)b.dataset.account='1';b.onclick=()=>void exclusive(fn);parent.append(b);return b}
-function input(parent,label,type,autocomplete){const l=document.createElement('label');l.textContent=label;const i=document.createElement('input');i.type=type;i.autocomplete=autocomplete;l.append(i);parent.append(l);return i}
+function input(parent,label,type,autocomplete){const l=document.createElement('label');l.textContent=label;const i=document.createElement('input');i.type=type;i.autocomplete=autocomplete;i.required=true;l.append(i);parent.append(l);return i}
 async function signed(j){setSession(j);try{adopt(await readHead());say('Signed in · online storage ready.')}catch(e){clear();throw e}}
 async function signout(){if((dirty||pending||review)&&!confirm('Discard unsaved changes in this tab? Export first if needed.'))return false;try{await auth('logout',{access_token:account?.token})}catch(e){say('Sign-out not confirmed. Reconnect and retry. '+e.message);return false}clear();say('Signed out.')}
 async function start(){
@@ -89,14 +89,20 @@ async function start(){
  const head=document.createElement('div');head.className='account-head';const title=document.createElement('h2');title.id='academyAccountTitle';title.textContent='Your account';head.append(title);
  const close=document.createElement('button');close.type='button';close.className='account-close';close.setAttribute('aria-label','Close account');close.textContent='×';close.onclick=()=>{if(!busy)box.close()};head.append(close);box.append(head);
  box.addEventListener('cancel',e=>{if(busy||initializing)e.preventDefault()});box.addEventListener('close',()=>{accountIcon.setAttribute('aria-expanded','false');if(!accountIcon.disabled)accountIcon.focus()});
- notice=document.createElement('p');notice.id='onlineStatus';notice.setAttribute('role','status');box.append(notice);fields=document.createElement('div');box.append(fields);
- const email=input(fields,'Email','email','email'),password=input(fields,'Password','password','current-password');email.maxLength=254;password.maxLength=1024;
- const hint=document.createElement('p');hint.className='muted';hint.textContent='New here? Create an account with at least 12 password characters, then confirm your email.';fields.append(hint);
- button(fields,'Sign in',async()=>{const p=password.value;password.value='';await signed(await auth('login',{email:email.value.trim(),password:p}))});
- button(fields,'Create account',async()=>{const p=password.value;password.value='';await auth('signup',{email:email.value.trim(),password:p});say('Check your email to confirm your registration.')});
- button(fields,'Forgot password',async()=>{await auth('recovery',{email:email.value.trim()});say('If the account exists, check your email for recovery.')});
+ notice=document.createElement('p');notice.id='onlineStatus';notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');notice.setAttribute('aria-atomic','true');box.append(notice);fields=document.createElement('form');box.append(fields);
+ const email=input(fields,'Email','email','email'),password=input(fields,'Password','password','current-password');email.maxLength=254;email.inputMode='email';email.autocapitalize='none';email.spellcheck=false;password.maxLength=1024;
+ const hint=document.createElement('p');hint.className='muted';hint.id='accountPasswordHint';password.setAttribute('aria-describedby',hint.id);hint.textContent='New here? Create an account with at least 12 password characters, then confirm your email.';fields.append(hint);
  const url=new URL(location.href),code=url.searchParams.get('code'),recovery=url.searchParams.get('recovery')==='1',oauth=url.searchParams.get('oauth')==='google';
- if(code&&recovery)button(fields,'Set new password',async()=>{const p=password.value;password.value='';await auth('reset',{code,password:p});url.searchParams.delete('code');url.searchParams.delete('recovery');history.replaceState(null,'',url);say('Password updated. Sign in.')});
+ const login=async()=>{const p=password.value;password.value='';await signed(await auth('login',{email:email.value.trim(),password:p}))};
+ const signIn=button(fields,'Sign in',login);signIn.type='submit';signIn.onclick=null;
+ const create=button(fields,'Create account',async()=>{if(!email.reportValidity())return;if(password.value.length<12){say('Choose a password with at least 12 characters.');return}const p=password.value;password.value='';await auth('signup',{email:email.value.trim(),password:p});say('Check your email to confirm your registration.')});
+ const forgot=button(fields,'Forgot password',async()=>{if(!email.reportValidity())return;await auth('recovery',{email:email.value.trim()});say('If the account exists, check your email for recovery. Open the link in this browser.')});
+ let resetMode=!!(code&&recovery);
+ const reset=async()=>{if(password.value.length<12){say('Choose a new password with at least 12 characters.');return}const p=password.value;password.value='';await auth('reset',{code,password:p});url.searchParams.delete('code');url.searchParams.delete('recovery');history.replaceState(null,'',url);resetMode=false;showMode();say('Password updated. Sign in.')};
+ const resetButton=button(fields,'Set new password',reset);resetButton.type='submit';resetButton.onclick=null;
+ function showMode(){email.parentElement.hidden=resetMode;email.required=!resetMode;password.autocomplete=resetMode?'new-password':'current-password';password.parentElement.firstChild.nodeValue=resetMode?'New password':'Password';title.textContent=resetMode?'Reset your password':'Your account';hint.textContent=resetMode?'Choose at least 12 characters. Use the same browser where you requested recovery.':'New here? Create an account with at least 12 password characters, then confirm your email in this browser. You can browse lessons without an account.';signIn.hidden=create.hidden=forgot.hidden=resetMode;resetButton.hidden=!resetMode}
+ fields.addEventListener('submit',e=>{e.preventDefault();if(!busy&&!initializing)void exclusive(resetMode?reset:login)});
+ showMode();
  button(box,'Save changes online',()=>saveInside(payload()),true);
  button(box,'Retry unconfirmed save',retry,true);
  button(box,'Reload online record',async()=>{if((dirty||pending||review)&&!confirm('Discard local unsaved changes?'))return false;const h=await readHead();pending=null;adopt(h);say('Online record loaded.')},true);
@@ -110,8 +116,8 @@ async function start(){
  window.addEventListener('offline',()=>{if(account)say('No internet connection. Changes are not saved online. Keep this tab open.')});
  window.addEventListener('beforeunload',e=>{if(dirty||pending||busy||legacyUnsaved){e.preventDefault();e.returnValue=''}});
  legacyUnsaved=false;say('Browse learning content or sign in to save.');window.CAP_PUBLIC_UI_READY?.();
- try{if(oauth){say('Google sign-in is not available. Please use email and password.')}else if(code&&!recovery){await signed(await auth('confirm',{code}));url.searchParams.delete('code');history.replaceState(null,'',url)}else if(!recovery){await signed(await auth('refresh'))}}catch(e){say(e.status===401?'Browse learning content or sign in to save.':e.message)}
- finally{initializing=false;paint();if(code||oauth){box.showModal();accountIcon.setAttribute('aria-expanded','true')}}
+ try{if(oauth){say('Google sign-in is not available. Please use email and password.')}else if(code&&!recovery){await signed(await auth('confirm',{code}));url.searchParams.delete('code');history.replaceState(null,'',url)}else if(!recovery){await signed(await auth('refresh'))}else if(!code){say('Recovery link is incomplete. Enter your email and request a new password reset.')}else{say('Choose a new password to recover your account.')}}catch(e){say(e.status===401?'Browse learning content or sign in to save.':e.message)}
+ finally{initializing=false;paint();if(code||oauth){box.showModal();accountIcon.setAttribute('aria-expanded','true');if(resetMode)password.focus()}}
 }
 start().catch(e=>{initializing=false;window.CAP_PUBLIC_UI_FAILED?.();if(box&&accountIcon){clear();say('Online initialization failed: '+e.message)}});
 })();
