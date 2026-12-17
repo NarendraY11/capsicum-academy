@@ -31,6 +31,29 @@ try:
    assert page.locator('#uxc1ContinueGuest').is_visible()
    assert page.get_by_role('button',name='Continue with Google',exact=True).count()==0
    page.screenshot(path=str(root/('candidate-'+str(width)+'-account.png')))
+   # Follow the actual guest link. Testing only for HTTP 200 missed stale account instructions.
+   with c.expect_page() as privacy_popup:
+    page.get_by_role('link',name='Privacy and account data',exact=True).click()
+   notice=privacy_popup.value
+   notice.wait_for_load_state('domcontentloaded')
+   assert notice.url==f'http://127.0.0.1:{srv.server_port}/online/privacy.html',notice.url
+   assert notice.get_by_role('heading',name='Privacy and account data',exact=True).is_visible()
+   copy=notice.locator('main').inner_text()
+   for text in ('Guest access only.', 'Registration, sign-in and online saving are unavailable.',
+                'Closing or reloading the page may erase your changes.',
+                'Google sign-in, account data export and account deletion requests are not available',
+                'Operator approval is pending.', 'scientific HOLD'):
+    assert text in copy,text
+   for stale in ('If you choose Google sign-in', 'Use the online account controls', 'Use Request account deletion'):
+    assert stale not in copy,stale
+   hindi=' '.join(notice.locator('main p[lang="hi"]').all_inner_texts())
+   assert 'ऑनलाइन सहेजने की सुविधा अभी उपलब्ध नहीं है' in hindi and 'संचालक की मंज़ूरी अभी बाकी है' in hindi
+   assert notice.get_by_role('link',name='Return to Capsicum Academy').get_attribute('href')=='../'
+   assert notice.locator('form,input,script,iframe').count()==0
+   assert notice.evaluate('document.documentElement.scrollWidth<=innerWidth+2'), 'Privacy notice overflow'
+   notice.close()
+   assert page.locator('#uxc1ContinueGuest').is_visible() and not errors,errors
+   print('PASS guest privacy link, English and Hindi, disabled account copy and pending approval',flush=True)
    print('PASS combined candidate, '+str(width)+'px, same-page 10s stability, read-only gated guest account and quality HOLD',flush=True);c.close()
   b.close()
 finally:srv.shutdown();srv.server_close();t.join()
