@@ -1,5 +1,5 @@
 """Generated public package, isolated synthetic browser. No production records or network."""
-import functools,http.server,threading,pathlib,json
+import functools,http.server,threading,pathlib,json,traceback
 from playwright.sync_api import sync_playwright
 root=pathlib.Path(__file__).resolve().parents[1]
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -46,36 +46,50 @@ try:
      report['routes'].append(entry)
      if entry['errors']:report['failures'].append(entry)
      print('PUBLIC',width,theme,id,'PASS' if not entry['errors'] else entry['errors'],flush=True)
+    stage='settings entry'
     try:
      page.locator('#cap550SettingsButton').click()
      assert 'Local-first farm learning' not in page.locator('#view').inner_text()
+     stage='theme change'
      page.locator('#cap518theme').select_option('dark' if theme=='light' else 'light')
      assert page.locator('html').get_attribute('data-cap518-theme')!=theme
+     stage='reading size change'
      page.locator('#cap518reading').select_option('large')
      assert page.locator('html').get_attribute('data-cap518-reading')=='large'
+     stage='reset appearance'
      page.locator('#cap550ResetAppearance').click()
      assert page.locator('html').get_attribute('data-cap518-theme')==theme
      assert page.locator('html').get_attribute('data-cap518-reading')=='standard'
+     stage='account page'
      page.evaluate("go('cloud')")
      assert page.locator('#publicDataAccount').is_visible()
      assert not page.locator('#cap530restoreTools').count()
+     stage='open account dialog'
      page.locator('#publicDataAccount').click()
      assert page.locator('#academyAccountDialog').is_visible()
      page.screenshot(path=str(root/f'candidate-public-{width}-{theme}-account.png'),animations='disabled')
+     stage='account accessibility'
      violations=audit(page)
      assert not violations, f'Account dialog serious accessibility violation: {violations}'
+     stage='Escape and focus restoration'
      page.keyboard.press('Escape')
-     assert not page.locator('#academyAccountDialog').is_visible()
-     assert page.evaluate("document.activeElement.id==='academyAccountButton'")
+     page.locator('#academyAccountDialog').wait_for(state='hidden')
+     page.wait_for_function("document.activeElement.id==='academyAccountButton'",timeout=3000)
+     assert page.evaluate("document.activeElement.id==='academyAccountButton'"),'Focus must return to account header'
+     stage='Hindi reader'
      page.evaluate("go('education5')")
      page.locator('#cap517language').select_option('hi')
      assert page.locator('#cap517lesson section[lang=hi]').is_visible()
      page.locator('#cap517language').select_option('both')
      assert page.locator('#cap517lesson section[lang=hi]').is_visible()
+     stage='guest remains unauthenticated'
      assert page.evaluate('!CAP_SYNTH_STORAGE.ready')
      report['journeys'].append({'width':width,'theme':theme,'status':'PASS'})
      print('PUBLIC settings, account, Hindi journey PASS',width,theme,flush=True)
-    except Exception as e:report['failures'].append({'width':width,'theme':theme,'journey':str(e)})
+    except Exception as e:
+     detail={'width':width,'theme':theme,'journey':stage,'error':repr(e),'traceback':traceback.format_exc(),'focus':page.evaluate('document.activeElement?.id'),'runtimeErrors':errors}
+     report['failures'].append(detail);print('JOURNEY FAIL',json.dumps(detail),flush=True)
+     page.screenshot(path=str(root/f'candidate-public-{width}-{theme}-journey-failure.png'),animations='disabled')
     if (width,theme) in [(320,'dark'),(1536,'light')]:
      def feature(name,fn):
       try:
@@ -138,13 +152,30 @@ try:
       navigate('equipment')
       click('Calculate engineering plan')
       assert 'Plant positions' in page.locator('#cap522out').inner_text()
+     def exam_validation():
+      navigate('education5')
+      reveal(page.locator('#cap517chapter')).select_option('0-0')
+      reveal(page.locator('#cap517language')).select_option('hi')
+      click('Start chapter exam')
+      click('Submit chapter exam')
+      assert 'Answer every question' in page.locator('#cap517examOut').inner_text()
+      assert page.evaluate('!CAP_SYNTH_STORAGE.ready')
+     def subsidy():
+      navigate('subsidy')
+      reveal(page.locator('#cap523actual')).fill('1300000')
+      reveal(page.locator('#cap523cultivation')).fill('200000')
+      click('Calculate subsidy illustration')
+      assert '5,25,000' in page.locator('#cap523out').inner_text()
+      page.locator('#cap523area').fill('2501')
+      click('Calculate subsidy illustration')
+      assert 'Historical table not applied' in page.locator('#cap523out').inner_text()
      def hold():
       navigate('pesticides')
       reveal(page.locator('#cap5495-product')).select_option('flonicamid')
       page.locator('#cap5495-agent').select_option('orius')
       assert 'HOLD' in page.locator('#cap5495-out').inner_text()
       assert page.evaluate("CAP5494_LABELS.rows.filter(r=>r.operational.approved).length===0 && CAP5495_MATRIX.every(r=>r.intervalDays===null) && CAP5514.cultivar==='HOLD' && CAP5515.release==='HOLD'")
-     for name,fn in [('beginner chapter',onboarding),('curriculum search pagination',catalogue),('yield and uniformity',yield_math),('Hindi clinic search and image',clinic),('DPR and engineering',business),('scientific HOLD',hold)]:feature(name,fn)
+     for name,fn in [('beginner chapter',onboarding),('curriculum search pagination',catalogue),('yield and uniformity',yield_math),('Hindi clinic search and image',clinic),('DPR and engineering',business),('Hindi exam incomplete validation',exam_validation),('subsidy boundary',subsidy),('scientific HOLD',hold)]:feature(name,fn)
     c.close()
   b.close()
 finally:

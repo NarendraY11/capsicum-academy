@@ -140,7 +140,7 @@ jobs:
             printf 'HISTORICAL EXIT %s\n' "$rc"
             if [ "$rc" -ne 0 ]; then failed=1; fi
           }
-          run timeout 240s node v5/test-pages.cjs
+          run timeout 240s env NODE_OPTIONS="--require $GITHUB_WORKSPACE/launch/historical-observe.cjs" node v5/test-pages.cjs
           run timeout 270s node ops38/test-browser.cjs
           run timeout 180s node cloud/test530-browser.cjs
           run timeout 180s node cloud/test530-auto-browser.cjs
@@ -150,6 +150,15 @@ jobs:
           # Chromium sees an up Ethernet link, but no interface connects to the host.
           # No default route and no external egress; retain all mocked network tests.
           sudo unshare --net -- bash -c 'set -eu; ip link set lo up; ip link add capfixture0 type veth peer name capfixture1; ip addr add 192.0.2.1/30 dev capfixture0; ip addr add 192.0.2.2/30 dev capfixture1; ip link set capfixture0 up; ip link set capfixture1 up; test -z "$(ip route show default)"; ip -br addr; exec runuser -u "$1" -- env HOME="$2" PATH="$3" bash "$4" "$5"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP/cap-historical-tests.sh" "$RUNNER_TEMP/cap-historical"
+
+      - name: Retain historical startup diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: historical-startup-evidence
+          path: ${{ runner.temp }}/cap-historical/qa-historical/
+          if-no-files-found: warn
+          retention-days: 3
 
   current-hold:
     if: github.ref_name == 'v5.6-public-release' || github.ref_name == 'ux-audit-20261217'

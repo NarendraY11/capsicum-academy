@@ -87,8 +87,10 @@ async function start(){
  accountIcon.onclick=()=>{if(!box.open&&!busy&&!initializing){box.showModal();accountIcon.setAttribute('aria-expanded','true')}};
  const toolbar=document.querySelector('.cap550-tools');if(!toolbar)throw Error('Account header unavailable');toolbar.insertBefore(accountIcon,toolbar.lastElementChild);
  const head=document.createElement('div');head.className='account-head';const title=document.createElement('h2');title.id='academyAccountTitle';title.textContent='Your account';head.append(title);
- const close=document.createElement('button');close.type='button';close.className='account-close';close.setAttribute('aria-label','Close account');close.textContent='×';close.onclick=()=>{if(!busy)box.close()};head.append(close);box.append(head);
- box.addEventListener('cancel',e=>{if(busy||initializing)e.preventDefault()});box.addEventListener('close',()=>{accountIcon.setAttribute('aria-expanded','false');if(!accountIcon.disabled)accountIcon.focus()});
+ const close=document.createElement('button');close.type='button';close.className='account-close';close.setAttribute('aria-label','Close account');close.textContent='×';close.onclick=()=>dismissAccount();head.append(close);box.append(head);
+ function restoreAccountFocus(){accountIcon.setAttribute('aria-expanded','false');if(!accountIcon.disabled)accountIcon.focus({preventScroll:true})}
+ function dismissAccount(){if(busy||initializing)return;box.close();restoreAccountFocus()}
+ box.addEventListener('cancel',e=>{e.preventDefault();dismissAccount()});box.addEventListener('close',()=>{if(!box.open)restoreAccountFocus()});
  notice=document.createElement('p');notice.id='onlineStatus';notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');notice.setAttribute('aria-atomic','true');box.append(notice);fields=document.createElement('form');box.append(fields);
  const email=input(fields,'Email','email','email'),password=input(fields,'Password','password','current-password');email.maxLength=254;email.inputMode='email';email.autocapitalize='none';email.spellcheck=false;password.maxLength=1024;
  const hint=document.createElement('p');hint.className='muted';hint.id='accountPasswordHint';password.setAttribute('aria-describedby',hint.id);hint.textContent='New here? Create an account with at least 12 password characters, then confirm your email.';fields.append(hint);
