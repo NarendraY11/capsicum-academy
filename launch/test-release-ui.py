@@ -26,10 +26,11 @@ try:
    page.screenshot(path=str(root/('candidate-'+str(width)+'-10s.png')))
    assert icon.is_visible() and not errors, errors
    assert page.locator('#saveStatus').inner_text()=='Guest access'
-   icon.click();assert page.get_by_role('button',name='Sign in',exact=True).is_visible()
-   assert page.get_by_role('button',name='Create account',exact=True).is_visible()
+   icon.click();assert page.get_by_role('button',name='Sign in',exact=True,include_hidden=True).is_hidden()
+   assert page.get_by_role('button',name='Create account',exact=True,include_hidden=True).is_hidden()
+   assert page.locator('#uxc1ContinueGuest').is_visible()
    assert page.get_by_role('button',name='Continue with Google',exact=True).count()==0
    page.screenshot(path=str(root/('candidate-'+str(width)+'-account.png')))
-   print('PASS combined candidate, '+str(width)+'px, same-page 10s stability, email-only account and quality HOLD',flush=True);c.close()
+   print('PASS combined candidate, '+str(width)+'px, same-page 10s stability, read-only gated guest account and quality HOLD',flush=True);c.close()
   b.close()
 finally:srv.shutdown();srv.server_close();t.join()

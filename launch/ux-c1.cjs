@@ -62,4 +62,29 @@ const integration=[
   ]
 ];
 const css="\n/* UX-C1: generated online interface only; no hidden scientific notices or data controls. */\n#view .ux56-intro{margin-bottom:12px}\n#view .ux56-intro .ux56-heading span[lang=hi]{font-size:.86em;font-weight:600}\n#view .uxc1-search-label{display:grid;gap:5px;color:var(--ux56-text);font-size:.9rem;font-weight:650;min-width:0}\n#view .uxc1-search-label input{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--ux56-line);border-radius:10px;background:var(--ux56-surface);color:var(--ux56-text)}\n#view .uxc1-catalogue-results{margin:6px 0 12px}\n#view .uxc1-catalogue-results>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:8px 10px;border:1px solid var(--ux56-line);border-radius:10px;color:var(--ux56-text);background:var(--ux56-surface);font-size:.88rem;font-weight:650}\n#view .uxc1-catalogue-results[open]>summary{margin-bottom:8px}\n#view .ux56-learning{margin-bottom:10px}\n#view .uxc1-search-label input:focus-visible,#view .uxc1-catalogue-results>summary:focus-visible{outline:3px solid var(--ux56-accent);outline-offset:2px}\n#view .ux58-page-tools:not([open]){background:transparent}\n#view .uxc1-related-tasks .ux56-journey{margin-top:4px}\n@media(max-width:600px){#view .ux56-intro .ux56-heading{line-height:1.25}#view .ux56-desc{line-height:1.55}#view .uxc1-search-label input{font-size:16px}}\n";
-module.exports=function(out){function edit(file,pairs){const p=path.join(out,file);let s=fs.readFileSync(p,'utf8');for(const [a,b] of pairs){assert.equal(s.split(a).length,2,'UX-C1 anchor changed: '+a.slice(0,100));s=s.replace(a,b)}fs.writeFileSync(p,s)}edit('v5/ux/ui.js',ui);edit('v5/ux/integration.js',integration);fs.appendFileSync(path.join(out,'v5/ux/ui.css'),css)};
+// Scope and guest scenario labels, verified against the production source.
+ui.push(...[
+  [
+    "wrap.append(searchLabel);search.addEventListener('input'",
+    "wrap.append(searchLabel);const coreCount=root.CAP517_DATA?.chapters?.length;const scope=bilingual('p','ux56-desc',Number.isInteger(coreCount)?`${coreCount} core textbook chapters; 598 indexed topics include additional material. / ${coreCount} मुख्य पाठ्यपुस्तक अध्याय; 598 विषयों में अतिरिक्त सामग्री भी शामिल है।`:'The topic index includes core textbook and supplementary material. / विषय सूची में मुख्य पाठ्यपुस्तक और पूरक सामग्री शामिल है।');scope.id='uxc1CurriculumScope';wrap.append(scope);search.addEventListener('input'"
+  ]
+]);
+const shell=[
+  [
+    "<h1>Today at your farm</h1><div class=\"cap540-overview\">",
+    "<h1>Farm planning scenario / खेत योजना</h1><p class=\"muted\" id=\"uxc1ScenarioNotice\">Planning assumptions, not measured farm records. Guest values are examples or unsaved session inputs. / योजना के अनुमान, वास्तविक खेत रिकॉर्ड नहीं।</p><div class=\"cap540-overview\">"
+  ],
+  [
+    "<h2>Shared planning profile</h2><p>Apply production area and accepted yield to DPR explicitly; other cost assumptions remain unchanged.</p>",
+    "<h2>Shared planning profile</h2><p>Apply production area and accepted yield to DPR explicitly; other cost assumptions remain unchanged. Guest values are examples or unsaved inputs, not saved farm records. / अतिथि के मान उदाहरण या बिना सहेजे इनपुट हैं।</p>"
+  ],
+  [
+    "[\"cloud\",\"Data & backup\",\"Protect and recover your records\"]",
+    "[\"cloud\",\"Account & data\",\"Guest access, online saving and privacy\"]"
+  ],
+  [
+    "<button type=\"button\" class=\"secondary\" onclick=\"go(\\'cloud\\')\">Open data & backup</button>",
+    "<p><a href=\"./online/privacy.html\">Privacy and account data / गोपनीयता और खाता डेटा</a></p>"
+  ]
+];
+module.exports=function(out){function edit(file,pairs){const p=path.join(out,file);let s=fs.readFileSync(p,'utf8');for(const [a,b] of pairs){assert.equal(s.split(a).length,2,'UX-C1 anchor changed: '+a.slice(0,100));s=s.replace(a,b)}fs.writeFileSync(p,s)}edit('v5/ux/ui.js',ui);edit('v5/ux/integration.js',integration);edit('v5/shell.js',shell);fs.appendFileSync(path.join(out,'v5/ux/ui.css'),css)};
