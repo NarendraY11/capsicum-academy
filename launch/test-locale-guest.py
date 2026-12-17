@@ -107,6 +107,95 @@ try:
         ready(page)
         account_page=page.locator('#publicDataAccount')
         assert_tab_loop(page,account_page)
+        area=next(r for r in DESTINATIONS if r['id']=='R16')
+        page.goto(route_query(area,'en'),wait_until='domcontentloaded')
+        ready(page)
+        locale(page,'en')
+        assert page.get_by_role('heading',name='06 / Area converter',exact=True).is_visible()
+        acres=page.get_by_role('spinbutton',name='Acres',exact=True)
+        assert acres.get_attribute('id')=='acre'
+        acres.fill('1')
+        result=page.locator('#areas')
+        prior=result.inner_text()
+        assert '4,046.86 m²' in prior and 'hectares' in prior
+        assert result.get_attribute('lang')=='en'
+        page.locator('#capLocaleSwitch').click()
+        locale(page,'hi')
+        assert page.get_by_role('heading',name='06 / क्षेत्रफल रूपांतरण',exact=True).is_visible()
+        hindi=page.get_by_role('spinbutton',name='एकड़',exact=True)
+        assert hindi.get_attribute('id')=='acre' and hindi.input_value()=='1'
+        assert hindi.locator('..').inner_text().strip()=='एकड़'
+        assert result.inner_text()==prior
+        assert page.get_by_text('बीघा का माप जगह के अनुसार बदलता है।',exact=False).is_visible()
+        calculator_titles=(
+            ('01 / Air VPD','01 / वायु का वाष्प दाब घाटा (VPD)'),
+            ('02 / Plant population','02 / पौधों की अनुमानित संख्या'),
+            ('03 / Irrigation volume','03 / सिंचाई जल की मात्रा'),
+            ('04 / Drip uniformity','04 / ड्रिप सिंचाई की एकरूपता'),
+            ('05 / Crop economics','05 / फसल का अनुमानित हिसाब'),
+        )
+        calculator_fields=(
+            ('temp','Air temperature °C','हवा का तापमान °C'),
+            ('rh','Relative humidity %','सापेक्ष आर्द्रता %'),
+            ('area','Covered area m²','ढका क्षेत्रफल m²'),
+            ('use','Effective planted area %','रोपाई में इस्तेमाल होने वाला क्षेत्र %'),
+            ('row','Row spacing cm','पंक्तियों की दूरी cm'),
+            ('space','Plant spacing cm','पौधों की दूरी cm'),
+            ('plants','Plants','पौधों की संख्या'),
+            ('emit','Emitters per plant','प्रति पौधा ड्रिपर'),
+            ('flow','Actual flow L/hour','वास्तविक प्रवाह L/hour'),
+            ('mins','Minutes per pulse','एक बार की सिंचाई (मिनट)'),
+            ('pulses','Pulses per day','प्रतिदिन सिंचाई चक्र'),
+            ('bizarea','Covered area m²','ढका क्षेत्रफल m²'),
+            ('yield','Gross yield kg/m²','कुल उपज kg/m²'),
+            ('loss','Rejected / unsold %','अस्वीकृत या नहीं बिकी उपज %'),
+            ('price','Net realized ₹/kg','शुद्ध प्राप्त भाव ₹/kg'),
+            ('cost','Total allocated crop cost ₹','फसल के हिस्से की कुल लागत ₹'),
+            ('duInput','Volumes in mL, comma separated','पानी की मात्रा mL में, अल्पविराम से अलग करें'),
+        )
+        def check_calculator_labels(mode):
+            for names in calculator_titles:
+                assert page.get_by_role('heading',name=names[mode],exact=True).is_visible()
+            for field_id,en,hi in calculator_fields:
+                name=(en,hi)[mode]
+                control=page.locator('#'+field_id)
+                assert control.and_(page.get_by_label(name,exact=True)).is_visible()
+                assert control.locator('..').inner_text().strip()==name
+            for field_id in ('vpd','pop','water','du','biz','areas'):
+                assert page.locator('#'+field_id).get_attribute('lang')=='en'
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+        check_calculator_labels(1)
+        page.locator('#capLocaleSwitch').click()
+        locale(page,'en')
+        check_calculator_labels(0)
+        assert acres.input_value()=='1' and result.inner_text()==prior
+
+        farm=next(r for r in DESTINATIONS if r['id']=='R11')
+        page.goto(route_query(farm,'en'),wait_until='domcontentloaded')
+        ready(page)
+        locale(page,'en')
+        farm_fields=(
+            ('v5area','Covered area m²','ढका क्षेत्रफल m²'),
+            ('v5target','Target tonnes','उपज लक्ष्य (टन)'),
+            ('v5recovery','Accepted recovery %','स्वीकृत उपज %'),
+            ('v5marketable','Target is accepted rather than gross','लक्ष्य स्वीकृत उपज का है, कुल कटाई का नहीं'),
+        )
+        def check_farm_labels(mode):
+            for field_id,en,hi in farm_fields:
+                name=(en,hi)[mode]
+                control=page.locator('#'+field_id)
+                assert control.and_(page.get_by_label(name,exact=True)).is_visible()
+                assert control.locator('..').inner_text().strip()==name
+        check_farm_labels(0)
+        page.locator('#v5area').fill('4000')
+        before=page.locator('#v5marketable').is_checked()
+        page.locator('#capLocaleSwitch').click()
+        locale(page,'hi')
+        check_farm_labels(1)
+        assert page.locator('#v5area').input_value()=='4000'
+        assert page.locator('#v5marketable').is_checked()==before
+        assert not page.evaluate('CAP_SYNTH_STORAGE.ready')
+        print('PASS 6 calculator cards, native EN/HI input names, unchanged numeric result and Farm planning fields',flush=True)
         settings=next(r for r in DESTINATIONS if r['id']=='R26')
         page.goto(route_query(settings,'hi'),wait_until='domcontentloaded')
         ready(page)

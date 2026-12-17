@@ -99,6 +99,18 @@ module.exports=function guestLocale(out){
   };
   return one(s,'box.addEventListener(\'cancel\',','box.addEventListener(\'keydown\','+wrapTab.toString()+');box.addEventListener(\'cancel\',');
  });
+ // Treat the shared-planning fields as labels, not translated numeric state.
+ edit(out,'v5/shell.js',s=>{
+  const pairs=(en,hi)=>"'+L.pair("+JSON.stringify(en)+','+JSON.stringify(hi)+")+'";
+  s=one(s,'<h2>Shared planning profile</h2>','<h2>'+pairs('Shared planning profile','साझा योजना प्रोफ़ाइल')+'</h2>');
+  for(const [id,en,hi] of [
+    ['v5area','Covered area m²','ढका क्षेत्रफल m²'],
+    ['v5target','Target tonnes','उपज लक्ष्य (टन)'],
+    ['v5recovery','Accepted recovery %','स्वीकृत उपज %']
+  ])s=one(s,'<label>'+en+'<input id="'+id+'"','<label>'+pairs(en,hi)+'<input id="'+id+'"');
+  return one(s,'> Target is accepted rather than gross</label>',
+    '> '+pairs('Target is accepted rather than gross','लक्ष्य स्वीकृत उपज का है, कुल कटाई का नहीं')+'</label>');
+ });
  // Known boot messages, no runtime lookup or sibling text heuristics.
  edit(out,'index.html',s=>{
   const c='<style>#capLaunchBoot [lang]{display:none!important}html[lang="en"] #capLaunchBoot [lang="en"],html[lang="hi"] #capLaunchBoot [lang="hi"]{display:inline!important}html[lang="en"] #capLaunchBoot noscript [lang],html[lang="hi"] #capLaunchBoot noscript [lang]{display:block!important}</style>';
@@ -109,6 +121,50 @@ module.exports=function guestLocale(out){
     ['Part of this page didn’t load. Check your connection and try again.','पूरा पृष्ठ नहीं खुला। इंटरनेट कनेक्शन जाँचकर फिर से कोशिश करें।'],
     ['Enable JavaScript in your browser to open the Academy.','अकादमी खोलने के लिए अपने ब्राउज़र में JavaScript चालू करें।']
   ])s=one(s,en+'<span lang="hi">'+hi+'</span>','<span lang="en">'+en+'</span><span lang="hi">'+hi+'</span>');
-  return one(s,'Retry loading / <span lang="hi">फिर से खोलें</span>','<span lang="en">Retry loading</span><span lang="hi">फिर से खोलें</span>');
+  s=one(s,'Retry loading / <span lang="hi">फिर से खोलें</span>','<span lang="en">Retry loading</span><span lang="hi">फिर से खोलें</span>');
+  // Known calculator presentation only. Keep field IDs, input constraints,
+  // original guidance in English, math, value formatting and units unchanged.
+  const pair=(en,hi)=>'window.CAP_LOCALE.pair('+JSON.stringify(en)+','+JSON.stringify(hi)+')';
+  const template=(en,hi)=>'${'+pair(en,hi)+'}';
+  for(const [en,hi] of [
+    ['01 / Air VPD','01 / वायु का वाष्प दाब घाटा (VPD)'],
+    ['02 / Plant population','02 / पौधों की अनुमानित संख्या'],
+    ['03 / Irrigation volume','03 / सिंचाई जल की मात्रा'],
+    ['04 / Drip uniformity','04 / ड्रिप सिंचाई की एकरूपता'],
+    ['05 / Crop economics','05 / फसल का अनुमानित हिसाब'],
+    ['06 / Area converter','06 / क्षेत्रफल रूपांतरण']
+  ])s=one(s,'<h3>'+en+'</h3>','<h3>'+template(en,hi)+'</h3>');
+  for(const [id,en,hi] of [
+    ['temp','Air temperature °C','हवा का तापमान °C'],
+    ['rh','Relative humidity %','सापेक्ष आर्द्रता %'],
+    ['area','Covered area m²','ढका क्षेत्रफल m²'],
+    ['use','Effective planted area %','रोपाई में इस्तेमाल होने वाला क्षेत्र %'],
+    ['row','Row spacing cm','पंक्तियों की दूरी cm'],
+    ['space','Plant spacing cm','पौधों की दूरी cm'],
+    ['plants','Plants','पौधों की संख्या'],
+    ['emit','Emitters per plant','प्रति पौधा ड्रिपर'],
+    ['flow','Actual flow L/hour','वास्तविक प्रवाह L/hour'],
+    ['mins','Minutes per pulse','एक बार की सिंचाई (मिनट)'],
+    ['pulses','Pulses per day','प्रतिदिन सिंचाई चक्र'],
+    ['bizarea','Covered area m²','ढका क्षेत्रफल m²'],
+    ['yield','Gross yield kg/m²','कुल उपज kg/m²'],
+    ['loss','Rejected / unsold %','अस्वीकृत या नहीं बिकी उपज %'],
+    ['price','Net realized ₹/kg','शुद्ध प्राप्त भाव ₹/kg'],
+    ['cost','Total allocated crop cost ₹','फसल के हिस्से की कुल लागत ₹'],
+    ['acre','Acres','एकड़']
+  ])s=one(s,"field('"+id+"','"+en+"',","field('"+id+"',"+pair(en,hi)+",");
+  s=one(s,'<label>Volumes in mL, comma separated<input id="duInput"',
+    '<label>'+template('Volumes in mL, comma separated','पानी की मात्रा mL में, अल्पविराम से अलग करें')+'<input id="duInput"');
+  for(const [en,hi] of [
+    ['Approximate air vapour pressure deficit; not leaf VPD.','यह हवा के वाष्प दाब घाटे का अनुमान है, पत्ती का VPD नहीं।'],
+    ['Uses effective planted area, not entire plot.','गणना रोपाई में इस्तेमाल होने वाले क्षेत्र पर है, पूरे भूखंड पर नहीं।'],
+    ['Illustrative emitter output; check actual flow and crop need.','ड्रिपर का यह अनुमान केवल उदाहरण है। वास्तविक प्रवाह और फसल की ज़रूरत जाँचें।'],
+    ['Use 4, 8, 12 or more multiples of four equal-duration emitter collections. This is a sample estimate, not a commissioning certificate. Sample head, middle and tail positions across laterals and zones; a small classroom sample is not representative of the whole house.','एक ही अवधि में 4, 8, 12 या आगे चार के गुणज में ड्रिपरों से पानी इकट्ठा करें। यह नमूने का अनुमान है, प्रणाली चालू करने का प्रमाणपत्र नहीं। अलग-अलग लाइनों और सिंचाई क्षेत्रों में शुरू, बीच और अंत में नमूने लें। कक्षा का छोटा नमूना पूरे पॉलीहाउस का प्रतिनिधित्व नहीं करता।'],
+    ['One crop period, illustrative values only. Costs include allocated capex, finance and overhead.','एक फसल अवधि के लिए केवल उदाहरण। लागत में फसल के हिस्से का पूँजी खर्च, वित्त लागत और सामान्य खर्च शामिल हैं।'],
+    ['Local bigha varies; verify official land measurements separately.','बीघा का माप जगह के अनुसार बदलता है। स्थानीय आधिकारिक माप अलग से जाँचें।']
+  ])s=one(s,'<p class="muted">'+en+'</p>','<p class="muted">'+template(en,hi)+'</p>');
+  for(const id of ['vpd','pop','water','du','biz','areas'])
+    s=one(s,'<div class="result" id="'+id+'"></div>','<div class="result" id="'+id+'" lang="en"></div>');
+  return s;
  });
 };
