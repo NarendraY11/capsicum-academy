@@ -13,18 +13,24 @@ with sync_playwright() as p:
   assert response and response.ok and page.url.startswith(url),page.url
   icon=page.locator('#academyAccountButton');icon.wait_for(timeout=30000)
   page.wait_for_function("!document.querySelector('#academyAccountButton').disabled",timeout=30000)
+  assert page.locator('#saveStatus').inner_text()=='Guest access'
+  layout0=page.locator('h1').first.bounding_box() if page.locator('h1').count() else page.locator('#crumb').bounding_box()
   first=root/f'live-{w}-initial.png';second=root/f'live-{w}-10s.png'
   page.screenshot(path=str(first));start=time.monotonic();page.wait_for_timeout(10000);page.screenshot(path=str(second));elapsed=time.monotonic()-start
   assert elapsed>=10
   stable=hashlib.sha256(first.read_bytes()).hexdigest()==hashlib.sha256(second.read_bytes()).hexdigest()
   assert icon.is_visible()
+  assert page.locator('#saveStatus').inner_text()=='Guest access'
+  layout1=page.locator('h1').first.bounding_box() if page.locator('h1').count() else page.locator('#crumb').bounding_box()
+  assert layout0==layout1,(layout0,layout1)
   rect=icon.bounding_box();assert rect and rect['x']>=0 and rect['x']+rect['width']<=w+1 and rect['y']<120,rect
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
   assert page.evaluate('typeof CAP5515==="object"&&CAP5515.release==="HOLD"')
   icon.click()
+  assert page.locator('#onlineStatus').inner_text()=='Account access is not activated yet. The learning library is available.'
   assert page.get_by_role('button',name='Sign in',exact=True).is_visible() and page.get_by_role('button',name='Create account',exact=True).is_visible()
   page.screenshot(path=str(root/f'live-{w}-account.png'))
-  print(json.dumps(dict(viewport=w,elapsed=elapsed,unchanged_pixels=stable,account_icon=rect,quality_hold=True,errors=errors,failed_resources=bad)),flush=True)
+  print(json.dumps(dict(viewport=w,elapsed=elapsed,unchanged_pixels=stable,layout_unchanged=layout0==layout1,account_icon=rect,quality_hold=True,errors=errors,failed_resources=bad)),flush=True)
   assert not errors and not bad,(errors,bad)
   c.close()
  b.close()
