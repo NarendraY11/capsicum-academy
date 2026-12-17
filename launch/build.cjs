@@ -39,10 +39,11 @@ edit('v5/shell.js',s=>{s=one(s,'async function rows(){return CAP_R2.rows()}','as
 edit('v5/shell.js',s=>{
  const a=s.indexOf('function backup(){'),b=s.indexOf('\n',a);
  assert.ok(a>=0&&b>a);
- s=s.slice(0,a)+`function backup(){const root=el("view"),card=document.createElement("section");card.className="card cap530-card";card.innerHTML='<h2>Account &amp; data / खाता और डेटा</h2><p>Browse lessons without an account. Sign in to save learning and farm records online when account access is available.</p><p>Unsaved changes may be lost if you close or reload this page. Old browser data is not imported. Offline saving, legacy restore and automatic device synchronization are unavailable.</p><button type="button" id="publicDataAccount">Open account controls</button><p><a href="./online/privacy.html">Privacy and account data</a></p>';root.replaceChildren(card);card.querySelector("#publicDataAccount").onclick=()=>document.getElementById("academyAccountButton")?.click()}`+s.slice(b);
+ s=s.slice(0,a)+`function backup(){const root=el("view"),card=document.createElement("section");card.className="card cap530-card";card.innerHTML='<h2>Account &amp; data / खाता और डेटा</h2><p>Browse lessons without an account. Sign in to save learning and farm records online when account access is available.</p><p>Unsaved changes may be lost if you close or reload this page. Old browser data is not imported. Offline saving, legacy restore and automatic device synchronization are unavailable.</p><button type="button" id="publicDataAccount">Open account controls</button><p><a href="./online/privacy.html">Privacy and account data</a></p>';root.replaceChildren(card);el("crumb").textContent="Account & data";card.querySelector("#publicDataAccount").onclick=()=>document.getElementById("academyAccountButton")?.click()}`+s.slice(b);
  for(const [a,b] of [
  ['Changes apply to this session only (R2 HOLD).','Changes apply to this session only.'],
  ['Recovery-only tools; cloud sync remains disabled','Online account, export and privacy'],
+ ['window.CAP530_CONFIG?.automatic?"Account & sync":"Data & Backup"','"Account & data"'],
  ['Cloud sync is deferred. Phase A write and restore HOLD remains active. Appearance changes apply to this session only. Do not clear existing data.','Online saving requires an active account. Offline saving and old backup restoration are unavailable. Appearance changes apply to this session only. Do not clear existing data.'],
  ['UI development candidate · Local-first farm learning and operations. Cloud activation remains deferred.','Online learning and farm planning. Guest browsing is available; online saving requires an active account.'],
  ['Appearance applied for this session only — R2 HOLD.','Appearance applied for this session only.'],
@@ -53,6 +54,7 @@ edit('v5/shell.js',s=>{
  ])s=one(s,a,b);
  return s;
 });
+edit('v5/ux/ui.js',s=>one(s,"ctx.page==='farm5'?'Farm workbench':group?group[1]:'Page shortcuts'","ctx.page==='farm5'?'Farm workbench':ctx.page==='cloud'?'Your account and records':group?group[1]:'Page shortcuts'"));
 edit('v5/ux/workbenches.js',s=>one(s,'Open data and recovery tools','Open account and data controls'));
 edit('integration35/reader.js',s=>one(s,'async function operation(type,arg){if(type==="getAll")return CAP_R2.rows();CAP_R2.block("legacy structured "+type,arg)}','async function operation(type,arg){if(window.CAP_SYNTH_STORAGE?.ready&&["getAll","put","delete"].includes(type))return CAP_SYNTH_STORAGE.structured(type,arg);if(type==="getAll")return [];CAP_R2.block("Online sign-in required or operation disabled",arg)}'));
 // Fresh online guard deliberately cannot read legacy browser databases.

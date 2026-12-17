@@ -142,6 +142,9 @@ try:
       with p.expect_download() as dl:
           p.evaluate('cap5Export()')
       exported=json.loads(pathlib.Path(dl.value.path()).read_text())
+      with p.expect_download() as dl2:
+          p.get_by_role('button',name='Export saved records',exact=True).click()
+      check('visible export action returns authoritative records',json.loads(pathlib.Path(dl2.value.path()).read_text())==heads[A]['payload'])
       check('private account export contains committed own records',exported==heads[A]['payload'])
       privacy=p.get_by_role('link',name='Privacy and account data',exact=True)
       check('privacy notice accessible from account UI',privacy.count()==1 and p.request.get(origin+'/online/privacy.html').ok)
