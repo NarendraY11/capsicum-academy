@@ -17,8 +17,8 @@
     "edges": 1260,
     "guided_unique": 133,
     "prior_reviewed": 46,
-    "new_reviewed": 126,
-    "remaining": 1088
+    "new_reviewed": 234,
+    "remaining": 980
   },
   "sources": {
     "F": [
@@ -194,6 +194,126 @@
       "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
       "Recommendations 2 and 4: worked examples and linking concrete/abstract representations",
       "General learning evidence, not proof that a particular Academy ordering is mandatory."
+    ],
+    "R5CEC": [
+      "Swedish University of Agricultural Sciences, Cation exchange capacity and base saturation",
+      "https://www.slu.se/en/about-slu/organisation/departments/soil-environment/environmental-monitoring/markinfo-eng/soil-chemistry/cation-exchange-capacity-and-base-saturation/",
+      "Definitions of exchange capacity and saturation; lab determination context",
+      "Method-specific, not an ideal cation proportion."
+    ],
+    "R5WQ": [
+      "UMass Extension, greenhouse BMP water quality",
+      "https://www.umass.edu/agriculture-food-environment/book/export/html/9854",
+      "Water Quality for Crop Production; alkalinity, pH, salts, hardness and lab testing",
+      "US guidance; distinctions only, no site targets or chemical treatment."
+    ],
+    "R5FAO": [
+      "FAO, Ayers & Westcot, Water quality for agriculture",
+      "https://www.fao.org/4/t0234e/T0234E01.htm",
+      "Section 1 water quality evaluation, salinity and infiltration; EC and SAR considered together",
+      "Irrigation-water context, not a Narwal water suitability decision."
+    ],
+    "R5STOCK": [
+      "Utah State University Extension, Fertigation Facts",
+      "https://extension.usu.edu/crops/research/fertigation-facts",
+      "Water Chemistry and Fertigation Compatibility: bicarbonate, Ca/Mg, phosphate and sulfate precipitation",
+      "Mechanism, not formula or treatment."
+    ],
+    "R5SOIL": [
+      "University of Minnesota Extension, Soil health and nutrient management in high tunnels",
+      "https://extension.umn.edu/agriculture/specialty-crops/soil-health-and-nutrient-management-in-high-tunnels",
+      "Soil testing, salts, nutrient management and soil organic matter in protected cultivation",
+      "High tunnel context; no fertilizer or threshold transfer."
+    ],
+    "R5TISS": [
+      "Ontario Crop IPM, Plant Tissue Analysis",
+      "https://cropipm.omafra.gov.on.ca/en-ca/soil-diagnostics/plant-tissue-analysis",
+      "Sampling plant tissue and interpretation alongside observations",
+      "Not diagnosis, sufficiency limits or treatment."
+    ],
+    "R5FLOW": [
+      "Cornell Certified Crop Advisor resources",
+      "https://nrcca.cals.cornell.edu/nutrient/CA2/CA2_SoftChalk/CA25.html",
+      "PO 9 mass flow, diffusion and root interception",
+      "Mechanistic concepts only."
+    ],
+    "R5HYPO": [
+      "Gong et al. (2022), waterlogging resistance in hot pepper",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9434832/",
+      "Indexed abstract: genotypic response to waterlogging and root physiology",
+      "Hot pepper experiment, not sweet-pepper tolerance thresholds; full text not inspected."
+    ],
+    "R5RHIZ": [
+      "USDA NRCS, Soil Tech Note 22A: Rhizosphere",
+      "https://www.nrcs.usda.gov/state-offices/illinois/soil-tech-note-22a-rhizophere",
+      "Living roots, exudates, microbial activity and nutrient cycling",
+      "No evidence of a specific product effect."
+    ],
+    "R5CAT": [
+      "University of California Cooperative Extension, Potassium",
+      "https://ucanr.edu/sites/default/files/2020-10/338554.pdf#page=3",
+      "Cation antagonism and lack of evidence for one universal ideal ratio",
+      "Extension teaching; not a ratio or input formula."
+    ],
+    "R5CAL": [
+      "OpenStax Biology 2e, §8.3",
+      "https://openstax.org/books/biology-2e/pages/8-3-using-light-energy-to-make-organic-molecules",
+      "Carbon fixation, reduction, RuBP regeneration",
+      "General biochemical basis, no yield prescription."
+    ],
+    "R5LIGHT": [
+      "OpenStax Biology §8.2",
+      "https://openstax.org/books/biology/pages/8-2-the-light-dependent-reactions-of-photosynthesis",
+      "Photochemistry, water oxidation, electron transfer and ATP/NADPH",
+      "Mechanism; no lighting specification."
+    ],
+    "R5DLI": [
+      "Virginia Cooperative Extension, Calculating and Using DLI",
+      "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "PPFD and daily photon integration; measurement context",
+      "No imported crop DLI target."
+    ],
+    "R5PHOTO": [
+      "Busch (2020), Photorespiration in context",
+      "https://pubmed.ncbi.nlm.nih.gov/31910295/",
+      "Review abstract: Rubisco, CO₂ diffusion and photorespiration metabolism",
+      "Mechanistic evidence; no universal heat stress threshold."
+    ],
+    "R5LED22": [
+      "Lanoue et al. (2022), Power of far-red light at night",
+      "https://pubmed.ncbi.nlm.nih.gov/35557729/",
+      "Abstract: treatment-specific dynamic lighting and yield",
+      "Research-specific spectra and cultivar; no equipment or lighting schedule."
+    ],
+    "R5LED24": [
+      "Lanoue et al. (2024), Photosynthetic adaptation strategies in peppers under continuous lighting",
+      "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2024.1372886/full",
+      "Treatments, photosynthesis parameters and Fig. 7 cumulative harvest comparison",
+      "Controlled system; not an NVPH implementation prescription."
+    ],
+    "R5CO2": [
+      "ISHS, Greenhouse sweet pepper productive response to CO₂ enrichment and crop pruning",
+      "https://ishs.org/ishs-article/927_41/",
+      "Abstract: CO₂ supply strategy linked to ventilation and stem number",
+      "Abstract-level context; no CO₂ dosing, equipment or release guidance."
+    ],
+    "R5LUE": [
+      "Horticulture Journal, Examination of yield components in greenhouse sweet pepper",
+      "https://www.jstage.jst.go.jp/article/hortj/90/3/90_UTD-263/_html/-char/en",
+      "Abstract: aboveground dry matter, intercepted PAR, LUE and fruit yield",
+      "Japanese experimental context; no Narwal coefficients."
+    ],
+    "R5IND": [
+      "ICAR, Standardization of production technology for hybrid coloured capsicum (2016)",
+      "https://epubs.icar.org.in/index.php/IJAgS/article/view/59814",
+      "Abstract: comparison of protected structures, crop duration and experimental yield",
+      "Abstract-level evidence; exact denominator and transfer require full methods and local measurement."
+    ],
+    "R5BUD": [
+      "Iowa State Extension, Partial budgeting",
+      "https://www.extension.iastate.edu/AGDM/wholefarm/html/c1-50.html",
+      "Incremental revenues, costs, and financial changes",
+      "Method only; no ROI or procurement recommendation."
     ]
   },
   "bilingual_observations": [
@@ -6667,650 +6787,3086 @@
     {
       "from": "1-1",
       "to": "CAP553:01",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5CEC",
+          "R5SOIL"
+        ],
+        "rationale": "Soil extraction and units precede interpreting charge per dry soil mass, unlike concentration in solution."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-1",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:01",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both concepts distinguish CEC per dry mass from nutrient concentration and compare monovalent/divalent charge."
     },
     {
       "from": "1-2",
       "to": "CAP553:01",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5CEC",
+          "R5SOIL"
+        ],
+        "rationale": "Water Ca/Mg and alkalinity provide contrasting solution measurements but are not necessary to define a soil exchange site."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:01",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both concepts distinguish CEC per dry mass from nutrient concentration and compare monovalent/divalent charge."
     },
     {
       "from": "4-3",
       "to": "CAP553:01",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5CEC",
+          "R5SOIL"
+        ],
+        "rationale": "Feed pH/EC contextualize exchange behaviour; stock dilution does not teach charge balance."
+      },
+      "chapter_locators": [
+        {
+          "id": "4-3",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:01",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both concepts distinguish CEC per dry mass from nutrient concentration and compare monovalent/divalent charge."
     },
     {
       "from": "1-1",
       "to": "CAP553:02",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5WQ",
+          "R5STOCK"
+        ],
+        "rationale": "Soil pH and extraction establish why repeated irrigation alters the root medium, but do not establish alkalinity."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-1",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:02",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both differentiate pH, alkalinity and hardness; equivalent bases are explicit."
     },
     {
       "from": "1-2",
       "to": "CAP553:02",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5WQ",
+          "R5STOCK"
+        ],
+        "rationale": "Water chapter explicitly separates pH, neutralizing capacity and Ca/Mg hardness; the target quantifies equivalent units."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:02",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both differentiate pH, alkalinity and hardness; equivalent bases are explicit."
     },
     {
       "from": "4-3",
       "to": "CAP553:02",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5WQ",
+          "R5STOCK"
+        ],
+        "rationale": "Fertigation distinguishes pH and buffering and introduces stocks; this supports interpreting source water before discussing precipitation."
+      },
+      "chapter_locators": [
+        {
+          "id": "4-3",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:02",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both differentiate pH, alkalinity and hardness; equivalent bases are explicit."
     },
     {
       "from": "1-1",
       "to": "CAP553:03",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5FAO",
+          "R5SOIL"
+        ],
+        "rationale": "Soil EC and method-dependence distinguish soluble salts from exchangeable sodium and structural degradation."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-1",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:03",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish salt-driven water stress from sodium-related structure and retain meq/L basis."
     },
     {
       "from": "1-2",
       "to": "CAP553:03",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5FAO",
+          "R5SOIL"
+        ],
+        "rationale": "Sodium/chloride accumulation and dissolved salts in source water supply the input-side basis for ECw and SAR."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:03",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish salt-driven water stress from sodium-related structure and retain meq/L basis."
     },
     {
       "from": "4-3",
       "to": "CAP553:03",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5FAO",
+          "R5SOIL"
+        ],
+        "rationale": "Source/feed/root-zone salt buildup explains why osmotic stress is not simply an irrigation-water metric."
+      },
+      "chapter_locators": [
+        {
+          "id": "4-3",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:03",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish salt-driven water stress from sodium-related structure and retain meq/L basis."
     },
     {
       "from": "1-1",
       "to": "CAP553:04",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5CAT",
+          "R5TISS",
+          "R5FLOW"
+        ],
+        "rationale": "Soil analytical measurements and sampling uncertainty precede separating measured supply from actual uptake."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-1",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:04",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both make K/Mg competition conditional and distinguish supply, uptake and fruit delivery."
     },
     {
       "from": "1-2",
       "to": "CAP553:04",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5CAT",
+          "R5TISS",
+          "R5FLOW"
+        ],
+        "rationale": "Source Ca/Mg and Na are possible competing inputs; water chemistry alone does not explain membrane competition."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:04",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both make K/Mg competition conditional and distinguish supply, uptake and fruit delivery."
     },
     {
       "from": "4-3",
       "to": "CAP553:04",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5CAT",
+          "R5TISS",
+          "R5FLOW"
+        ],
+        "rationale": "Same EC with different ion composition prevents interpreting EC as proof of nutrient balance or antagonism."
+      },
+      "chapter_locators": [
+        {
+          "id": "4-3",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:04",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both make K/Mg competition conditional and distinguish supply, uptake and fruit delivery."
     },
     {
       "from": "1-1",
       "to": "CAP553:05",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5STOCK",
+          "R5WQ"
+        ],
+        "rationale": "Soil pH bears on subsequent reactions but soil extracts are not concentrated stock matrices."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-1",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:05",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish mixed stocks from pure-water solubility; no acid instructions inferred."
     },
     {
       "from": "1-2",
       "to": "CAP553:05",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5STOCK",
+          "R5WQ"
+        ],
+        "rationale": "Water hardness, bicarbonate and precipitation are needed to understand why source composition changes mixture stability."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:05",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish mixed stocks from pure-water solubility; no acid instructions inferred."
     },
     {
       "from": "4-3",
       "to": "CAP553:05",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5STOCK",
+          "R5WQ"
+        ],
+        "rationale": "Concentrated Ca and phosphate/sulfate incompatibility is explicit in the parent; the target explains activity/concentration rather than a recipe."
+      },
+      "chapter_locators": [
+        {
+          "id": "4-3",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:05",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish mixed stocks from pure-water solubility; no acid instructions inferred."
     },
     {
       "from": "1-1",
       "to": "CAP553:06",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5HYPO",
+          "R",
+          "T"
+        ],
+        "rationale": "Soil reports provide root-medium context but do not measure oxygen, pore saturation or ATP."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-1",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:06",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe restricted oxygen, limited ATP and genotype-dependent hot-pepper evidence."
     },
     {
       "from": "1-2",
       "to": "CAP553:06",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5HYPO",
+          "R",
+          "T"
+        ],
+        "rationale": "Water salinity can produce stress symptoms; it is not the oxygen-limitation mechanism in saturated pores."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:06",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe restricted oxygen, limited ATP and genotype-dependent hot-pepper evidence."
     },
     {
       "from": "4-3",
       "to": "CAP553:06",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5HYPO",
+          "R",
+          "T"
+        ],
+        "rationale": "Fertigation can affect ions and root conditions but does not supply the respiration/ATP mechanism; link is contextual only."
+      },
+      "chapter_locators": [
+        {
+          "id": "4-3",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:06",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe restricted oxygen, limited ATP and genotype-dependent hot-pepper evidence."
     },
     {
       "from": "1-1",
       "to": "CAP553:07",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5WQ",
+          "R5SOIL"
+        ],
+        "rationale": "Soil pH/EC extraction and units are essential to distinguish ECe from other soil readings."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-1",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:07",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish conductivity from ion-specific amount and method-specific EC."
     },
     {
       "from": "1-2",
       "to": "CAP553:07",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5WQ",
+          "R5SOIL"
+        ],
+        "rationale": "Water EC and multiple analytes frame ECw and TDS without assuming a universal conversion."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:07",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish conductivity from ion-specific amount and method-specific EC."
     },
     {
       "from": "4-3",
       "to": "CAP553:07",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5WQ",
+          "R5SOIL"
+        ],
+        "rationale": "Same EC with differing nutrient salts and source/feed/root-zone measurements motivate a comparable measurement chain."
+      },
+      "chapter_locators": [
+        {
+          "id": "4-3",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:07",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish conductivity from ion-specific amount and method-specific EC."
     },
     {
       "from": "1-1",
       "to": "CAP553:08",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5TISS",
+          "R5SOIL",
+          "T"
+        ],
+        "rationale": "Method-dependent soil interpretation supports distinguishing available-supply data from a diagnosed deficiency."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-1",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:08",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both present symptoms as clues and note Ca delivery can be constrained despite supply."
     },
     {
       "from": "1-2",
       "to": "CAP553:08",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5TISS",
+          "R5SOIL",
+          "T"
+        ],
+        "rationale": "Salinity and alkalinity can alter uptake without a shortage in applied nutrients, a differential diagnostic branch."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:08",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both present symptoms as clues and note Ca delivery can be constrained despite supply."
     },
     {
       "from": "4-3",
       "to": "CAP553:08",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5TISS",
+          "R5SOIL",
+          "T"
+        ],
+        "rationale": "Root-zone accumulation and non-specific EC prevent automatic formula correction based on leaf appearance."
+      },
+      "chapter_locators": [
+        {
+          "id": "4-3",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:08",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both present symptoms as clues and note Ca delivery can be constrained despite supply."
     },
     {
       "from": "1-1",
       "to": "CAP553:09",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5TISS",
+          "R5WQ",
+          "R5SOIL"
+        ],
+        "rationale": "Soil date, units, extraction and sampling depth are the soil part of the three-matrix report exercise."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-1",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:09",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both name matrix-specific metadata and refuse unsupported correction from incomplete reports."
     },
     {
       "from": "1-2",
       "to": "CAP553:09",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5TISS",
+          "R5WQ",
+          "R5SOIL"
+        ],
+        "rationale": "Water analysis needs specific ions, alkalinity and EC rather than clarity or TDS alone."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:09",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both name matrix-specific metadata and refuse unsupported correction from incomplete reports."
     },
     {
       "from": "4-3",
       "to": "CAP553:09",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5TISS",
+          "R5WQ",
+          "R5SOIL"
+        ],
+        "rationale": "Source/feed/root-zone distinctions let learners match reports to the matrix that was actually sampled."
+      },
+      "chapter_locators": [
+        {
+          "id": "4-3",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:09",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both name matrix-specific metadata and refuse unsupported correction from incomplete reports."
     },
     {
       "from": "1-1",
       "to": "CAP553:10",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5RHIZ",
+          "R5SOIL"
+        ],
+        "rationale": "Organic carbon and biologically sensitive soil pH give a defensible entry to microbial activity, without equating organic carbon to microbial benefit."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-1",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:10",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe nutrient mobilization or immobilization and reject species/product name as proof."
     },
     {
       "from": "1-2",
       "to": "CAP553:10",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5RHIZ",
+          "R5SOIL"
+        ],
+        "rationale": "Water chemistry affects environment but the parent does not teach exudates or microbial establishment."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:10",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe nutrient mobilization or immobilization and reject species/product name as proof."
     },
     {
       "from": "4-3",
       "to": "CAP553:10",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5RHIZ",
+          "R5SOIL"
+        ],
+        "rationale": "Nutrient inputs and root-zone chemistry contextualize nutrient transformations, not microbial identity or product efficacy."
+      },
+      "chapter_locators": [
+        {
+          "id": "4-3",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:10",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe nutrient mobilization or immobilization and reject species/product name as proof."
     },
     {
       "from": "1-1",
       "to": "CAP553:11",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5FLOW",
+          "T",
+          "R5SOIL"
+        ],
+        "rationale": "Soil extraction and nutrients at sites provide the matrix context for distinguishing available supply from delivery."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-1",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:11",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both match mass flow, diffusion and root contact mechanisms; no dose can follow from these alone."
     },
     {
       "from": "1-2",
       "to": "CAP553:11",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5FLOW",
+          "T",
+          "R5SOIL"
+        ],
+        "rationale": "Dissolved ions in irrigation water establish the mobile solute pool; the later lesson distinguishes delivery from absorption."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:11",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both match mass flow, diffusion and root contact mechanisms; no dose can follow from these alone."
     },
     {
       "from": "4-3",
       "to": "CAP553:11",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5FLOW",
+          "T",
+          "R5SOIL"
+        ],
+        "rationale": "Feed dilution and accumulation link dissolved nutrient supply to water movement and root-zone gradients."
+      },
+      "chapter_locators": [
+        {
+          "id": "4-3",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:11",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both match mass flow, diffusion and root contact mechanisms; no dose can follow from these alone."
     },
     {
       "from": "1-1",
       "to": "CAP553:12",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5WQ",
+          "R5STOCK"
+        ],
+        "rationale": "Sample methods and units precede rejecting soil nutrient concentration as interchangeable with final-feed elemental mass."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-1",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:12",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both separate net elemental arithmetic from executable acid or fertilizer dosage."
     },
     {
       "from": "1-2",
       "to": "CAP553:12",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5WQ",
+          "R5STOCK"
+        ],
+        "rationale": "Background concentration and alkalinity from water analysis are necessary calculation inputs; missing ions prevent a balanced total."
+      },
+      "chapter_locators": [
+        {
+          "id": "1-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:12",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both separate net elemental arithmetic from executable acid or fertilizer dosage."
     },
     {
       "from": "4-3",
       "to": "CAP553:12",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5WQ",
+          "R5STOCK"
+        ],
+        "rationale": "Stock versus final-feed dilution and distinct salts are needed for final volume, element fraction and net addition bookkeeping."
+      },
+      "chapter_locators": [
+        {
+          "id": "4-3",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP553:12",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both separate net elemental arithmetic from executable acid or fertilizer dosage."
     },
     {
       "from": "CAP553:01",
       "to": "CAP5531:01",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5CEC",
+          "R5SOIL"
+        ],
+        "rationale": "The base lesson defines charge equivalents and measured CEC; the extension distinguishes permanent from pH-dependent sites and measurement basis."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP553:01",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        },
+        {
+          "id": "CAP5531:01",
+          "en": "v5/validation550.js#L41",
+          "hi": "v5/validation550.js#L41"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish permanent and pH-dependent charge, fixed-pH and near-field-pH laboratory CEC."
     },
     {
       "from": "CAP553:02",
       "to": "CAP5531:02",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5WQ",
+          "R5STOCK"
+        ],
+        "rationale": "The initial equivalent definitions precede titration, carbonate buffering and distinguishing equal pH from equal buffer reserve."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP553:02",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        },
+        {
+          "id": "CAP5531:02",
+          "en": "v5/validation550.js#L41",
+          "hi": "v5/validation550.js#L41"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe titration buffer reserve, equal pH with different buffers and separate hardness."
     },
     {
       "from": "CAP553:03",
       "to": "CAP5531:03",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5FAO",
+          "R5SOIL"
+        ],
+        "rationale": "SAR/ESP/RSC distinction precedes explaining lower water potential versus clay dispersion; integrate soil and water instead of prescribing action."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP553:03",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        },
+        {
+          "id": "CAP5531:03",
+          "en": "v5/validation550.js#L41",
+          "hi": "v5/validation550.js#L41"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both explain low water potential versus dispersed clay and joint SAR/conductivity evaluation."
     },
     {
       "from": "CAP553:04",
       "to": "CAP5531:04",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5CAT",
+          "R5TISS",
+          "R5FLOW"
+        ],
+        "rationale": "Multiple interaction routes and conditional K/Mg competition precede evaluating actual supply, tissue evidence and invalid universal ratios."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP553:04",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        },
+        {
+          "id": "CAP5531:04",
+          "en": "v5/validation550.js#L41",
+          "hi": "v5/validation550.js#L41"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both caution against universal base-cation ratios and distinguish supply and root limitation."
     },
     {
       "from": "CAP553:05",
       "to": "CAP5531:05",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5STOCK",
+          "R5WQ"
+        ],
+        "rationale": "Qualitative precipitation risk precedes the ion-activity-product versus solubility-product concept."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP553:05",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        },
+        {
+          "id": "CAP5531:05",
+          "en": "v5/validation550.js#L41",
+          "hi": "v5/validation550.js#L41"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish activity product from solubility product and concentrated stock risk."
     },
     {
       "from": "CAP553:06",
       "to": "CAP5531:06",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5HYPO",
+          "R",
+          "T"
+        ],
+        "rationale": "Waterlogged pore oxygen and restricted ATP support the extension's glycolysis, cofactors and mitochondrial mechanism; genotype evidence is conditional."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP553:06",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        },
+        {
+          "id": "CAP5531:06",
+          "en": "v5/validation550.js#L41",
+          "hi": "v5/validation550.js#L41"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish mitochondrial ATP from limited glycolytic fermentation and genotype-specific evidence."
     },
     {
       "from": "CAP553:07",
       "to": "CAP5531:07",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5WQ",
+          "R5SOIL"
+        ],
+        "rationale": "Basic EC/TDS and extraction differences precede sensor matrix, reference temperature and calibration comparison."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP553:07",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        },
+        {
+          "id": "CAP5531:07",
+          "en": "v5/validation550.js#L41",
+          "hi": "v5/validation550.js#L41"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish saturated paste, direct sensor and 1:2 extraction; require calibration/temperature context."
     },
     {
       "from": "CAP553:08",
       "to": "CAP5531:08",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5TISS",
+          "R5SOIL",
+          "T"
+        ],
+        "rationale": "Sampled tissue, leaf age and alternative stressors precede hypothesis testing and calcium-delivery/fruit-quality uncertainty."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP553:08",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        },
+        {
+          "id": "CAP5531:08",
+          "en": "v5/validation550.js#L41",
+          "hi": "v5/validation550.js#L41"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe spatial pattern and leaf age; tissue concentration is not cause or corrective dose."
     },
     {
       "from": "CAP553:09",
       "to": "CAP5531:09",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5TISS",
+          "R5WQ",
+          "R5SOIL"
+        ],
+        "rationale": "Report completeness checklist precedes separating wet/dry tissue basis, organ and age and halting when data are missing."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP553:09",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        },
+        {
+          "id": "CAP5531:09",
+          "en": "v5/validation550.js#L41",
+          "hi": "v5/validation550.js#L41"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both specify matrix, depth, analytical basis, tissue age and fresh/dry basis."
     },
     {
       "from": "CAP553:10",
       "to": "CAP5531:10",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5RHIZ",
+          "R5SOIL"
+        ],
+        "rationale": "Exudates and context-dependent transformations precede the extension's signalling, symbiosis carbon cost and product-evidence limits."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP553:10",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        },
+        {
+          "id": "CAP5531:10",
+          "en": "v5/validation550.js#L41",
+          "hi": "v5/validation550.js#L41"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both mention exudates as resources/signals, conditional transformations and carbon cost."
     },
     {
       "from": "CAP553:11",
       "to": "CAP5531:11",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5FLOW",
+          "T",
+          "R5SOIL"
+        ],
+        "rationale": "The named mass flow/diffusion/interception routes precede distinguishing flux at the root surface from membrane uptake."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP553:11",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        },
+        {
+          "id": "CAP5531:11",
+          "en": "v5/validation550.js#L41",
+          "hi": "v5/validation550.js#L41"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish solute delivery paths from membrane uptake."
     },
     {
       "from": "CAP553:12",
       "to": "CAP5531:12",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5WQ",
+          "R5STOCK"
+        ],
+        "rationale": "The hypothetical mass balance and acid equivalents precede explicit basis checking and evidence-transfer limits; no acid dose follows."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP553:12",
+          "en": "v5/validation550.js#L10",
+          "hi": "v5/validation550.js#L10"
+        },
+        {
+          "id": "CAP5531:12",
+          "en": "v5/validation550.js#L41",
+          "hi": "v5/validation550.js#L41"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both use hypothetical element mass fraction and neutralization equivalents without an executable dose."
     },
     {
       "from": "0-2",
       "to": "CAP554:01",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5CAL",
+          "R5LIGHT"
+        ],
+        "rationale": "Basic carbon acquisition and chloroplast function prepare learners for fixation rather than treating photosynthesis as creation of carbon."
+      },
+      "chapter_locators": [
+        {
+          "id": "0-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:01",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish carbon fixation from light-driven energy carriers and retain the Calvin cycle structure."
     },
     {
       "from": "P06",
       "to": "CAP554:01",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5CAL",
+          "R5LIGHT"
+        ],
+        "rationale": "Thylakoid ATP/NADPH and stromal Calvin cycle are explicit; target adds fixation, reduction and regeneration."
+      },
+      "chapter_locators": [
+        {
+          "id": "P06",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:01",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish carbon fixation from light-driven energy carriers and retain the Calvin cycle structure."
     },
     {
       "from": "P07",
       "to": "CAP554:01",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5CAL",
+          "R5LIGHT"
+        ],
+        "rationale": "Day/night carbon use supplies downstream context, not the prerequisite mechanism for Rubisco or carbon counting."
+      },
+      "chapter_locators": [
+        {
+          "id": "P07",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:01",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish carbon fixation from light-driven energy carriers and retain the Calvin cycle structure."
     },
     {
       "from": "5-2",
       "to": "CAP554:01",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5CAL",
+          "R5LIGHT"
+        ],
+        "rationale": "PAR explains light input but photon measurements do not establish Calvin-cycle stoichiometry."
+      },
+      "chapter_locators": [
+        {
+          "id": "5-2",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:01",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish carbon fixation from light-driven energy carriers and retain the Calvin cycle structure."
     },
     {
       "from": "0-2",
       "to": "CAP554:02",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5LIGHT",
+          "R5CAL"
+        ],
+        "rationale": "Water, light and oxygen in the basic chapter establish reactants/products before following electrons."
+      },
+      "chapter_locators": [
+        {
+          "id": "0-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:02",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe electron transfer through photosystems and proton-driven ATP synthesis."
     },
     {
       "from": "P06",
       "to": "CAP554:02",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5LIGHT",
+          "R5CAL"
+        ],
+        "rationale": "P06 places photochemistry in thylakoids and identifies water splitting and carriers; target resolves transport chain and gradient."
+      },
+      "chapter_locators": [
+        {
+          "id": "P06",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:02",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe electron transfer through photosystems and proton-driven ATP synthesis."
     },
     {
       "from": "P07",
       "to": "CAP554:02",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5LIGHT",
+          "R5CAL"
+        ],
+        "rationale": "Respiration uses energy carriers but its mitochondrial mechanism is distinct from thylakoid photochemistry."
+      },
+      "chapter_locators": [
+        {
+          "id": "P07",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:02",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe electron transfer through photosystems and proton-driven ATP synthesis."
     },
     {
       "from": "5-2",
       "to": "CAP554:02",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5LIGHT",
+          "R5CAL"
+        ],
+        "rationale": "PAR/PPFD describes photons arriving at leaves but not PSII/PSI electron pathways."
+      },
+      "chapter_locators": [
+        {
+          "id": "5-2",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:02",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe electron transfer through photosystems and proton-driven ATP synthesis."
     },
     {
       "from": "0-2",
       "to": "CAP554:03",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R",
+          "R5CAL",
+          "T"
+        ],
+        "rationale": "Both daytime and nighttime respiration and darkness-limited acquisition appear in the basic parent; essential to avoid day/night misconception."
+      },
+      "chapter_locators": [
+        {
+          "id": "0-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:03",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both retain activity of respiration in light and darkness and distinguish fresh mass from carbon gain."
     },
     {
       "from": "P06",
       "to": "CAP554:03",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R",
+          "R5CAL",
+          "T"
+        ],
+        "rationale": "C3 fixation and sugar/starch products define stored/remobilized substrates for carbon balance."
+      },
+      "chapter_locators": [
+        {
+          "id": "P06",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:03",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both retain activity of respiration in light and darkness and distinguish fresh mass from carbon gain."
     },
     {
       "from": "P07",
       "to": "CAP554:03",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R",
+          "R5CAL",
+          "T"
+        ],
+        "rationale": "P07 explicitly separates carbon gain, losses and fresh mass; the later lesson elaborates day/night budgets."
+      },
+      "chapter_locators": [
+        {
+          "id": "P07",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:03",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both retain activity of respiration in light and darkness and distinguish fresh mass from carbon gain."
     },
     {
       "from": "5-2",
       "to": "CAP554:03",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R",
+          "R5CAL",
+          "T"
+        ],
+        "rationale": "Measured DLI can inform daytime input but cannot alone establish respiration or dry matter balance."
+      },
+      "chapter_locators": [
+        {
+          "id": "5-2",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:03",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both retain activity of respiration in light and darkness and distinguish fresh mass from carbon gain."
     },
     {
       "from": "0-2",
       "to": "CAP554:04",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5PHOTO",
+          "R5CAL"
+        ],
+        "rationale": "Stomatal gas exchange and transpiration provide the CO₂ and leaf temperature context for oxygenation."
+      },
+      "chapter_locators": [
+        {
+          "id": "0-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:04",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe O₂ reaction, recycling and conditional temperature/internal-CO₂ effects."
     },
     {
       "from": "P06",
       "to": "CAP554:04",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5PHOTO",
+          "R5CAL"
+        ],
+        "rationale": "C3 Calvin-cycle fixation and stomatal/temperature constraints supply the direct biochemical precursor to competing Rubisco reactions."
+      },
+      "chapter_locators": [
+        {
+          "id": "P06",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:04",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe O₂ reaction, recycling and conditional temperature/internal-CO₂ effects."
     },
     {
       "from": "P07",
       "to": "CAP554:04",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5PHOTO",
+          "R5CAL"
+        ],
+        "rationale": "Temperature-dependent respiration is relevant contrast; mitochondrial respiration is not photorespiration."
+      },
+      "chapter_locators": [
+        {
+          "id": "P07",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:04",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe O₂ reaction, recycling and conditional temperature/internal-CO₂ effects."
     },
     {
       "from": "5-2",
       "to": "CAP554:04",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5PHOTO",
+          "R5CAL"
+        ],
+        "rationale": "Shade changes leaf heat load and light, but this is application context rather than biochemical prerequisite."
+      },
+      "chapter_locators": [
+        {
+          "id": "5-2",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:04",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe O₂ reaction, recycling and conditional temperature/internal-CO₂ effects."
     },
     {
       "from": "0-2",
       "to": "CAP554:05",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5DLI",
+          "R5LIGHT"
+        ],
+        "rationale": "Photosynthesis gives reason for measuring light, but no units or time integration."
+      },
+      "chapter_locators": [
+        {
+          "id": "0-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:05",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both include PAR waveband, PPFD/DLI distinction and time integration; zero/missing distinction appears in extension."
     },
     {
       "from": "P06",
       "to": "CAP554:05",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5DLI",
+          "R5LIGHT"
+        ],
+        "rationale": "P06 includes chloroplast light capture and photon-dose context; connects measurement to biological purpose."
+      },
+      "chapter_locators": [
+        {
+          "id": "P06",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:05",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both include PAR waveband, PPFD/DLI distinction and time integration; zero/missing distinction appears in extension."
     },
     {
       "from": "P07",
       "to": "CAP554:05",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5DLI",
+          "R5LIGHT"
+        ],
+        "rationale": "Day/night carbon accounting explains limits of interpreting daily totals as growth; not needed for photon arithmetic."
+      },
+      "chapter_locators": [
+        {
+          "id": "P07",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:05",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both include PAR waveband, PPFD/DLI distinction and time integration; zero/missing distinction appears in extension."
     },
     {
       "from": "5-2",
       "to": "CAP554:05",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5DLI",
+          "R5LIGHT"
+        ],
+        "rationale": "PAR, instantaneous PPFD and DLI are already defined, including the distinction from heat and shade redistribution."
+      },
+      "chapter_locators": [
+        {
+          "id": "5-2",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:05",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both include PAR waveband, PPFD/DLI distinction and time integration; zero/missing distinction appears in extension."
     },
     {
       "from": "0-2",
       "to": "CAP554:06",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5LED24",
+          "R5PHOTO"
+        ],
+        "rationale": "Photosynthesis and concurrent respiration explain why net assimilation can be negative in low light."
+      },
+      "chapter_locators": [
+        {
+          "id": "0-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:06",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish zero net gas exchange from saturation and make response conditional."
     },
     {
       "from": "P06",
       "to": "CAP554:06",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5LED24",
+          "R5PHOTO"
+        ],
+        "rationale": "Energy carriers and carbon fixation introduce the biochemical capacity that can limit assimilation as light increases."
+      },
+      "chapter_locators": [
+        {
+          "id": "P06",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:06",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish zero net gas exchange from saturation and make response conditional."
     },
     {
       "from": "P07",
       "to": "CAP554:06",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5LED24",
+          "R5PHOTO"
+        ],
+        "rationale": "P07 explains ongoing maintenance losses and temperature acclimation; necessary for interpreting net compensation rather than gross fixation."
+      },
+      "chapter_locators": [
+        {
+          "id": "P07",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:06",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish zero net gas exchange from saturation and make response conditional."
     },
     {
       "from": "5-2",
       "to": "CAP554:06",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5LED24",
+          "R5PHOTO"
+        ],
+        "rationale": "PPFD and shade/light limitations precede interpreting a photon-response curve; DLI is not a single instantaneous flux."
+      },
+      "chapter_locators": [
+        {
+          "id": "5-2",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:06",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish zero net gas exchange from saturation and make response conditional."
     },
     {
       "from": "0-2",
       "to": "CAP554:07",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5LED22",
+          "R5LED24",
+          "R5DLI"
+        ],
+        "rationale": "Basic photosynthesis explains the reason for lighting, but does not distinguish spectrum, dose or treatments."
+      },
+      "chapter_locators": [
+        {
+          "id": "0-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:07",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe specific Canadian comparisons; do not establish locally transferable continuous-light safety."
     },
     {
       "from": "P06",
       "to": "CAP554:07",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5LED22",
+          "R5LED24",
+          "R5DLI"
+        ],
+        "rationale": "Chloroplast processes and illumination dependence support why a spectral/night treatment differs from continuous carbon gain."
+      },
+      "chapter_locators": [
+        {
+          "id": "P06",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:07",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe specific Canadian comparisons; do not establish locally transferable continuous-light safety."
     },
     {
       "from": "P07",
       "to": "CAP554:07",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5LED22",
+          "R5LED24",
+          "R5DLI"
+        ],
+        "rationale": "P07 darkness, storage and temperature context are essential for interpreting altered photoperiod rather than assuming growth stops in darkness."
+      },
+      "chapter_locators": [
+        {
+          "id": "P07",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:07",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe specific Canadian comparisons; do not establish locally transferable continuous-light safety."
     },
     {
       "from": "5-2",
       "to": "CAP554:07",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5LED22",
+          "R5LED24",
+          "R5DLI"
+        ],
+        "rationale": "PPFD/DLI and light redistribution support comparing matched photon dose across schedules, not just hours."
+      },
+      "chapter_locators": [
+        {
+          "id": "5-2",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:07",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe specific Canadian comparisons; do not establish locally transferable continuous-light safety."
     },
     {
       "from": "0-2",
       "to": "CAP554:08",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5CO2",
+          "R5CAL",
+          "T",
+          "F"
+        ],
+        "rationale": "Stomata connect external CO₂ to the internal leaf environment; target expands to canopy exchange."
+      },
+      "chapter_locators": [
+        {
+          "id": "0-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:08",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish exchange/assimilation from enrichment and ventilation losses; no CO₂ equipment guidance."
     },
     {
       "from": "P06",
       "to": "CAP554:08",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5CO2",
+          "R5CAL",
+          "T",
+          "F"
+        ],
+        "rationale": "C3 carbon fixation and stomatal constraints explain why CO₂ supply is only one limiting factor."
+      },
+      "chapter_locators": [
+        {
+          "id": "P06",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:08",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish exchange/assimilation from enrichment and ventilation losses; no CO₂ equipment guidance."
     },
     {
       "from": "P07",
       "to": "CAP554:08",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5CO2",
+          "R5CAL",
+          "T",
+          "F"
+        ],
+        "rationale": "Respiration contributes to net CO₂ accounting but the greenhouse boundary and airflow concept is not introduced here."
+      },
+      "chapter_locators": [
+        {
+          "id": "P07",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:08",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish exchange/assimilation from enrichment and ventilation losses; no CO₂ equipment guidance."
     },
     {
       "from": "5-2",
       "to": "CAP554:08",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5CO2",
+          "R5CAL",
+          "T",
+          "F"
+        ],
+        "rationale": "Light and heat load motivate ventilation versus enrichment trade-offs; irradiance limits response to CO₂."
+      },
+      "chapter_locators": [
+        {
+          "id": "5-2",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:08",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish exchange/assimilation from enrichment and ventilation losses; no CO₂ equipment guidance."
     },
     {
       "from": "0-2",
       "to": "CAP554:09",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "X",
+          "T",
+          "R5CAL"
+        ],
+        "rationale": "Basic carbohydrate production and continuing growth in darkness establish source products and sink demand."
+      },
+      "chapter_locators": [
+        {
+          "id": "0-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:09",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe source leaves, sink organs and conditional competition; extension adds trial-specific evidence."
     },
     {
       "from": "P06",
       "to": "CAP554:09",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "X",
+          "T",
+          "R5CAL"
+        ],
+        "rationale": "P06 sugars/starch and fixation link production to transported assimilates, without claiming fixation equals fruit yield."
+      },
+      "chapter_locators": [
+        {
+          "id": "P06",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:09",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe source leaves, sink organs and conditional competition; extension adds trial-specific evidence."
     },
     {
       "from": "P07",
       "to": "CAP554:09",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "X",
+          "T",
+          "R5CAL"
+        ],
+        "rationale": "P07 explains transport and growth from stored carbon, needed to recognize source supply versus sink use."
+      },
+      "chapter_locators": [
+        {
+          "id": "P07",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:09",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe source leaves, sink organs and conditional competition; extension adds trial-specific evidence."
     },
     {
       "from": "5-2",
       "to": "CAP554:09",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "X",
+          "T",
+          "R5CAL"
+        ],
+        "rationale": "Shade and canopy light change source strength, but phloem loading and sink demand need independent explanation."
+      },
+      "chapter_locators": [
+        {
+          "id": "5-2",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:09",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe source leaves, sink organs and conditional competition; extension adds trial-specific evidence."
     },
     {
       "from": "0-2",
       "to": "CAP554:10",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5LUE",
+          "R5DLI",
+          "R"
+        ],
+        "rationale": "Basic photosynthesis motivates biomass accumulation but does not specify intercepted dose or dry biomass denominator."
+      },
+      "chapter_locators": [
+        {
+          "id": "0-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:10",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish captured from incident light and define a biomass/dose ratio, not a universal coefficient."
     },
     {
       "from": "P06",
       "to": "CAP554:10",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5LUE",
+          "R5DLI",
+          "R"
+        ],
+        "rationale": "Carbon fixation makes biological meaning of conversion efficiency clear; the crop ratio differs from a biochemical yield."
+      },
+      "chapter_locators": [
+        {
+          "id": "P06",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:10",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish captured from incident light and define a biomass/dose ratio, not a universal coefficient."
     },
     {
       "from": "P07",
       "to": "CAP554:10",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5LUE",
+          "R5DLI",
+          "R"
+        ],
+        "rationale": "P07 distinguishes carbon gain from fresh fruit weight; needed to avoid treating fresh harvested mass as dry matter LUE."
+      },
+      "chapter_locators": [
+        {
+          "id": "P07",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:10",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish captured from incident light and define a biomass/dose ratio, not a universal coefficient."
     },
     {
       "from": "5-2",
       "to": "CAP554:10",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5LUE",
+          "R5DLI",
+          "R"
+        ],
+        "rationale": "PPFD/DLI and cover/canopy redistribution motivate measured incident versus intercepted radiation and consistent units."
+      },
+      "chapter_locators": [
+        {
+          "id": "5-2",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:10",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish captured from incident light and define a biomass/dose ratio, not a universal coefficient."
     },
     {
       "from": "0-2",
       "to": "CAP554:11",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5IND",
+          "F",
+          "R5LUE"
+        ],
+        "rationale": "Basic photosynthesis informs plant response but is not a direct method for comparing structures or experimental denominators."
+      },
+      "chapter_locators": [
+        {
+          "id": "0-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:11",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both present the ICAR figure as a trial outcome; area and transferability remain unverified."
     },
     {
       "from": "P06",
       "to": "CAP554:11",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5IND",
+          "F",
+          "R5LUE"
+        ],
+        "rationale": "C3 mechanisms travel across systems; the specific biochemical steps do not validate transfer of protected-crop yield."
+      },
+      "chapter_locators": [
+        {
+          "id": "P06",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:11",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both present the ICAR figure as a trial outcome; area and transferability remain unverified."
     },
     {
       "from": "P07",
       "to": "CAP554:11",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5IND",
+          "F",
+          "R5LUE"
+        ],
+        "rationale": "Carbon/fresh-mass distinction and climate-sensitive development support comparing harvest results rather than assuming equal physiology."
+      },
+      "chapter_locators": [
+        {
+          "id": "P07",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:11",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both present the ICAR figure as a trial outcome; area and transferability remain unverified."
     },
     {
       "from": "5-2",
       "to": "CAP554:11",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5IND",
+          "F",
+          "R5LUE"
+        ],
+        "rationale": "Cover, shade and heat variation are direct parameters for comparing NVPH structure and climate evidence."
+      },
+      "chapter_locators": [
+        {
+          "id": "5-2",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:11",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both present the ICAR figure as a trial outcome; area and transferability remain unverified."
     },
     {
       "from": "0-2",
       "to": "CAP554:12",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5IND",
+          "R5BUD",
+          "R5LUE"
+        ],
+        "rationale": "Photosynthesis is the broad biological origin of yield but cannot establish marketable annual or cycle mass."
+      },
+      "chapter_locators": [
+        {
+          "id": "0-2",
+          "en": "textbook/part-1.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:12",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both retain explicit gross area and packout assumptions; economics are hypothetical and not a forecast."
     },
     {
       "from": "P06",
       "to": "CAP554:12",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "contextual_optional",
+        "references": [
+          "R5IND",
+          "R5BUD",
+          "R5LUE"
+        ],
+        "rationale": "C3 fixation cannot on its own establish a marketable yield target or investment return."
+      },
+      "chapter_locators": [
+        {
+          "id": "P06",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:12",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both retain explicit gross area and packout assumptions; economics are hypothetical and not a forecast."
     },
     {
       "from": "P07",
       "to": "CAP554:12",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5IND",
+          "R5BUD",
+          "R5LUE"
+        ],
+        "rationale": "P07 fresh fruit versus carbon budget prevents extrapolating biomass/physiology directly to saleable fresh output."
+      },
+      "chapter_locators": [
+        {
+          "id": "P07",
+          "en": "v5/education.js#L91",
+          "hi": "v5/education.js#L91"
+        },
+        {
+          "id": "CAP554:12",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both retain explicit gross area and packout assumptions; economics are hypothetical and not a forecast."
     },
     {
       "from": "5-2",
       "to": "CAP554:12",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5IND",
+          "R5BUD",
+          "R5LUE"
+        ],
+        "rationale": "Light/heat tradeoffs and measured photon resources establish the intervention context for comparing lighting costs; no assumed yield gain."
+      },
+      "chapter_locators": [
+        {
+          "id": "5-2",
+          "en": "textbook/part-2.js",
+          "hi": "study33/hindi-1.js"
+        },
+        {
+          "id": "CAP554:12",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both retain explicit gross area and packout assumptions; economics are hypothetical and not a forecast."
     },
     {
       "from": "CAP554:01",
       "to": "CAP5541:01",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5CAL",
+          "R5LIGHT"
+        ],
+        "rationale": "Cycle steps and carriers precede three-CO₂ carbon bookkeeping and regeneration cost."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP554:01",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        },
+        {
+          "id": "CAP5541:01",
+          "en": "v5/validation550.js#L87",
+          "hi": "v5/validation550.js#L87"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both retain 3 CO₂, 9 ATP and 6 NADPH per exported triose, excluding other cellular costs."
     },
     {
       "from": "CAP554:02",
       "to": "CAP5541:02",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5LIGHT",
+          "R5CAL"
+        ],
+        "rationale": "PSII–carrier–PSI sequence and proton gradient precede explicit water oxidation and electron accounting."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP554:02",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        },
+        {
+          "id": "CAP5541:02",
+          "en": "v5/validation550.js#L87",
+          "hi": "v5/validation550.js#L87"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both give water oxidation, electrons and proton stoichiometry in ideal oxygen evolution."
     },
     {
       "from": "CAP554:03",
       "to": "CAP5541:03",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R",
+          "R5CAL",
+          "T"
+        ],
+        "rationale": "Simultaneous light respiration and storage use precede distinguishing exported carbon, reserves and structural biomass."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP554:03",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        },
+        {
+          "id": "CAP5541:03",
+          "en": "v5/validation550.js#L87",
+          "hi": "v5/validation550.js#L87"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe stored versus structural carbon, export and remobilization."
     },
     {
       "from": "CAP554:04",
       "to": "CAP5541:04",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5PHOTO",
+          "R5CAL"
+        ],
+        "rationale": "Rubisco oxygenation and phosphoglycolate recycling precede the inter-organelle pathway and energy/carbon losses."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP554:04",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        },
+        {
+          "id": "CAP5541:04",
+          "en": "v5/validation550.js#L87",
+          "hi": "v5/validation550.js#L87"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish carboxylation from oxygenation and multi-organelle recycling."
     },
     {
       "from": "CAP554:05",
       "to": "CAP5541:05",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5DLI",
+          "R5LIGHT"
+        ],
+        "rationale": "Unit-aware daily summation precedes duration weighting, missing observations and paired transmission measurement boundaries."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP554:05",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        },
+        {
+          "id": "CAP5541:05",
+          "en": "v5/validation550.js#L87",
+          "hi": "v5/validation550.js#L87"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish zero from missing PPFD observations and require compatible time and placement."
     },
     {
       "from": "CAP554:06",
       "to": "CAP5541:06",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5LED24",
+          "R5PHOTO"
+        ],
+        "rationale": "Compensation/saturation and varying response precede fluorescence as distinct from assimilation or crop yield."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP554:06",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        },
+        {
+          "id": "CAP5541:06",
+          "en": "v5/validation550.js#L87",
+          "hi": "v5/validation550.js#L87"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both separate net exchange and fluorescence from crop yield."
     },
     {
       "from": "CAP554:07",
       "to": "CAP5541:07",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5LED22",
+          "R5LED24",
+          "R5DLI"
+        ],
+        "rationale": "The initial 2022/2024 trial comparison precedes the extension's cultivar, treatment spectrum and cumulative harvest qualification."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP554:07",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        },
+        {
+          "id": "CAP5541:07",
+          "en": "v5/validation550.js#L87",
+          "hi": "v5/validation550.js#L87"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both identify Gina, night blue treatments, 16-hour control and comparable 20-week harvest trends as study-specific."
     },
     {
       "from": "CAP554:08",
       "to": "CAP5541:08",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5CO2",
+          "R5CAL",
+          "T",
+          "F"
+        ],
+        "rationale": "Diffusion, stomatal constraints and ventilation losses precede mass-flow versus concentration and gas balance boundaries."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP554:08",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        },
+        {
+          "id": "CAP5541:08",
+          "en": "v5/validation550.js#L87",
+          "hi": "v5/validation550.js#L87"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish concentration and mass flux and identify air volume, time and ventilation."
     },
     {
       "from": "CAP554:09",
       "to": "CAP5541:09",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "X",
+          "T",
+          "R5CAL"
+        ],
+        "rationale": "Phloem source/sink movement and fruit competition precede interpreting manipulated light, competing fruit and causal limits of abortion evidence."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP554:09",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        },
+        {
+          "id": "CAP5541:09",
+          "en": "v5/validation550.js#L87",
+          "hi": "v5/validation550.js#L87"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both describe manipulated supply and demand in Mazurka and study-specific far-red effects."
     },
     {
       "from": "CAP554:10",
       "to": "CAP5541:10",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5LUE",
+          "R5DLI",
+          "R"
+        ],
+        "rationale": "Intercepted PAR and defined biomass pool precede whole-crop boundaries, fruit allocation and dry-to-fresh conversion."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP554:10",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        },
+        {
+          "id": "CAP5541:10",
+          "en": "v5/validation550.js#L87",
+          "hi": "v5/validation550.js#L87"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both distinguish crop dry-matter ratio from biochemical quantum yield and convert fruit biomass basis."
     },
     {
       "from": "CAP554:11",
       "to": "CAP5541:11",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5IND",
+          "F",
+          "R5LUE"
+        ],
+        "rationale": "Transfer checklist and ICAR structure comparison precede explicitly reconciling crop duration, area and experimental-economic basis."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP554:11",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        },
+        {
+          "id": "CAP5541:11",
+          "en": "v5/validation550.js#L87",
+          "hi": "v5/validation550.js#L87"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both give a 265-day trial and experimental 10.42 kg/m², not expected yield."
     },
     {
       "from": "CAP554:12",
       "to": "CAP5541:12",
-      "review": "not_reviewed",
-      "scope": "wider"
+      "review": "new_advisory_concept_review",
+      "scope": "wider",
+      "advisory": {
+        "judgment": "helpful_optional",
+        "references": [
+          "R5IND",
+          "R5BUD",
+          "R5LUE"
+        ],
+        "rationale": "Area, cycle and packout arithmetic precede partial budgeting on incremental accepted harvest and measured costs relative to control."
+      },
+      "chapter_locators": [
+        {
+          "id": "CAP554:12",
+          "en": "v5/validation550.js#L55",
+          "hi": "v5/validation550.js#L55"
+        },
+        {
+          "id": "CAP5541:12",
+          "en": "v5/validation550.js#L87",
+          "hi": "v5/validation550.js#L87"
+        }
+      ],
+      "tranche": "2026-12-18-T5",
+      "paired_concept_check": "Both reconcile assumed accepted yield, packout, control-based incremental costs and uncertain gains."
     },
     {
       "from": "P08",
@@ -12757,6 +15313,17 @@
       "scope": "wider",
       "prior_report": "Capsicum_Academy_LA-R2_Prerequisite_Review_Tranche_3.md",
       "prior_review_preserved": true
+    }
+  ],
+  "tranches": [
+    {
+      "id": "2026-12-18-T5",
+      "parent_commit": "57f823f12b7a56331a7afcf5d90b01f99b1d3cd3",
+      "scope": "All previously unreviewed inbound edges to CAP553, CAP5531, CAP554, CAP5541; base before consolidation in each scientific module.",
+      "added": 108,
+      "source_review": "Actual English/Hindi concept paragraphs and relevant parent sections examined; concept correspondence only. No item-by-item translation or citation completeness certification. Evidence supports concepts, not empirically proven prerequisite necessity. Earlier reviews carried untouched.",
+      "judgment_notes": "helpful_optional means direct pedagogical support, not a hard prerequisite; contextual_optional means useful background/weak link, not a deletion instruction. No canonical or runtime changes.",
+      "limits": "Open source abstracts identified as such; no local thresholds, dosages, yield guarantees, equipment design, or operational authorization."
     }
   ]
 }
